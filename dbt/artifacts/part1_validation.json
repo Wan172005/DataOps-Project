@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "model_count": 13,
+  "documented_columns": {
+    "brnz_persons": 5,
+    "brnz_sales_orders": 10,
+    "brnz_customers": 6,
+    "brnz_product_categories": 3,
+    "brnz_products": 11,
+    "brnz_sales_order_details": 8,
+    "brnz_product_subcategories": 4,
+    "slvr_products": 14,
+    "slvr_sales_orders": 19,
+    "slvr_customers": 10,
+    "gld_product_performance": 13,
+    "gld_customer_metrics": 11,
+    "gld_sales_summary": 11
+  },
+  "row_counts": {
+    "brnz_persons": 19972,
+    "brnz_sales_orders": 31465,
+    "brnz_customers": 19820,
+    "brnz_product_categories": 4,
+    "brnz_products": 504,
+    "brnz_sales_order_details": 121317,
+    "brnz_product_subcategories": 37,
+    "slvr_products": 504,
+    "slvr_sales_orders": 121317,
+    "slvr_customers": 19820,
+    "gld_product_performance": 504,
+    "gld_customer_metrics": 19820,
+    "gld_sales_summary": 1124
+  },
+  "source_metrics": {
+    "orders": 31465,
+    "online_orders": 27659,
+    "offline_orders": 3806,
+    "units": 274914,
+    "revenue": "109846381.399888"
+  },
+  "gold_daily_metrics": {
+    "orders": 31465,
+    "units": 274914,
+    "online_orders": 27659,
+    "offline_orders": 3806,
+    "revenue": "109846381.399888"
+  },
+  "gold_indexes": [
+    {
+      "model": "gld_customer_metrics",
+      "index_name": "ix_gld_customer_metrics_id",
+      "is_unique": true
+    },
+    {
+      "model": "gld_product_performance",
+      "index_name": "ix_gld_product_performance_id",
+      "is_unique": true
+    },
+    {
+      "model": "gld_sales_summary",
+      "index_name": "ix_gld_sales_summary_date",
+      "is_unique": true
+    }
+  ],
+  "source_dates": [
+    {
+      "source": "Sales.SalesOrderHeader",
+      "first_order": "2011-05-31 00:00:00",
+      "last_order": "2014-06-30 00:00:00",
+      "last_modified": "2014-07-07 00:00:00"
+    }
+  ]
+}

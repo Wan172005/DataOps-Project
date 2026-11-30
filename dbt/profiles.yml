@@ -1,0 +1,18 @@
+dbt_airflow_project:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      driver: "{{ env_var('DBT_SQLSERVER_DRIVER', 'ODBC Driver 18 for SQL Server') }}"
+      server: "{{ env_var('DBT_SQLSERVER_HOST', 'sqlserver') }}"
+      port: 1433
+      database: AdventureWorks2014
+      schema: dbo
+      user: "{{ env_var('DBT_SQLSERVER_USER', 'imrandbtnew') }}"
+      password: "{{ env_var('DBT_SQLSERVER_PASSWORD', 'Imran@12345') }}"
+      windows_login: false
+      encrypt: true
+      trust_cert: true
+      threads: 4
+      login_timeout: 30
+      query_timeout: 300
