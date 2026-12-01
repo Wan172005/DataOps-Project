@@ -1,0 +1,648 @@
+{
+  "checked_at_utc": "2026-12-01T14:15:30.623818+00:00",
+  "status": "pass",
+  "build": {
+    "command": [
+      "dbt",
+      "build"
+    ],
+    "exit_code": 0,
+    "log": "artifacts/part2-build.log"
+  },
+  "coverage": {
+    "model_count": 13,
+    "test_count": 125,
+    "test_types": {
+      "accepted_values": 10,
+      "date_not_before": 7,
+      "date_range": 3,
+      "not_blank": 9,
+      "not_null": 22,
+      "numeric_range": 37,
+      "relationships": 15,
+      "singular": 6,
+      "unique": 16
+    },
+    "models": {
+      "gld_customer_metrics": {
+        "primary_key": "customer_id",
+        "primary_key_tests": [
+          "not_null",
+          "relationships",
+          "unique"
+        ],
+        "attached_test_count": 11
+      },
+      "slvr_customers": {
+        "primary_key": "customer_id",
+        "primary_key_tests": [
+          "not_null",
+          "relationships",
+          "unique"
+        ],
+        "attached_test_count": 6
+      },
+      "brnz_persons": {
+        "primary_key": "person_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 3
+      },
+      "brnz_customers": {
+        "primary_key": "customer_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 6
+      },
+      "gld_product_performance": {
+        "primary_key": "product_id",
+        "primary_key_tests": [
+          "not_null",
+          "relationships",
+          "unique"
+        ],
+        "attached_test_count": 9
+      },
+      "gld_sales_summary": {
+        "primary_key": "order_date",
+        "primary_key_tests": [
+          "date_range",
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 13
+      },
+      "slvr_sales_orders": {
+        "primary_key": "order_detail_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 24
+      },
+      "brnz_sales_orders": {
+        "primary_key": "sales_order_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 9
+      },
+      "brnz_sales_order_details": {
+        "primary_key": "order_detail_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 8
+      },
+      "slvr_products": {
+        "primary_key": "product_id",
+        "primary_key_tests": [
+          "not_null",
+          "relationships",
+          "unique"
+        ],
+        "attached_test_count": 13
+      },
+      "brnz_products": {
+        "primary_key": "product_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 10
+      },
+      "brnz_product_subcategories": {
+        "primary_key": "subcategory_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 4
+      },
+      "brnz_product_categories": {
+        "primary_key": "category_id",
+        "primary_key_tests": [
+          "not_null",
+          "unique"
+        ],
+        "attached_test_count": 3
+      }
+    }
+  },
+  "requirement_commands": {
+    "not_null": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:not_null"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-not_null.log",
+      "test_count": 22,
+      "passed": 22
+    },
+    "unique": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:unique"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-unique.log",
+      "test_count": 16,
+      "passed": 16
+    },
+    "relationships": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:relationships"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-relationships.log",
+      "test_count": 15,
+      "passed": 15
+    },
+    "accepted_values": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:accepted_values"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-accepted_values.log",
+      "test_count": 10,
+      "passed": 10
+    },
+    "numeric_range": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:numeric_range"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-numeric_range.log",
+      "test_count": 37,
+      "passed": 37
+    },
+    "date_range": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:date_range"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-date_range.log",
+      "test_count": 3,
+      "passed": 3
+    },
+    "date_not_before": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:date_not_before"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-date_not_before.log",
+      "test_count": 7,
+      "passed": 7
+    },
+    "not_blank": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_name:not_blank"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-not_blank.log",
+      "test_count": 9,
+      "passed": 9
+    },
+    "business_rules": {
+      "command": [
+        "dbt",
+        "test",
+        "--select",
+        "test_type:singular"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-business-rules.log",
+      "test_count": 6,
+      "passed": 6
+    }
+  },
+  "freshness_command": {
+    "command": [
+      "dbt",
+      "source",
+      "freshness"
+    ],
+    "exit_code": 1,
+    "log": "artifacts/part2-freshness.log"
+  },
+  "freshness": {
+    "source_count": 7,
+    "stale_count": 7,
+    "interpretation": "Historical snapshot is stale. This is not a freshness PASS.",
+    "sources": [
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks.Customer",
+        "status": "error",
+        "max_loaded_at": "2014-09-12T11:15:07.263000+00:00",
+        "age_seconds": 385614100.523325,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks.SalesOrderHeader",
+        "status": "error",
+        "max_loaded_at": "2014-07-07T00:00:00+00:00",
+        "age_seconds": 391443407.790406,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks_person.Person",
+        "status": "error",
+        "max_loaded_at": "2015-04-15T16:33:33.123000+00:00",
+        "age_seconds": 367018994.667406,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks.SalesOrderDetail",
+        "status": "error",
+        "max_loaded_at": "2014-06-30T00:00:00+00:00",
+        "age_seconds": 392048207.786325,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks_production.Product",
+        "status": "error",
+        "max_loaded_at": "2014-02-08T10:03:55.510000+00:00",
+        "age_seconds": 404280772.325367,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks_production.ProductCategory",
+        "status": "error",
+        "max_loaded_at": "2008-04-30T00:00:00+00:00",
+        "age_seconds": 586621007.872098,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      },
+      {
+        "source": "source.dbt_sqlserver_project.adventureworks_production.ProductSubcategory",
+        "status": "error",
+        "max_loaded_at": "2008-04-30T00:00:00+00:00",
+        "age_seconds": 586621007.876174,
+        "warn_after_hours": 24,
+        "error_after_hours": 48
+      }
+    ]
+  },
+  "negative_lab_setup": {
+    "command": [
+      "dbt",
+      "run",
+      "--select",
+      "qa_part2_invalid_rows",
+      "--vars",
+      "{\"enable_part2_test_lab\": true}",
+      "--target-path",
+      "target/part2-lab"
+    ],
+    "exit_code": 0,
+    "log": "artifacts/part2-negative-lab-setup.log"
+  },
+  "negative_lab_command": {
+    "command": [
+      "dbt",
+      "test",
+      "--select",
+      "qa_part2_invalid_rows",
+      "--store-failures",
+      "--vars",
+      "{\"enable_part2_test_lab\": true}",
+      "--target-path",
+      "target/part2-lab"
+    ],
+    "exit_code": 1,
+    "log": "artifacts/part2-negative-lab.log"
+  },
+  "negative_lab": {
+    "status": "expected failures observed",
+    "failed_tests": 9,
+    "note": "The unique test returns one duplicate-key group, representing two rows.",
+    "tests": [
+      {
+        "test": "accepted_values_qa_part2_invalid_rows_category__A__B",
+        "type": "accepted_values",
+        "column": "category",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"accepted_values_qa_part2_invalid_rows_category__A__B\""
+      },
+      {
+        "test": "date_range_qa_part2_invalid_rows_order_date__2000_01_01",
+        "type": "date_range",
+        "column": "order_date",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"date_range_qa_part2_invalid_rows_order_date__2000_01_01\""
+      },
+      {
+        "test": "date_not_before_qa_part2_invalid_rows_True__ship_date__order_date",
+        "type": "date_not_before",
+        "column": "ship_date",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"date_not_before_qa_part2_inval_2bae87d86e5b367300843edaf397cc93\""
+      },
+      {
+        "test": "not_blank_qa_part2_invalid_rows_label",
+        "type": "not_blank",
+        "column": "label",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"not_blank_qa_part2_invalid_rows_label\""
+      },
+      {
+        "test": "not_null_qa_part2_invalid_rows_record_id",
+        "type": "not_null",
+        "column": "record_id",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"not_null_qa_part2_invalid_rows_record_id\""
+      },
+      {
+        "test": "numeric_range_qa_part2_invalid_rows_discount__1__0",
+        "type": "numeric_range",
+        "column": "discount",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"numeric_range_qa_part2_invalid_rows_discount__1__0\""
+      },
+      {
+        "test": "relationships_qa_part2_invalid_rows_parent_id__category_id__ref_brnz_product_categories_",
+        "type": "relationships",
+        "column": "parent_id",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"relationships_qa_part2_invalid_caaa4fccea7ea467ea1b35a2fd3bffc9\""
+      },
+      {
+        "test": "numeric_range_qa_part2_invalid_rows_quantity__False__0",
+        "type": "numeric_range",
+        "column": "quantity",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"numeric_range_qa_part2_invalid_rows_quantity__False__0\""
+      },
+      {
+        "test": "unique_qa_part2_invalid_rows_record_id",
+        "type": "unique",
+        "column": "record_id",
+        "failures": 1,
+        "failure_relation": "\"AdventureWorks2014\".\"dbt_test__audit\".\"unique_qa_part2_invalid_rows_record_id\""
+      }
+    ]
+  },
+  "docs": {
+    "command": [
+      "dbt",
+      "docs",
+      "generate"
+    ],
+    "exit_code": 0,
+    "log": "artifacts/part2-docs.log"
+  },
+  "part1_regression": {
+    "command": [
+      "/usr/local/bin/python",
+      "scripts/verify_part1.py"
+    ],
+    "exit_code": 0,
+    "log": "artifacts/part2-part1-regression.log"
+  },
+  "part1_summary": {
+    "documented_columns": 125,
+    "model_count": 13,
+    "source_metrics": {
+      "orders": 31465,
+      "online_orders": 27659,
+      "offline_orders": 3806,
+      "units": 274914,
+      "revenue": "109846381.399888"
+    }
+  },
+  "requirement_inspections": {
+    "P1-B1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-B1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-B1.log"
+    },
+    "P1-B2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-B2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-B2.log"
+    },
+    "P1-B3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-B3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-B3.log"
+    },
+    "P1-B4": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-B4"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-B4.log"
+    },
+    "P1-S1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-S1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-S1.log"
+    },
+    "P1-S2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-S2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-S2.log"
+    },
+    "P1-S3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-S3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-S3.log"
+    },
+    "P1-S4": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-S4"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-S4.log"
+    },
+    "P1-G1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-G1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-G1.log"
+    },
+    "P1-G2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-G2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-G2.log"
+    },
+    "P1-G3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-G3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-G3.log"
+    },
+    "P1-G4": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P1-G4"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P1-G4.log"
+    },
+    "P2-S1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-S1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-S1.log"
+    },
+    "P2-S2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-S2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-S2.log"
+    },
+    "P2-S3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-S3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-S3.log"
+    },
+    "P2-S4": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-S4"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-S4.log"
+    },
+    "P2-C1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-C1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-C1.log"
+    },
+    "P2-C2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-C2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-C2.log"
+    },
+    "P2-C3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-C3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-C3.log"
+    },
+    "P2-F1": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-F1"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-F1.log"
+    },
+    "P2-F2": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-F2"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-F2.log"
+    },
+    "P2-F3": {
+      "command": [
+        "/usr/local/bin/python",
+        "scripts/inspect_requirement.py",
+        "P2-F3"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/part2-inspect-P2-F3.log"
+    }
+  },
+  "meaning": "Production model/data tests pass; QA errors are detected; all real sources are correctly reported stale."
+}

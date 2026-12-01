@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: qa_part2_invalid_rows
+    description: Opt-in isolated negative-test lab. Cases 1/11/12 are valid boundaries; cases 2..10 each demonstrate one validation failure. Disabled by default.
+    columns:
+      - name: case_id
+        description: Unique fixture row number used to explain the deliberate error.
+      - name: record_id
+        description: Case 2 is NULL and case 3 duplicates case 1.
+        data_tests:
+          - not_null
+          - unique
+      - name: parent_id
+        description: Case 4 references nonexistent category 9999.
+        data_tests:
+          - relationships:
+              to: ref('brnz_product_categories')
+              field: category_id
+      - name: category
+        description: Case 5 has X; only A and B are allowed.
+        data_tests:
+          - accepted_values:
+              values: ['A', 'B']
+      - name: quantity
+        description: Case 6 is negative; the minimum exclusive bound is zero.
+        data_tests:
+          - numeric_range:
+              min_value: 0
+              min_inclusive: false
+      - name: discount
+        description: Case 7 exceeds 1; 0 and 1 are valid inclusive boundaries.
+        data_tests:
+          - numeric_range:
+              min_value: 0
+              max_value: 1
+      - name: label
+        description: Case 8 contains only spaces.
+        data_tests:
+          - not_blank
+      - name: order_date
+        description: Case 9 precedes the lower bound.
+        data_tests:
+          - date_range:
+              min_date: '2000-01-01'
+      - name: ship_date
+        description: Case 10 precedes the order date; case 11 NULL and same-day case 12 are valid.
+        data_tests:
+          - date_not_before:
+              reference_column: order_date
+              allow_null: true

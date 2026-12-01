@@ -1,147 +1,246 @@
 version: 2
 models:
-  - name: "slvr_customers"
-    description: "Customer dimension joining Bronze customers and persons; one row per customer."
-    columns:
-      - name: "customer_id"
-        description: "Unique customer identifier; one row per Sales.Customer."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "account_number"
-        description: "Customer account number."
-      - name: "first_name"
-        description: "Person first name; Unknown when not available."
-      - name: "last_name"
-        description: "Person last name; Unknown when not available."
-      - name: "full_name"
-        description: "Store <StoreID> for stores, otherwise person full name with Unknown fallbacks."
-      - name: "customer_type"
-        description: "Store if StoreID is present, otherwise Individual."
-        data_tests:
-          - accepted_values:
-              values:
-                - "Store"
-                - "Individual"
-      - name: "email_promotion"
-        description: "Person email preference; null when no matching person exists."
-      - name: "store_id"
-        description: "Optional source store identifier."
-      - name: "territory_id"
-        description: "Sales territory identifier."
-      - name: "last_modified_date"
-        description: "Latest modification of the joined customer and person."
-  - name: "slvr_products"
-    description: "Product dimension joining Bronze products, subcategories and categories; one row per product."
-    columns:
-      - name: "product_id"
-        description: "Unique product identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "product_name"
-        description: "Trimmed source product name."
-      - name: "product_number"
-        description: "Trimmed source product code."
-      - name: "color"
-        description: "Source color, N/A when unspecified."
-      - name: "standard_cost"
-        description: "Current standard unit cost; not a historical accounting cost."
-      - name: "list_price"
-        description: "Current catalog price per unit."
-      - name: "subcategory_id"
-        description: "Optional source subcategory identifier."
-      - name: "subcategory_name"
-        description: "Subcategory label, Uncategorized if absent."
-      - name: "category_id"
-        description: "Optional parent category identifier."
-      - name: "category_name"
-        description: "Category label, Uncategorized if absent."
-      - name: "sell_start_date"
-        description: "First availability date."
-      - name: "sell_end_date"
-        description: "Optional last selling date."
-      - name: "is_discontinued"
-        description: "1 if source DiscontinuedDate exists, otherwise 0."
-      - name: "last_modified_date"
-        description: "Latest modification of product, subcategory and category."
-  - name: "slvr_sales_orders"
-    description: "Order-line fact joining Bronze headers and details. All statuses and invalid values are retained for testing rather than silently dropped."
-    columns:
-      - name: "sales_order_id"
-        description: "Parent order identifier; repeats across order lines."
-        data_tests:
-          - "not_null"
-          - relationships:
-              to: "ref('brnz_sales_orders')"
-              field: "sales_order_id"
-      - name: "order_detail_id"
-        description: "Unique order line identifier; model grain."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "order_date"
-        description: "Order placement date."
-        data_tests:
-          - "not_null"
-      - name: "due_date"
-        description: "Promised due date."
-      - name: "ship_date"
-        description: "Shipment date, nullable."
-      - name: "status"
-        description: "Source status 1..6; all statuses retained in Silver."
-        data_tests:
-          - accepted_values:
-              values:
-                - 1
-                - 2
-                - 3
-                - 4
-                - 5
-                - 6
-              quote: false
-      - name: "order_channel"
-        description: "Online if OnlineOrderFlag=1, otherwise Offline."
-        data_tests:
-          - accepted_values:
-              values:
-                - "Online"
-                - "Offline"
-      - name: "customer_id"
-        description: "Customer placing the order."
-        data_tests:
-          - "not_null"
-          - relationships:
-              to: "ref('slvr_customers')"
-              field: "customer_id"
-      - name: "territory_id"
-        description: "Order sales territory."
-      - name: "product_id"
-        description: "Ordered product."
-        data_tests:
-          - "not_null"
-          - relationships:
-              to: "ref('slvr_products')"
-              field: "product_id"
-      - name: "order_qty"
-        description: "Units ordered on this line."
-        data_tests:
-          - "not_null"
-      - name: "unit_price"
-        description: "Price per unit before discount."
-      - name: "unit_price_discount"
-        description: "Fractional discount between 0 and 1."
-      - name: "line_total"
-        description: "Source net merchandise line revenue, excluding tax and freight."
-        data_tests:
-          - "not_null"
-      - name: "gross_amount"
-        description: "Quantity multiplied by unit price, before discount."
-      - name: "discount_amount"
-        description: "Gross amount minus net line revenue."
-      - name: "effective_unit_price"
-        description: "Net line revenue divided by quantity; null for zero quantity."
-      - name: "has_discount"
-        description: "1 when the discount fraction is positive, otherwise 0."
-      - name: "last_modified_date"
-        description: "Latest modification of order header and line."
+- name: slvr_customers
+  description: Customer dimension joining Bronze customers and persons; one row per customer.
+  columns:
+  - name: customer_id
+    description: Unique customer identifier; one row per Sales.Customer.
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        to: ref('brnz_customers')
+        field: customer_id
+  - name: account_number
+    description: Customer account number.
+  - name: first_name
+    description: Person first name; Unknown when not available.
+  - name: last_name
+    description: Person last name; Unknown when not available.
+  - name: full_name
+    description: Store <StoreID> for stores, otherwise person full name with Unknown fallbacks.
+    data_tests:
+    - not_blank
+  - name: customer_type
+    description: Store if StoreID is present, otherwise Individual.
+    data_tests:
+    - accepted_values:
+        values:
+        - Store
+        - Individual
+  - name: email_promotion
+    description: Person email preference; null when no matching person exists.
+    data_tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        - 2
+        quote: false
+  - name: store_id
+    description: Optional source store identifier.
+  - name: territory_id
+    description: Sales territory identifier.
+  - name: last_modified_date
+    description: Latest modification of the joined customer and person.
+- name: slvr_products
+  description: Product dimension joining Bronze products, subcategories and categories; one row per product.
+  columns:
+  - name: product_id
+    description: Unique product identifier.
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        to: ref('brnz_products')
+        field: product_id
+  - name: product_name
+    description: Trimmed source product name.
+    data_tests:
+    - not_blank
+  - name: product_number
+    description: Trimmed source product code.
+    data_tests:
+    - not_null
+    - unique
+    - not_blank
+  - name: color
+    description: Source color, N/A when unspecified.
+  - name: standard_cost
+    description: Current standard unit cost; not a historical accounting cost.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: list_price
+    description: Current catalog price per unit.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: subcategory_id
+    description: Optional source subcategory identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_product_subcategories')
+        field: subcategory_id
+  - name: subcategory_name
+    description: Subcategory label, Uncategorized if absent.
+  - name: category_id
+    description: Optional parent category identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_product_categories')
+        field: category_id
+  - name: category_name
+    description: Category label, Uncategorized if absent.
+  - name: sell_start_date
+    description: First availability date.
+  - name: sell_end_date
+    description: Optional last selling date.
+    data_tests:
+    - date_not_before:
+        reference_column: sell_start_date
+        allow_null: true
+  - name: is_discontinued
+    description: 1 if source DiscontinuedDate exists, otherwise 0.
+    data_tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        quote: false
+  - name: last_modified_date
+    description: Latest modification of product, subcategory and category.
+- name: slvr_sales_orders
+  description: Order-line fact joining Bronze headers and details. All statuses and invalid values are retained
+    for testing rather than silently dropped.
+  columns:
+  - name: sales_order_id
+    description: Parent order identifier; repeats across order lines.
+    data_tests:
+    - not_null
+    - relationships:
+        to: ref('brnz_sales_orders')
+        field: sales_order_id
+  - name: order_detail_id
+    description: Unique order line identifier; model grain.
+    data_tests:
+    - not_null
+    - unique
+  - name: order_date
+    description: Order placement date.
+    data_tests:
+    - not_null
+    - date_range:
+        min_date: '2000-01-01'
+  - name: due_date
+    description: Promised due date.
+    data_tests:
+    - date_not_before:
+        reference_column: order_date
+  - name: ship_date
+    description: Shipment date, nullable.
+    data_tests:
+    - date_not_before:
+        reference_column: order_date
+        allow_null: true
+  - name: status
+    description: Source status 1..6; all statuses retained in Silver.
+    data_tests:
+    - accepted_values:
+        values:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        quote: false
+  - name: order_channel
+    description: Online if OnlineOrderFlag=1, otherwise Offline.
+    data_tests:
+    - accepted_values:
+        values:
+        - Online
+        - Offline
+  - name: customer_id
+    description: Customer placing the order.
+    data_tests:
+    - not_null
+    - relationships:
+        to: ref('slvr_customers')
+        field: customer_id
+  - name: territory_id
+    description: Order sales territory.
+  - name: product_id
+    description: Ordered product.
+    data_tests:
+    - not_null
+    - relationships:
+        to: ref('slvr_products')
+        field: product_id
+  - name: order_qty
+    description: Units ordered on this line.
+    data_tests:
+    - not_null
+    - numeric_range:
+        min_value: 0
+        min_inclusive: false
+        allow_null: false
+  - name: unit_price
+    description: Price per unit before discount.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: unit_price_discount
+    description: Fractional discount between 0 and 1.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+        max_value: 1
+  - name: line_total
+    description: Source net merchandise line revenue, excluding tax and freight.
+    data_tests:
+    - not_null
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: gross_amount
+    description: Quantity multiplied by unit price, before discount.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: discount_amount
+    description: Gross amount minus net line revenue.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: effective_unit_price
+    description: Net line revenue divided by quantity; null for zero quantity.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: has_discount
+    description: 1 when the discount fraction is positive, otherwise 0.
+    data_tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        quote: false
+  - name: last_modified_date
+    description: Latest modification of order header and line.

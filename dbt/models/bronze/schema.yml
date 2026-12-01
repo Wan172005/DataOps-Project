@@ -1,138 +1,253 @@
 version: 2
 models:
-  - name: "brnz_customers"
-    description: "One row per customer_id; projects and standardizes Sales.Customer without joins or row filtering."
-    columns:
-      - name: "customer_id"
-        description: "Unique customer identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "person_id"
-        description: "Optional Person.BusinessEntityID; null for store-only customers."
-      - name: "store_id"
-        description: "Optional store identifier."
-      - name: "territory_id"
-        description: "Sales territory identifier."
-      - name: "account_number"
-        description: "Trimmed customer account number."
-      - name: "last_modified_date"
-        description: "Source modification timestamp; not ingestion time."
-  - name: "brnz_persons"
-    description: "One row per person_id; projects and standardizes Person.Person without joins or row filtering."
-    columns:
-      - name: "person_id"
-        description: "Unique person identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "first_name"
-        description: "Trimmed first name; blank becomes null."
-      - name: "last_name"
-        description: "Trimmed last name; blank becomes null."
-      - name: "email_promotion"
-        description: "Email preference: 0 none, 1 AdventureWorks, 2 partners."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
-  - name: "brnz_products"
-    description: "One row per product_id; projects and standardizes Production.Product without joins or row filtering."
-    columns:
-      - name: "product_id"
-        description: "Unique product identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "product_name"
-        description: "Trimmed product name."
-      - name: "product_number"
-        description: "Trimmed product code."
-      - name: "color"
-        description: "Trimmed color; unspecified remains null."
-      - name: "standard_cost"
-        description: "Current standard unit cost; not historical cost."
-      - name: "list_price"
-        description: "Current list unit price."
-      - name: "subcategory_id"
-        description: "Optional product subcategory identifier."
-      - name: "sell_start_date"
-        description: "Date the product became available."
-      - name: "sell_end_date"
-        description: "Optional end of selling period."
-      - name: "discontinued_date"
-        description: "Optional discontinuation date."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
-  - name: "brnz_product_subcategories"
-    description: "One row per subcategory_id; projects and standardizes Production.ProductSubcategory without joins or row filtering."
-    columns:
-      - name: "subcategory_id"
-        description: "Unique subcategory identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "category_id"
-        description: "Parent product category identifier."
-      - name: "subcategory_name"
-        description: "Trimmed subcategory name."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
-  - name: "brnz_product_categories"
-    description: "One row per category_id; projects and standardizes Production.ProductCategory without joins or row filtering."
-    columns:
-      - name: "category_id"
-        description: "Unique category identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "category_name"
-        description: "Trimmed category name."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
-  - name: "brnz_sales_orders"
-    description: "One row per sales_order_id; projects and standardizes Sales.SalesOrderHeader without joins or row filtering."
-    columns:
-      - name: "sales_order_id"
-        description: "Unique order header identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "order_date"
-        description: "Order placement date."
-      - name: "due_date"
-        description: "Promised due date."
-      - name: "ship_date"
-        description: "Actual shipment date; null if not shipped."
-      - name: "status"
-        description: "1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled."
-      - name: "online_order_flag"
-        description: "1 online; 0 salesperson/offline order."
-      - name: "customer_id"
-        description: "Customer placing the order."
-      - name: "territory_id"
-        description: "Sales territory identifier."
-      - name: "subtotal"
-        description: "Header merchandise subtotal, excluding tax and freight."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
-  - name: "brnz_sales_order_details"
-    description: "One row per order_detail_id; projects and standardizes Sales.SalesOrderDetail without joins or row filtering."
-    columns:
-      - name: "order_detail_id"
-        description: "Unique sales order line identifier."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "sales_order_id"
-        description: "Parent order identifier."
-      - name: "product_id"
-        description: "Ordered product identifier."
-      - name: "order_qty"
-        description: "Number of units on this order line."
-      - name: "unit_price"
-        description: "Unit selling price before line discount."
-      - name: "unit_price_discount"
-        description: "Discount fraction, e.g. 0.10 means 10 percent."
-      - name: "line_total"
-        description: "Net merchandise amount: quantity * unit price * (1-discount)."
-      - name: "last_modified_date"
-        description: "Source modification timestamp."
+- name: brnz_customers
+  description: One row per customer_id; projects and standardizes Sales.Customer without joins or row filtering.
+  columns:
+  - name: customer_id
+    description: Unique customer identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: person_id
+    description: Optional Person.BusinessEntityID; null for store-only customers.
+    data_tests:
+    - relationships:
+        to: ref('brnz_persons')
+        field: person_id
+  - name: store_id
+    description: Optional store identifier.
+  - name: territory_id
+    description: Sales territory identifier.
+  - name: account_number
+    description: Trimmed customer account number.
+    data_tests:
+    - not_null
+    - unique
+    - not_blank
+  - name: last_modified_date
+    description: Source modification timestamp; not ingestion time.
+- name: brnz_persons
+  description: One row per person_id; projects and standardizes Person.Person without joins or row filtering.
+  columns:
+  - name: person_id
+    description: Unique person identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: first_name
+    description: Trimmed first name; blank becomes null.
+  - name: last_name
+    description: Trimmed last name; blank becomes null.
+  - name: email_promotion
+    description: 'Email preference: 0 none, 1 AdventureWorks, 2 partners.'
+    data_tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        - 2
+        quote: false
+  - name: last_modified_date
+    description: Source modification timestamp.
+- name: brnz_products
+  description: One row per product_id; projects and standardizes Production.Product without joins or row filtering.
+  columns:
+  - name: product_id
+    description: Unique product identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: product_name
+    description: Trimmed product name.
+    data_tests:
+    - not_blank
+  - name: product_number
+    description: Trimmed product code.
+    data_tests:
+    - not_null
+    - unique
+    - not_blank
+  - name: color
+    description: Trimmed color; unspecified remains null.
+  - name: standard_cost
+    description: Current standard unit cost; not historical cost.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: list_price
+    description: Current list unit price.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: subcategory_id
+    description: Optional product subcategory identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_product_subcategories')
+        field: subcategory_id
+  - name: sell_start_date
+    description: Date the product became available.
+  - name: sell_end_date
+    description: Optional end of selling period.
+    data_tests:
+    - date_not_before:
+        reference_column: sell_start_date
+        allow_null: true
+  - name: discontinued_date
+    description: Optional discontinuation date.
+  - name: last_modified_date
+    description: Source modification timestamp.
+- name: brnz_product_subcategories
+  description: One row per subcategory_id; projects and standardizes Production.ProductSubcategory without joins
+    or row filtering.
+  columns:
+  - name: subcategory_id
+    description: Unique subcategory identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: category_id
+    description: Parent product category identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_product_categories')
+        field: category_id
+  - name: subcategory_name
+    description: Trimmed subcategory name.
+    data_tests:
+    - not_blank
+  - name: last_modified_date
+    description: Source modification timestamp.
+- name: brnz_product_categories
+  description: One row per category_id; projects and standardizes Production.ProductCategory without joins or row
+    filtering.
+  columns:
+  - name: category_id
+    description: Unique category identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: category_name
+    description: Trimmed category name.
+    data_tests:
+    - not_blank
+  - name: last_modified_date
+    description: Source modification timestamp.
+- name: brnz_sales_orders
+  description: One row per sales_order_id; projects and standardizes Sales.SalesOrderHeader without joins or row
+    filtering.
+  columns:
+  - name: sales_order_id
+    description: Unique order header identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: order_date
+    description: Order placement date.
+    data_tests:
+    - date_range:
+        min_date: '2000-01-01'
+  - name: due_date
+    description: Promised due date.
+    data_tests:
+    - date_not_before:
+        reference_column: order_date
+  - name: ship_date
+    description: Actual shipment date; null if not shipped.
+    data_tests:
+    - date_not_before:
+        reference_column: order_date
+        allow_null: true
+  - name: status
+    description: 1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled.
+    data_tests:
+    - accepted_values:
+        values:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        quote: false
+  - name: online_order_flag
+    description: 1 online; 0 salesperson/offline order.
+    data_tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        quote: false
+  - name: customer_id
+    description: Customer placing the order.
+    data_tests:
+    - relationships:
+        to: ref('brnz_customers')
+        field: customer_id
+  - name: territory_id
+    description: Sales territory identifier.
+  - name: subtotal
+    description: Header merchandise subtotal, excluding tax and freight.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: last_modified_date
+    description: Source modification timestamp.
+- name: brnz_sales_order_details
+  description: One row per order_detail_id; projects and standardizes Sales.SalesOrderDetail without joins or row
+    filtering.
+  columns:
+  - name: order_detail_id
+    description: Unique sales order line identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: sales_order_id
+    description: Parent order identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_sales_orders')
+        field: sales_order_id
+  - name: product_id
+    description: Ordered product identifier.
+    data_tests:
+    - relationships:
+        to: ref('brnz_products')
+        field: product_id
+  - name: order_qty
+    description: Number of units on this order line.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: false
+        allow_null: false
+  - name: unit_price
+    description: Unit selling price before line discount.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: unit_price_discount
+    description: Discount fraction, e.g. 0.10 means 10 percent.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+        max_value: 1
+  - name: line_total
+    description: 'Net merchandise amount: quantity * unit price * (1-discount).'
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: last_modified_date
+    description: Source modification timestamp.

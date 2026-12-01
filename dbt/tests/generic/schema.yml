@@ -1,0 +1,33 @@
+version: 2
+macros:
+  - name: test_numeric_range
+    description: Reject NULL by default and numbers outside configurable inclusive/exclusive limits. Used for positive quantities, nonnegative money and fractional discounts.
+    arguments:
+      - {name: model, type: Relation, description: Relation supplied by dbt.}
+      - {name: column_name, type: string, description: Numeric column to validate.}
+      - {name: min_value, type: number, description: Optional lower bound.}
+      - {name: max_value, type: number, description: Optional upper bound.}
+      - {name: min_inclusive, type: boolean, description: Whether equality to the lower bound is allowed.}
+      - {name: max_inclusive, type: boolean, description: Whether equality to the upper bound is allowed.}
+      - {name: allow_null, type: boolean, description: Whether NULL is a valid business value.}
+  - name: test_date_range
+    description: Reject dates before min_date or after max_date (today UTC by default). This validates plausibility and does not claim historical data is fresh.
+    arguments:
+      - {name: model, type: Relation, description: Relation supplied by dbt.}
+      - {name: column_name, type: string, description: Date or datetime column.}
+      - {name: min_date, type: string, description: ISO lower bound YYYY-MM-DD.}
+      - {name: max_date, type: string, description: Optional ISO upper bound; defaults to today UTC.}
+      - {name: allow_null, type: boolean, description: Allow missing optional dates.}
+  - name: test_date_not_before
+    description: Reject an end date earlier than its reference/start date. A non-NULL end with NULL reference also fails.
+    arguments:
+      - {name: model, type: Relation, description: Relation supplied by dbt.}
+      - {name: column_name, type: string, description: End date column.}
+      - {name: reference_column, type: string, description: Start date column.}
+      - {name: allow_null, type: boolean, description: Allow optional end dates to be NULL.}
+  - name: test_not_blank
+    description: Reject empty strings and strings containing only ordinary spaces after trim. NULL fails unless explicitly allowed. Tabs/newlines are outside this test's scope.
+    arguments:
+      - {name: model, type: Relation, description: Relation supplied by dbt.}
+      - {name: column_name, type: string, description: Character column.}
+      - {name: allow_null, type: boolean, description: Allow NULL strings.}

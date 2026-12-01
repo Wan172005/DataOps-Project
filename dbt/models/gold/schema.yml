@@ -1,95 +1,216 @@
 version: 2
 models:
-  - name: "gld_sales_summary"
-    description: "Daily shipped-sales mart, one row per order date. Status=5 only; net merchandise amounts exclude tax/freight."
-    columns:
-      - name: "order_date"
-        description: "Unique order placement date with shipped sales."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "total_orders"
-        description: "Distinct shipped order count."
-      - name: "unique_customers"
-        description: "Distinct customers with shipped orders."
-      - name: "total_items_sold"
-        description: "Sum of units on shipped order lines."
-      - name: "total_revenue"
-        description: "Net shipped merchandise revenue; excludes tax and freight."
-      - name: "avg_order_value"
-        description: "Total net revenue divided by distinct shipped orders."
-      - name: "avg_order_line_value"
-        description: "Unweighted mean net order-line revenue; distinct from average order value."
-      - name: "online_orders"
-        description: "Distinct online shipped orders; an order with multiple lines counts once."
-      - name: "offline_orders"
-        description: "Distinct offline shipped orders."
-      - name: "discounted_revenue"
-        description: "Net revenue from lines with a positive discount fraction."
-      - name: "total_discount_amount"
-        description: "Sum of gross minus net line revenue."
-  - name: "gld_customer_metrics"
-    description: "Customer lifetime shipped-sales mart, one row per customer including nonbuyers."
-    columns:
-      - name: "customer_id"
-        description: "Unique customer identifier; includes customers without shipped sales."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "full_name"
-        description: "Display name from Silver customer."
-      - name: "customer_type"
-        description: "Store or Individual."
-        data_tests:
-          - accepted_values:
-              values:
-                - "Store"
-                - "Individual"
-      - name: "territory_id"
-        description: "Customer sales territory."
-      - name: "total_orders"
-        description: "Distinct shipped orders, zero if none."
-      - name: "total_revenue"
-        description: "Net shipped merchandise revenue, zero if none."
-      - name: "avg_order_value"
-        description: "Net revenue divided by distinct orders, zero if no shipped orders."
-      - name: "total_items_purchased"
-        description: "Total shipped units, zero if none."
-      - name: "first_order_date"
-        description: "First shipped order placement date; null if none."
-      - name: "last_order_date"
-        description: "Last shipped order placement date; null if none."
-      - name: "orders_with_discount"
-        description: "Distinct shipped orders containing at least one discounted line."
-  - name: "gld_product_performance"
-    description: "Product shipped-sales mart, one row per product including unsold products; profit uses current standard cost."
-    columns:
-      - name: "product_id"
-        description: "Unique product identifier; includes products with no shipped sales."
-        data_tests:
-          - "not_null"
-          - "unique"
-      - name: "product_name"
-        description: "Product name."
-      - name: "category_name"
-        description: "Product category label."
-      - name: "subcategory_name"
-        description: "Product subcategory label."
-      - name: "color"
-        description: "Product color or N/A."
-      - name: "list_price"
-        description: "Current catalog price."
-      - name: "standard_cost"
-        description: "Current standard unit cost."
-      - name: "total_orders"
-        description: "Distinct shipped orders containing this product; not additive across products."
-      - name: "total_quantity_sold"
-        description: "Units shipped, zero if none."
-      - name: "total_revenue"
-        description: "Net shipped merchandise revenue, zero if none."
-      - name: "avg_selling_price"
-        description: "Net revenue divided by units sold (quantity weighted); null if no units."
-      - name: "estimated_profit"
-        description: "Net revenue minus units multiplied by CURRENT standard cost; estimate, not realized profit."
-      - name: "estimated_profit_margin_pct"
-        description: "100 * estimated profit / net revenue; null for zero revenue."
+- name: gld_sales_summary
+  description: Daily shipped-sales mart, one row per order date. Status=5 only; net merchandise amounts exclude
+    tax/freight.
+  columns:
+  - name: order_date
+    description: Unique order placement date with shipped sales.
+    data_tests:
+    - not_null
+    - unique
+    - date_range:
+        min_date: '2000-01-01'
+  - name: total_orders
+    description: Distinct shipped order count.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: unique_customers
+    description: Distinct customers with shipped orders.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_items_sold
+    description: Sum of units on shipped order lines.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_revenue
+    description: Net shipped merchandise revenue; excludes tax and freight.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: avg_order_value
+    description: Total net revenue divided by distinct shipped orders.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: avg_order_line_value
+    description: Unweighted mean net order-line revenue; distinct from average order value.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: online_orders
+    description: Distinct online shipped orders; an order with multiple lines counts once.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: offline_orders
+    description: Distinct offline shipped orders.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: discounted_revenue
+    description: Net revenue from lines with a positive discount fraction.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_discount_amount
+    description: Sum of gross minus net line revenue.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+- name: gld_customer_metrics
+  description: Customer lifetime shipped-sales mart, one row per customer including nonbuyers.
+  columns:
+  - name: customer_id
+    description: Unique customer identifier; includes customers without shipped sales.
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        to: ref('slvr_customers')
+        field: customer_id
+  - name: full_name
+    description: Display name from Silver customer.
+    data_tests:
+    - not_blank
+  - name: customer_type
+    description: Store or Individual.
+    data_tests:
+    - accepted_values:
+        values:
+        - Store
+        - Individual
+  - name: territory_id
+    description: Customer sales territory.
+  - name: total_orders
+    description: Distinct shipped orders, zero if none.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_revenue
+    description: Net shipped merchandise revenue, zero if none.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: avg_order_value
+    description: Net revenue divided by distinct orders, zero if no shipped orders.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_items_purchased
+    description: Total shipped units, zero if none.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: first_order_date
+    description: First shipped order placement date; null if none.
+  - name: last_order_date
+    description: Last shipped order placement date; null if none.
+    data_tests:
+    - date_not_before:
+        reference_column: first_order_date
+        allow_null: true
+  - name: orders_with_discount
+    description: Distinct shipped orders containing at least one discounted line.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+- name: gld_product_performance
+  description: Product shipped-sales mart, one row per product including unsold products; profit uses current standard
+    cost.
+  columns:
+  - name: product_id
+    description: Unique product identifier; includes products with no shipped sales.
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        to: ref('slvr_products')
+        field: product_id
+  - name: product_name
+    description: Product name.
+  - name: category_name
+    description: Product category label.
+  - name: subcategory_name
+    description: Product subcategory label.
+  - name: color
+    description: Product color or N/A.
+  - name: list_price
+    description: Current catalog price.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: standard_cost
+    description: Current standard unit cost.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_orders
+    description: Distinct shipped orders containing this product; not additive across products.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_quantity_sold
+    description: Units shipped, zero if none.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_revenue
+    description: Net shipped merchandise revenue, zero if none.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: avg_selling_price
+    description: Net revenue divided by units sold (quantity weighted); null if no units.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: true
+  - name: estimated_profit
+    description: Net revenue minus units multiplied by CURRENT standard cost; estimate, not realized profit.
+  - name: estimated_profit_margin_pct
+    description: 100 * estimated profit / net revenue; null for zero revenue.

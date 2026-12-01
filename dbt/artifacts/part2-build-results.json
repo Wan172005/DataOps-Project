@@ -1,0 +1,3787 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-12-01T14:15:45.776328Z",
+    "invocation_id": "66b0db77-b000-406d-8213-9df05a287ae3",
+    "env": {}
+  },
+  "results": [
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:35.803305Z",
+          "completed_at": "2026-12-01T14:15:35.820709Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:35.866882Z",
+          "completed_at": "2026-12-01T14:15:36.273417Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.5050036907196045,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_product_subcategories",
+      "compiled": true,
+      "compiled_code": "select\n    ProductSubcategoryID as subcategory_id,\n    ProductCategoryID as category_id,\n    nullif(ltrim(rtrim(Name)), '') as subcategory_name,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Production\".\"ProductSubcategory\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:35.798501Z",
+          "completed_at": "2026-12-01T14:15:35.813663Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:35.842876Z",
+          "completed_at": "2026-12-01T14:15:36.275338Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.5086226463317871,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_product_categories",
+      "compiled": true,
+      "compiled_code": "select\n    ProductCategoryID as category_id,\n    nullif(ltrim(rtrim(Name)), '') as category_name,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Production\".\"ProductCategory\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:35.786700Z",
+          "completed_at": "2026-12-01T14:15:35.812922Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:35.815492Z",
+          "completed_at": "2026-12-01T14:15:36.277070Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.5132594108581543,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_customers",
+      "compiled": true,
+      "compiled_code": "select\n    CustomerID as customer_id,\n    PersonID as person_id,\n    StoreID as store_id,\n    TerritoryID as territory_id,\n    nullif(ltrim(rtrim(AccountNumber)), '') as account_number,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Sales\".\"Customer\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_customers\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:35.794605Z",
+          "completed_at": "2026-12-01T14:15:35.814380Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:35.861971Z",
+          "completed_at": "2026-12-01T14:15:36.278995Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.5129804611206055,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_persons",
+      "compiled": true,
+      "compiled_code": "select\n    BusinessEntityID as person_id,\n    nullif(ltrim(rtrim(FirstName)), '') as first_name,\n    nullif(ltrim(rtrim(LastName)), '') as last_name,\n    EmailPromotion as email_promotion,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Person\".\"Person\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_persons\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.335563Z",
+          "completed_at": "2026-12-01T14:15:36.358860Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.373077Z",
+          "completed_at": "2026-12-01T14:15:36.463040Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1588132381439209,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_brnz_product_subcategories_subcategory_name.022494d3d8",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\nwhere\n     subcategory_name is null or \n    (subcategory_name is not null and len(ltrim(rtrim(subcategory_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.324422Z",
+          "completed_at": "2026-12-01T14:15:36.349404Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.353012Z",
+          "completed_at": "2026-12-01T14:15:36.586278Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.2857542037963867,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_products",
+      "compiled": true,
+      "compiled_code": "select\n    ProductID as product_id,\n    nullif(ltrim(rtrim(Name)), '') as product_name,\n    nullif(ltrim(rtrim(ProductNumber)), '') as product_number,\n    nullif(ltrim(rtrim(Color)), '') as color,\n    cast(StandardCost as decimal(19,4)) as standard_cost,\n    cast(ListPrice as decimal(19,4)) as list_price,\n    ProductSubcategoryID as subcategory_id,\n    cast(SellStartDate as date) as sell_start_date,\n    cast(SellEndDate as date) as sell_end_date,\n    cast(DiscontinuedDate as date) as discontinued_date,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Production\".\"Product\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_products\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.328496Z",
+          "completed_at": "2026-12-01T14:15:36.350119Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.360804Z",
+          "completed_at": "2026-12-01T14:15:36.589313Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.28629183769226074,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_sales_order_details",
+      "compiled": true,
+      "compiled_code": "select\n    SalesOrderDetailID as order_detail_id,\n    SalesOrderID as sales_order_id,\n    ProductID as product_id,\n    cast(OrderQty as int) as order_qty,\n    cast(UnitPrice as decimal(19,4)) as unit_price,\n    cast(UnitPriceDiscount as decimal(9,6)) as unit_price_discount,\n    cast(LineTotal as decimal(19,6)) as line_total,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Sales\".\"SalesOrderDetail\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.331912Z",
+          "completed_at": "2026-12-01T14:15:36.358242Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.365561Z",
+          "completed_at": "2026-12-01T14:15:36.591632Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.2868635654449463,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.brnz_sales_orders",
+      "compiled": true,
+      "compiled_code": "select\n    SalesOrderID as sales_order_id,\n    cast(OrderDate as date) as order_date,\n    cast(DueDate as date) as due_date,\n    cast(ShipDate as date) as ship_date,\n    Status as status,\n    cast(OnlineOrderFlag as int) as online_order_flag,\n    CustomerID as customer_id,\n    TerritoryID as territory_id,\n    cast(SubTotal as decimal(19,4)) as subtotal,\n    cast(ModifiedDate as datetime2) as last_modified_date\nfrom \"AdventureWorks2014\".\"Sales\".\"SalesOrderHeader\"",
+      "relation_name": "\"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.518036Z",
+          "completed_at": "2026-12-01T14:15:36.539627Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.542479Z",
+          "completed_at": "2026-12-01T14:15:36.607678Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.12165999412536621,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_product_subcategories_subcategory_id.99c6bc3ea1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect subcategory_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\nwhere subcategory_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.650377Z",
+          "completed_at": "2026-12-01T14:15:36.671436Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.727594Z",
+          "completed_at": "2026-12-01T14:15:36.806082Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.19034028053283691,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_product_categories_category_id.133663d21d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect category_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\nwhere category_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.644210Z",
+          "completed_at": "2026-12-01T14:15:36.673090Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.732129Z",
+          "completed_at": "2026-12-01T14:15:36.808547Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.19587016105651855,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_brnz_product_categories_category_name.0272bcb802",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\nwhere\n     category_name is null or \n    (category_name is not null and len(ltrim(rtrim(category_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.635141Z",
+          "completed_at": "2026-12-01T14:15:36.670745Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.674487Z",
+          "completed_at": "2026-12-01T14:15:36.810821Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.19880962371826172,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_product_subcategories_subcategory_id.c94f109687",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    subcategory_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\nwhere subcategory_id is not null\ngroup by subcategory_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.661533Z",
+          "completed_at": "2026-12-01T14:15:36.735467Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.740927Z",
+          "completed_at": "2026-12-01T14:15:36.820148Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.17688250541687012,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_product_subcategories_category_id__category_id__ref_brnz_product_categories_.5a73b4f3fd",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select category_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\n    where category_id is not null\n),\n\nparent as (\n    select category_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.853556Z",
+          "completed_at": "2026-12-01T14:15:36.882748Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.889247Z",
+          "completed_at": "2026-12-01T14:15:36.964428Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13019371032714844,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_product_categories_category_id.43ea547d8e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    category_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\nwhere category_id is not null\ngroup by category_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.875070Z",
+          "completed_at": "2026-12-01T14:15:36.897200Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.901935Z",
+          "completed_at": "2026-12-01T14:15:36.971487Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.11509871482849121,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_customers_customer_id.b4d91ba4e5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.002026Z",
+          "completed_at": "2026-12-01T14:15:37.019090Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.022036Z",
+          "completed_at": "2026-12-01T14:15:37.084935Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09189820289611816,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_customers_customer_id.78e1c63f73",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.098981Z",
+          "completed_at": "2026-12-01T14:15:37.121713Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.123473Z",
+          "completed_at": "2026-12-01T14:15:37.309648Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.2176227569580078,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_brnz_persons_email_promotion__False__0__1__2.a0699aca43",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        email_promotion as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_persons\"\n    group by email_promotion\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    0,1,2\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.325206Z",
+          "completed_at": "2026-12-01T14:15:37.340546Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.341877Z",
+          "completed_at": "2026-12-01T14:15:37.383152Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.06489396095275879,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_persons_person_id.48e3a28936",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect person_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_persons\"\nwhere person_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.865575Z",
+          "completed_at": "2026-12-01T14:15:36.883313Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.894351Z",
+          "completed_at": "2026-12-01T14:15:37.411848Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.5687780380249023,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_customers_account_number.674380ab29",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect account_number\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\nwhere account_number is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.433108Z",
+          "completed_at": "2026-12-01T14:15:37.448520Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.450822Z",
+          "completed_at": "2026-12-01T14:15:37.509885Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.08652901649475098,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_persons_person_id.ea2f9a8f15",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    person_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_persons\"\nwhere person_id is not null\ngroup by person_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.397882Z",
+          "completed_at": "2026-12-01T14:15:37.414145Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.417313Z",
+          "completed_at": "2026-12-01T14:15:37.519911Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1325538158416748,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_customers_person_id__person_id__ref_brnz_persons_.a0df147130",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select person_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\n    where person_id is not null\n),\n\nparent as (\n    select person_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_persons\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.991571Z",
+          "completed_at": "2026-12-01T14:15:37.013520Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.015604Z",
+          "completed_at": "2026-12-01T14:15:37.546069Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.5669982433319092,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_customers_account_number.6bc21b343f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    account_number as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\nwhere account_number is not null\ngroup by account_number\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.538086Z",
+          "completed_at": "2026-12-01T14:15:37.559977Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.563229Z",
+          "completed_at": "2026-12-01T14:15:37.633147Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10577654838562012,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_brnz_products_True__sell_end_date__sell_start_date.699f9e88a6",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere\n    \n    (\n        sell_end_date is not null\n        and (sell_start_date is null or sell_end_date < sell_start_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.581582Z",
+          "completed_at": "2026-12-01T14:15:37.598955Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.600544Z",
+          "completed_at": "2026-12-01T14:15:37.657374Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.08986020088195801,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_brnz_products_product_number.47fe4503cf",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere\n     product_number is null or \n    (product_number is not null and len(ltrim(rtrim(product_number))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.554140Z",
+          "completed_at": "2026-12-01T14:15:37.572837Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.575991Z",
+          "completed_at": "2026-12-01T14:15:37.709524Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.16805696487426758,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_brnz_products_product_name.b28c938321",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere\n     product_name is null or \n    (product_name is not null and len(ltrim(rtrim(product_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.649839Z",
+          "completed_at": "2026-12-01T14:15:37.663320Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.665045Z",
+          "completed_at": "2026-12-01T14:15:37.726917Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.09053850173950195,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_products_product_id.45a1a1db06",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere product_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.677994Z",
+          "completed_at": "2026-12-01T14:15:37.691679Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.694180Z",
+          "completed_at": "2026-12-01T14:15:37.774946Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1114203929901123,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_products_product_number.d43158898c",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_number\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere product_number is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:36.858391Z",
+          "completed_at": "2026-12-01T14:15:36.881995Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:36.884460Z",
+          "completed_at": "2026-12-01T14:15:37.791985Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.9586520195007324,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_brnz_customers_account_number.f96ff972ae",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\nwhere\n     account_number is null or \n    (account_number is not null and len(ltrim(rtrim(account_number))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.766094Z",
+          "completed_at": "2026-12-01T14:15:37.781230Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.785876Z",
+          "completed_at": "2026-12-01T14:15:37.866892Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.11111879348754883,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_products_False__standard_cost__True__0.c971333727",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere\n     standard_cost is null or \n    (\n        standard_cost is not null and (\n            1 = 0\n            \n            or standard_cost < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.743765Z",
+          "completed_at": "2026-12-01T14:15:37.772256Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.776235Z",
+          "completed_at": "2026-12-01T14:15:37.869152Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.144423246383667,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_products_False__list_price__True__0.00547e65ee",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere\n     list_price is null or \n    (\n        list_price is not null and (\n            1 = 0\n            \n            or list_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.820576Z",
+          "completed_at": "2026-12-01T14:15:37.842413Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.847512Z",
+          "completed_at": "2026-12-01T14:15:37.930286Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13029193878173828,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_products_subcategory_id__subcategory_id__ref_brnz_product_subcategories_.b3e927109d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select subcategory_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\n    where subcategory_id is not null\n),\n\nparent as (\n    select subcategory_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.833568Z",
+          "completed_at": "2026-12-01T14:15:37.846478Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.853064Z",
+          "completed_at": "2026-12-01T14:15:37.932478Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.1149752140045166,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_products_product_id.af9cdcef59",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere product_id is not null\ngroup by product_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.901107Z",
+          "completed_at": "2026-12-01T14:15:37.923334Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.926294Z",
+          "completed_at": "2026-12-01T14:15:38.002749Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.11872458457946777,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_products_product_number.67f937034a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_number as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\nwhere product_number is not null\ngroup by product_number\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.906291Z",
+          "completed_at": "2026-12-01T14:15:37.917619Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.919433Z",
+          "completed_at": "2026-12-01T14:15:38.005407Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.11908745765686035,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_sales_order_details_order_detail_id.ff81f64523",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_detail_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere order_detail_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.974326Z",
+          "completed_at": "2026-12-01T14:15:37.988572Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.993341Z",
+          "completed_at": "2026-12-01T14:15:38.118012Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.15984129905700684,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_sales_order_details_False__order_qty__False__0.032ad81907",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere\n     order_qty is null or \n    (\n        order_qty is not null and (\n            1 = 0\n            \n            or order_qty <= 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.045694Z",
+          "completed_at": "2026-12-01T14:15:38.059592Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.063629Z",
+          "completed_at": "2026-12-01T14:15:38.183198Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.15230727195739746,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_sales_order_details_False__unit_price_discount__1__True__0.c4d23d3ec3",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere\n     unit_price_discount is null or \n    (\n        unit_price_discount is not null and (\n            1 = 0\n            \n            or unit_price_discount < 0\n            \n            \n            or unit_price_discount > 1\n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.129743Z",
+          "completed_at": "2026-12-01T14:15:38.143865Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.145746Z",
+          "completed_at": "2026-12-01T14:15:38.219744Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.10367631912231445,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_sales_order_details_product_id__product_id__ref_brnz_products_.a8336ae813",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.039782Z",
+          "completed_at": "2026-12-01T14:15:38.058488Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.060197Z",
+          "completed_at": "2026-12-01T14:15:38.251830Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.23178815841674805,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_sales_order_details_False__unit_price__True__0.048ff58155",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere\n     unit_price is null or \n    (\n        unit_price is not null and (\n            1 = 0\n            \n            or unit_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:37.968084Z",
+          "completed_at": "2026-12-01T14:15:37.987405Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:37.989178Z",
+          "completed_at": "2026-12-01T14:15:38.254447Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.3052535057067871,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_sales_order_details_False__line_total__True__0.285bc271ef",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere\n     line_total is null or \n    (\n        line_total is not null and (\n            1 = 0\n            \n            or line_total < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.241049Z",
+          "completed_at": "2026-12-01T14:15:38.255248Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.258666Z",
+          "completed_at": "2026-12-01T14:15:38.393220Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.158402681350708,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_brnz_sales_orders_online_order_flag__False__0__1.d3a29226a2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        online_order_flag as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\n    group by online_order_flag\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    0,1\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.286302Z",
+          "completed_at": "2026-12-01T14:15:38.306400Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.310277Z",
+          "completed_at": "2026-12-01T14:15:38.407029Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.13536715507507324,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_brnz_sales_orders_status__False__1__2__3__4__5__6.3a4a5be910",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        status as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\n    group by status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    1,2,3,4,5,6\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.293106Z",
+          "completed_at": "2026-12-01T14:15:38.309421Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.316011Z",
+          "completed_at": "2026-12-01T14:15:38.409416Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13556289672851562,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_brnz_sales_orders_True__ship_date__order_date.1255ad6841",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere\n    \n    (\n        ship_date is not null\n        and (order_date is null or ship_date < order_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.205833Z",
+          "completed_at": "2026-12-01T14:15:38.218594Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.220904Z",
+          "completed_at": "2026-12-01T14:15:38.427703Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.2364211082458496,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_sales_order_details_order_detail_id.777444d8c9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_detail_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\nwhere order_detail_id is not null\ngroup by order_detail_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.418722Z",
+          "completed_at": "2026-12-01T14:15:38.443464Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.447997Z",
+          "completed_at": "2026-12-01T14:15:38.565699Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.1589832305908203,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_brnz_sales_orders_due_date__order_date.67fa5fc10d",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere\n     due_date is null or \n    (\n        due_date is not null\n        and (order_date is null or due_date < order_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.459920Z",
+          "completed_at": "2026-12-01T14:15:38.487259Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.490277Z",
+          "completed_at": "2026-12-01T14:15:38.592508Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.15616941452026367,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_range_brnz_sales_orders_order_date__2000_01_01.0b1e3d159e",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere\n     order_date is null or \n    (\n        order_date is not null and (\n            cast(order_date as date) < cast('2000-01-01' as date)\n            or cast(order_date as date) >\n             cast(getutcdate() as date) \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.470197Z",
+          "completed_at": "2026-12-01T14:15:38.488517Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.494248Z",
+          "completed_at": "2026-12-01T14:15:38.594991Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.15187954902648926,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_brnz_sales_orders_sales_order_id.c364a4c6ca",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect sales_order_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere sales_order_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.481556Z",
+          "completed_at": "2026-12-01T14:15:38.499577Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.504953Z",
+          "completed_at": "2026-12-01T14:15:38.597432Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1364574432373047,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_brnz_sales_orders_False__subtotal__True__0.2c85349c5d",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere\n     subtotal is null or \n    (\n        subtotal is not null and (\n            1 = 0\n            \n            or subtotal < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.648083Z",
+          "completed_at": "2026-12-01T14:15:38.663644Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.670164Z",
+          "completed_at": "2026-12-01T14:15:38.797186Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.18470287322998047,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_brnz_sales_orders_sales_order_id.5408b5f8a5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    sales_order_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\nwhere sales_order_id is not null\ngroup by sales_order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.638936Z",
+          "completed_at": "2026-12-01T14:15:38.662860Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.665533Z",
+          "completed_at": "2026-12-01T14:15:38.813451Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.19459891319274902,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_sales_orders_customer_id__customer_id__ref_brnz_customers_.856fe4a9ab",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select customer_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\n    where customer_id is not null\n),\n\nparent as (\n    select customer_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.580129Z",
+          "completed_at": "2026-12-01T14:15:38.600241Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.605363Z",
+          "completed_at": "2026-12-01T14:15:38.820354Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.25343751907348633,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_brnz_sales_order_details_sales_order_id__sales_order_id__ref_brnz_sales_orders_.5841ab6b50",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select sales_order_id as from_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\"\n    where sales_order_id is not null\n),\n\nparent as (\n    select sales_order_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.653051Z",
+          "completed_at": "2026-12-01T14:15:38.664858Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.674124Z",
+          "completed_at": "2026-12-01T14:15:39.437553Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.8072633743286133,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.slvr_customers",
+      "compiled": true,
+      "compiled_code": "select\n    c.customer_id,\n    c.account_number,\n    coalesce(p.first_name, 'Unknown') as first_name,\n    coalesce(p.last_name, 'Unknown') as last_name,\n    case when c.store_id is not null then concat('Store ', c.store_id)\n         else concat(coalesce(p.first_name, 'Unknown'), ' ', coalesce(p.last_name, 'Unknown')) end as full_name,\n    case when c.store_id is not null then 'Store' else 'Individual' end as customer_type,\n    p.email_promotion,\n    c.store_id,\n    c.territory_id,\n    case when p.last_modified_date > c.last_modified_date then p.last_modified_date\n         else c.last_modified_date end as last_modified_date\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_customers\" c\nleft join \"AdventureWorks2014\".\"bronze\".\"brnz_persons\" p on c.person_id = p.person_id",
+      "relation_name": "\"AdventureWorks2014\".\"silver\".\"slvr_customers\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.841287Z",
+          "completed_at": "2026-12-01T14:15:38.859272Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.861776Z",
+          "completed_at": "2026-12-01T14:15:39.496105Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.6660704612731934,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.slvr_products",
+      "compiled": true,
+      "compiled_code": "select\n    p.product_id,\n    p.product_name,\n    p.product_number,\n    coalesce(p.color, 'N/A') as color,\n    p.standard_cost,\n    p.list_price,\n    p.subcategory_id,\n    coalesce(s.subcategory_name, 'Uncategorized') as subcategory_name,\n    s.category_id,\n    coalesce(c.category_name, 'Uncategorized') as category_name,\n    p.sell_start_date,\n    p.sell_end_date,\n    case when p.discontinued_date is not null then 1 else 0 end as is_discontinued,\n    (select max(v.modified_at) from (values\n        (p.last_modified_date), (s.last_modified_date), (c.last_modified_date)\n    ) v(modified_at)) as last_modified_date\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_products\" p\nleft join \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\" s on p.subcategory_id = s.subcategory_id\nleft join \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\" c on s.category_id = c.category_id",
+      "relation_name": "\"AdventureWorks2014\".\"silver\".\"slvr_products\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.460449Z",
+          "completed_at": "2026-12-01T14:15:39.471052Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.475079Z",
+          "completed_at": "2026-12-01T14:15:39.566990Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.12435626983642578,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_customers_email_promotion__False__0__1__2.40b3571cc0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        email_promotion as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\n    group by email_promotion\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    0,1,2\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.453948Z",
+          "completed_at": "2026-12-01T14:15:39.470010Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.471627Z",
+          "completed_at": "2026-12-01T14:15:39.580896Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.14228200912475586,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_customers_customer_type__Store__Individual.16c01b019f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        customer_type as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\n    group by customer_type\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'Store','Individual'\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.523598Z",
+          "completed_at": "2026-12-01T14:15:39.540350Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.541949Z",
+          "completed_at": "2026-12-01T14:15:39.663963Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.15007758140563965,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_slvr_customers_full_name.c1a5867cd0",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\nwhere\n     full_name is null or \n    (full_name is not null and len(ltrim(rtrim(full_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.600380Z",
+          "completed_at": "2026-12-01T14:15:39.622271Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.623690Z",
+          "completed_at": "2026-12-01T14:15:39.678709Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09124326705932617,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_customers_customer_id.f907cb8275",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.613860Z",
+          "completed_at": "2026-12-01T14:15:39.631575Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.633911Z",
+          "completed_at": "2026-12-01T14:15:39.727154Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.12639284133911133,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_customers_customer_id__customer_id__ref_brnz_customers_.d7e8111382",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select customer_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\n    where customer_id is not null\n),\n\nparent as (\n    select customer_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_customers\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.685156Z",
+          "completed_at": "2026-12-01T14:15:39.704953Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.706961Z",
+          "completed_at": "2026-12-01T14:15:39.780247Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.10695648193359375,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_slvr_customers_customer_id.cdbb647600",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.700421Z",
+          "completed_at": "2026-12-01T14:15:39.716026Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.717534Z",
+          "completed_at": "2026-12-01T14:15:39.795163Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10612082481384277,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_products_is_discontinued__False__0__1.6564af0d02",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        is_discontinued as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n    group by is_discontinued\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    0,1\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.756263Z",
+          "completed_at": "2026-12-01T14:15:39.773369Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.775086Z",
+          "completed_at": "2026-12-01T14:15:39.859025Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.11848711967468262,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_slvr_products_True__sell_end_date__sell_start_date.58ae15f754",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere\n    \n    (\n        sell_end_date is not null\n        and (sell_start_date is null or sell_end_date < sell_start_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.809833Z",
+          "completed_at": "2026-12-01T14:15:39.832727Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.834413Z",
+          "completed_at": "2026-12-01T14:15:39.907549Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.11237335205078125,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_slvr_products_product_name.324ba461ba",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere\n     product_name is null or \n    (product_name is not null and len(ltrim(rtrim(product_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.824639Z",
+          "completed_at": "2026-12-01T14:15:39.842453Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.844496Z",
+          "completed_at": "2026-12-01T14:15:39.918881Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10518908500671387,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_slvr_products_product_number.f444690634",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere\n     product_number is null or \n    (product_number is not null and len(ltrim(rtrim(product_number))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.885157Z",
+          "completed_at": "2026-12-01T14:15:39.898697Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.901643Z",
+          "completed_at": "2026-12-01T14:15:39.984546Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.10929059982299805,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_products_product_id.e754cc1551",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere product_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.946273Z",
+          "completed_at": "2026-12-01T14:15:39.971267Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.973080Z",
+          "completed_at": "2026-12-01T14:15:40.040937Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.10934185981750488,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_products_product_number.8f84315cd4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_number\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere product_number is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:39.956839Z",
+          "completed_at": "2026-12-01T14:15:39.972503Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:39.976469Z",
+          "completed_at": "2026-12-01T14:15:40.054755Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10962390899658203,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_products_False__list_price__True__0.fbb6c84d46",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere\n     list_price is null or \n    (\n        list_price is not null and (\n            1 = 0\n            \n            or list_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.010599Z",
+          "completed_at": "2026-12-01T14:15:40.029186Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.030880Z",
+          "completed_at": "2026-12-01T14:15:40.099130Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.10420846939086914,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_products_False__standard_cost__True__0.9807bc5242",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere\n     standard_cost is null or \n    (\n        standard_cost is not null and (\n            1 = 0\n            \n            or standard_cost < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.065252Z",
+          "completed_at": "2026-12-01T14:15:40.084429Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.091547Z",
+          "completed_at": "2026-12-01T14:15:40.166083Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.11208367347717285,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_products_category_id__category_id__ref_brnz_product_categories_.3d5b5c5a6a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select category_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n    where category_id is not null\n),\n\nparent as (\n    select category_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.084939Z",
+          "completed_at": "2026-12-01T14:15:40.103692Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.106912Z",
+          "completed_at": "2026-12-01T14:15:40.184862Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1160728931427002,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_products_product_id__product_id__ref_brnz_products_.bb424f4348",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_products\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.128774Z",
+          "completed_at": "2026-12-01T14:15:40.148114Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.151122Z",
+          "completed_at": "2026-12-01T14:15:40.230527Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.11700797080993652,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_products_subcategory_id__subcategory_id__ref_brnz_product_subcategories_.13da897a2b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select subcategory_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n    where subcategory_id is not null\n),\n\nparent as (\n    select subcategory_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_subcategories\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.190070Z",
+          "completed_at": "2026-12-01T14:15:40.211641Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.222045Z",
+          "completed_at": "2026-12-01T14:15:40.286595Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.10725665092468262,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_slvr_products_product_id.5ff76b9e3f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere product_id is not null\ngroup by product_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:40.212335Z",
+          "completed_at": "2026-12-01T14:15:40.238005Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:40.241896Z",
+          "completed_at": "2026-12-01T14:15:40.298083Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09240508079528809,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_slvr_products_product_number.f469a7ea7f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_number as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_products\"\nwhere product_number is not null\ngroup by product_number\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:38.851751Z",
+          "completed_at": "2026-12-01T14:15:38.860251Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:38.866696Z",
+          "completed_at": "2026-12-01T14:15:41.026574Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 2.180387020111084,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.slvr_sales_orders",
+      "compiled": true,
+      "compiled_code": "-- Grain: one order line. Keep all statuses; marts explicitly select shipped sales.\nselect\n    h.sales_order_id,\n    d.order_detail_id,\n    h.order_date,\n    h.due_date,\n    h.ship_date,\n    h.status,\n    case when h.online_order_flag = 1 then 'Online' else 'Offline' end as order_channel,\n    h.customer_id,\n    h.territory_id,\n    d.product_id,\n    d.order_qty,\n    d.unit_price,\n    d.unit_price_discount,\n    d.line_total,\n    cast(d.unit_price * d.order_qty as decimal(19,6)) as gross_amount,\n    cast(d.unit_price * d.order_qty - d.line_total as decimal(19,6)) as discount_amount,\n    cast(d.line_total / nullif(d.order_qty, 0) as decimal(19,6)) as effective_unit_price,\n    case when d.unit_price_discount > 0 then 1 else 0 end as has_discount,\n    case when d.last_modified_date > h.last_modified_date then d.last_modified_date\n         else h.last_modified_date end as last_modified_date\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\" h\ninner join \"AdventureWorks2014\".\"bronze\".\"brnz_sales_order_details\" d on h.sales_order_id = d.sales_order_id",
+      "relation_name": "\"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.052989Z",
+          "completed_at": "2026-12-01T14:15:41.085483Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.088010Z",
+          "completed_at": "2026-12-01T14:15:41.173966Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.1364893913269043,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_sales_orders_has_discount__False__0__1.faa2bc9bc6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        has_discount as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    group by has_discount\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    0,1\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.060687Z",
+          "completed_at": "2026-12-01T14:15:41.087429Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.095607Z",
+          "completed_at": "2026-12-01T14:15:41.189380Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.15277862548828125,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_sales_orders_order_channel__Online__Offline.ee997dc884",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        order_channel as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    group by order_channel\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'Online','Offline'\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.067124Z",
+          "completed_at": "2026-12-01T14:15:41.086566Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.091501Z",
+          "completed_at": "2026-12-01T14:15:41.233590Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.19465947151184082,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_slvr_sales_orders_status__False__1__2__3__4__5__6.65dfb0c708",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        status as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    group by status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    1,2,3,4,5,6\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.211411Z",
+          "completed_at": "2026-12-01T14:15:41.236759Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.241178Z",
+          "completed_at": "2026-12-01T14:15:41.330651Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.12580442428588867,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_slvr_sales_orders_True__ship_date__order_date.745a412af2",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n    \n    (\n        ship_date is not null\n        and (order_date is null or ship_date < order_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.268292Z",
+          "completed_at": "2026-12-01T14:15:41.287180Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.289138Z",
+          "completed_at": "2026-12-01T14:15:41.363155Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10771918296813965,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_slvr_sales_orders_due_date__order_date.b500c4cf24",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     due_date is null or \n    (\n        due_date is not null\n        and (order_date is null or due_date < order_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.073802Z",
+          "completed_at": "2026-12-01T14:15:41.094514Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.101806Z",
+          "completed_at": "2026-12-01T14:15:41.402097Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.3630805015563965,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_order_subtotal_reconciles",
+      "compiled": true,
+      "compiled_code": "with totals as (\n    select sales_order_id, sum(line_total) as net_revenue\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\" group by sales_order_id\n)\nselect h.sales_order_id\nfrom \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\" h\nleft join totals t on h.sales_order_id = t.sales_order_id\nwhere t.sales_order_id is null or abs(h.subtotal - t.net_revenue) > 0.01",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.345273Z",
+          "completed_at": "2026-12-01T14:15:41.363683Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.366357Z",
+          "completed_at": "2026-12-01T14:15:41.464536Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13350343704223633,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_range_slvr_sales_orders_order_date__2000_01_01.be5127cc5a",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     order_date is null or \n    (\n        order_date is not null and (\n            cast(order_date as date) < cast('2000-01-01' as date)\n            or cast(order_date as date) >\n             cast(getutcdate() as date) \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.391412Z",
+          "completed_at": "2026-12-01T14:15:41.416544Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.419034Z",
+          "completed_at": "2026-12-01T14:15:41.506372Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.12633967399597168,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_customer_id.d09d341c56",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.430658Z",
+          "completed_at": "2026-12-01T14:15:41.447774Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.450397Z",
+          "completed_at": "2026-12-01T14:15:41.552143Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.13502120971679688,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_line_total.1365eff03d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect line_total\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere line_total is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.535649Z",
+          "completed_at": "2026-12-01T14:15:41.555944Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.561233Z",
+          "completed_at": "2026-12-01T14:15:41.627527Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10863733291625977,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_order_detail_id.71e8a48f53",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_detail_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere order_detail_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.586477Z",
+          "completed_at": "2026-12-01T14:15:41.603525Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.604952Z",
+          "completed_at": "2026-12-01T14:15:41.674081Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10068464279174805,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_order_qty.cba24a0757",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_qty\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere order_qty is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.197664Z",
+          "completed_at": "2026-12-01T14:15:41.210767Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.218856Z",
+          "completed_at": "2026-12-01T14:15:41.711926Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.5287923812866211,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_sales_line_business_rules",
+      "compiled": true,
+      "compiled_code": "-- Report invalid input instead of hiding it in a WHERE clause.\nselect order_detail_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere order_qty <= 0 or unit_price < 0\n   or unit_price_discount < 0 or unit_price_discount > 1\n   or abs(line_total - unit_price * order_qty * (1 - unit_price_discount)) > 0.01\n   or due_date < order_date or ship_date < order_date",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.497327Z",
+          "completed_at": "2026-12-01T14:15:41.518997Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.522489Z",
+          "completed_at": "2026-12-01T14:15:41.723720Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.3127117156982422,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_order_date.128179f335",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_date\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere order_date is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.650977Z",
+          "completed_at": "2026-12-01T14:15:41.671311Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.675518Z",
+          "completed_at": "2026-12-01T14:15:41.812658Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.17860198020935059,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_product_id.104bd2e395",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere product_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.695726Z",
+          "completed_at": "2026-12-01T14:15:41.718108Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.725239Z",
+          "completed_at": "2026-12-01T14:15:41.872521Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.19184112548828125,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_slvr_sales_orders_sales_order_id.0f82d3dab4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect sales_order_id\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere sales_order_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.833037Z",
+          "completed_at": "2026-12-01T14:15:41.852295Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.857346Z",
+          "completed_at": "2026-12-01T14:15:41.963025Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.14687705039978027,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__effective_unit_price__True__0.c9c48d2401",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     effective_unit_price is null or \n    (\n        effective_unit_price is not null and (\n            1 = 0\n            \n            or effective_unit_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.861678Z",
+          "completed_at": "2026-12-01T14:15:41.880486Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.885208Z",
+          "completed_at": "2026-12-01T14:15:41.980647Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.13842010498046875,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__gross_amount__True__0.b54d1fdb34",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     gross_amount is null or \n    (\n        gross_amount is not null and (\n            1 = 0\n            \n            or gross_amount < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.912470Z",
+          "completed_at": "2026-12-01T14:15:41.929762Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.931598Z",
+          "completed_at": "2026-12-01T14:15:42.009464Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.1145792007446289,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__line_total__True__0.7a8ddfbcfe",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     line_total is null or \n    (\n        line_total is not null and (\n            1 = 0\n            \n            or line_total < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.817413Z",
+          "completed_at": "2026-12-01T14:15:41.838717Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:41.842283Z",
+          "completed_at": "2026-12-01T14:15:42.044219Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.2517518997192383,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__discount_amount__True__0.1020f143bb",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     discount_amount is null or \n    (\n        discount_amount is not null and (\n            1 = 0\n            \n            or discount_amount < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:41.990480Z",
+          "completed_at": "2026-12-01T14:15:42.012704Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.019261Z",
+          "completed_at": "2026-12-01T14:15:42.106845Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13571786880493164,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__order_qty__False__0.877a33488e",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     order_qty is null or \n    (\n        order_qty is not null and (\n            1 = 0\n            \n            or order_qty <= 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.014421Z",
+          "completed_at": "2026-12-01T14:15:42.033098Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.035463Z",
+          "completed_at": "2026-12-01T14:15:42.134212Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1363208293914795,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__unit_price__True__0.340d234e56",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     unit_price is null or \n    (\n        unit_price is not null and (\n            1 = 0\n            \n            or unit_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.051659Z",
+          "completed_at": "2026-12-01T14:15:42.073061Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.077383Z",
+          "completed_at": "2026-12-01T14:15:42.176845Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.15071344375610352,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_slvr_sales_orders_False__unit_price_discount__1__True__0.4c9ecb180b",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere\n     unit_price_discount is null or \n    (\n        unit_price_discount is not null and (\n            1 = 0\n            \n            or unit_price_discount < 0\n            \n            \n            or unit_price_discount > 1\n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.144422Z",
+          "completed_at": "2026-12-01T14:15:42.165776Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.170003Z",
+          "completed_at": "2026-12-01T14:15:42.274783Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.14217710494995117,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_sales_orders_product_id__product_id__ref_slvr_products_.4c5a809111",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.178155Z",
+          "completed_at": "2026-12-01T14:15:42.195756Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.198866Z",
+          "completed_at": "2026-12-01T14:15:42.314832Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.15350770950317383,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_sales_orders_sales_order_id__sales_order_id__ref_brnz_sales_orders_.ba7401ecd2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select sales_order_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    where sales_order_id is not null\n),\n\nparent as (\n    select sales_order_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_sales_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.089912Z",
+          "completed_at": "2026-12-01T14:15:42.109519Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.113652Z",
+          "completed_at": "2026-12-01T14:15:42.329200Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.25090694427490234,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_slvr_sales_orders_customer_id__customer_id__ref_slvr_customers_.b24b2a6499",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select customer_id as from_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    where customer_id is not null\n),\n\nparent as (\n    select customer_id as to_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.213380Z",
+          "completed_at": "2026-12-01T14:15:42.234325Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.238637Z",
+          "completed_at": "2026-12-01T14:15:42.552655Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.3512716293334961,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_slvr_sales_orders_order_detail_id.6b30525eb6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_detail_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere order_detail_id is not null\ngroup by order_detail_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.577135Z",
+          "completed_at": "2026-12-01T14:15:42.591954Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.599284Z",
+          "completed_at": "2026-12-01T14:15:43.820874Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 1.2556934356689453,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.gld_product_performance",
+      "compiled": true,
+      "compiled_code": "\nwith product_sales as (\n    select\n        product_id,\n        count(distinct sales_order_id) as total_orders,\n        sum(cast(order_qty as bigint)) as total_quantity_sold,\n        sum(line_total) as total_revenue\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    where status = 5\n    group by product_id\n), metrics as (\n    select\n        p.product_id,\n        p.product_name,\n        p.category_name,\n        p.subcategory_name,\n        p.color,\n        p.list_price,\n        p.standard_cost,\n        coalesce(s.total_orders, 0) as total_orders,\n        coalesce(s.total_quantity_sold, 0) as total_quantity_sold,\n        coalesce(s.total_revenue, 0) as total_revenue,\n        cast(s.total_revenue / nullif(s.total_quantity_sold, 0) as decimal(19,6)) as avg_selling_price,\n        coalesce(s.total_revenue, 0) - coalesce(s.total_quantity_sold, 0) * p.standard_cost as estimated_profit\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\" p\n    left join product_sales s on p.product_id = s.product_id\n)\nselect *,\n    cast(estimated_profit / nullif(total_revenue, 0) * 100 as decimal(19,4)) as estimated_profit_margin_pct\nfrom metrics",
+      "relation_name": "\"AdventureWorks2014\".\"gold\".\"gld_product_performance\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.842021Z",
+          "completed_at": "2026-12-01T14:15:43.856946Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.859324Z",
+          "completed_at": "2026-12-01T14:15:43.906657Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.07665324211120605,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_gld_product_performance_product_id.df0c190397",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere product_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.838025Z",
+          "completed_at": "2026-12-01T14:15:43.852750Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.854302Z",
+          "completed_at": "2026-12-01T14:15:43.934300Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10546159744262695,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_gold_product_metrics",
+      "compiled": true,
+      "compiled_code": "select product_id\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere abs(estimated_profit - (total_revenue - total_quantity_sold * standard_cost)) > 0.01\n   or (total_quantity_sold = 0 and avg_selling_price is not null)\n   or (total_quantity_sold > 0 and (avg_selling_price is null\n       or abs(avg_selling_price * total_quantity_sold - total_revenue) > 0.10))\n   or (total_revenue = 0 and estimated_profit_margin_pct is not null)\n   or (total_revenue <> 0 and (estimated_profit_margin_pct is null\n       or abs(estimated_profit_margin_pct - estimated_profit / nullif(total_revenue, 0) * 100) > 0.01))",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.922457Z",
+          "completed_at": "2026-12-01T14:15:43.936779Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.939494Z",
+          "completed_at": "2026-12-01T14:15:43.997748Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08242630958557129,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_False__list_price__True__0.ca15ff5741",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n     list_price is null or \n    (\n        list_price is not null and (\n            1 = 0\n            \n            or list_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.953306Z",
+          "completed_at": "2026-12-01T14:15:43.968905Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.971428Z",
+          "completed_at": "2026-12-01T14:15:44.028229Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.08115649223327637,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_False__standard_cost__True__0.4cb25f78fd",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n     standard_cost is null or \n    (\n        standard_cost is not null and (\n            1 = 0\n            \n            or standard_cost < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.015336Z",
+          "completed_at": "2026-12-01T14:15:44.035262Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.039262Z",
+          "completed_at": "2026-12-01T14:15:43.005939Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": -1.0015623569488525,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_False__total_orders__True__0.3e9564c760",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n     total_orders is null or \n    (\n        total_orders is not null and (\n            1 = 0\n            \n            or total_orders < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.054638Z",
+          "completed_at": "2026-12-01T14:15:42.962597Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.965214Z",
+          "completed_at": "2026-12-01T14:15:43.030501Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": -1.0139226913452148,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_False__total_quantity_sold__True__0.9dd807c5b9",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n     total_quantity_sold is null or \n    (\n        total_quantity_sold is not null and (\n            1 = 0\n            \n            or total_quantity_sold < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.021152Z",
+          "completed_at": "2026-12-01T14:15:43.036480Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.038713Z",
+          "completed_at": "2026-12-01T14:15:43.098411Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08406710624694824,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_False__total_revenue__True__0.370aa34fbf",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n     total_revenue is null or \n    (\n        total_revenue is not null and (\n            1 = 0\n            \n            or total_revenue < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.048968Z",
+          "completed_at": "2026-12-01T14:15:43.064184Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.067498Z",
+          "completed_at": "2026-12-01T14:15:43.125896Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0862126350402832,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_product_performance_True__avg_selling_price__True__0.c7a50435c1",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere\n    \n    (\n        avg_selling_price is not null and (\n            1 = 0\n            \n            or avg_selling_price < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.115541Z",
+          "completed_at": "2026-12-01T14:15:43.138105Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.141273Z",
+          "completed_at": "2026-12-01T14:15:44.312723Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 1.2064874172210693,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_gld_product_performance_product_id__product_id__ref_slvr_products_.0ee2f5f758",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_products\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:43.150678Z",
+          "completed_at": "2026-12-01T14:15:43.165661Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:43.167676Z",
+          "completed_at": "2026-12-01T14:15:44.323982Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 1.1890137195587158,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_gld_product_performance_product_id.d1cccc0db8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\nwhere product_id is not null\ngroup by product_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.581451Z",
+          "completed_at": "2026-12-01T14:15:42.597534Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.612646Z",
+          "completed_at": "2026-12-01T14:15:44.677487Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 2.1125807762145996,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.gld_sales_summary",
+      "compiled": true,
+      "compiled_code": "\nselect\n    order_date,\n    count(distinct sales_order_id) as total_orders,\n    count(distinct customer_id) as unique_customers,\n    sum(cast(order_qty as bigint)) as total_items_sold,\n    sum(line_total) as total_revenue,\n    cast(sum(line_total) / nullif(count(distinct sales_order_id), 0) as decimal(19,6)) as avg_order_value,\n    avg(line_total) as avg_order_line_value,\n    count(distinct case when order_channel = 'Online' then sales_order_id end) as online_orders,\n    count(distinct case when order_channel = 'Offline' then sales_order_id end) as offline_orders,\n    sum(case when has_discount = 1 then line_total else 0 end) as discounted_revenue,\n    sum(discount_amount) as total_discount_amount\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\nwhere status = 5\ngroup by order_date",
+      "relation_name": "\"AdventureWorks2014\".\"gold\".\"gld_sales_summary\""
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:42.572526Z",
+          "completed_at": "2026-12-01T14:15:42.591129Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:42.593991Z",
+          "completed_at": "2026-12-01T14:15:44.679475Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 2.116530179977417,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.dbt_sqlserver_project.gld_customer_metrics",
+      "compiled": true,
+      "compiled_code": "\nwith customer_sales as (\n    select\n        customer_id,\n        count(distinct sales_order_id) as total_orders,\n        sum(line_total) as total_revenue,\n        sum(cast(order_qty as bigint)) as total_items_purchased,\n        min(order_date) as first_order_date,\n        max(order_date) as last_order_date,\n        count(distinct case when has_discount = 1 then sales_order_id end) as orders_with_discount\n    from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\"\n    where status = 5\n    group by customer_id\n)\nselect\n    c.customer_id,\n    c.full_name,\n    c.customer_type,\n    c.territory_id,\n    coalesce(s.total_orders, 0) as total_orders,\n    coalesce(s.total_revenue, 0) as total_revenue,\n    cast(coalesce(s.total_revenue / nullif(s.total_orders, 0), 0) as decimal(19,6)) as avg_order_value,\n    coalesce(s.total_items_purchased, 0) as total_items_purchased,\n    s.first_order_date,\n    s.last_order_date,\n    coalesce(s.orders_with_discount, 0) as orders_with_discount\nfrom \"AdventureWorks2014\".\"silver\".\"slvr_customers\" c\nleft join customer_sales s on c.customer_id = s.customer_id",
+      "relation_name": "\"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\""
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.713660Z",
+          "completed_at": "2026-12-01T14:15:44.736419Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.741996Z",
+          "completed_at": "2026-12-01T14:15:44.812592Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.11679553985595703,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_gld_sales_summary_order_date.d540726f7e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_date\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere order_date is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.718479Z",
+          "completed_at": "2026-12-01T14:15:44.735068Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.737733Z",
+          "completed_at": "2026-12-01T14:15:44.818265Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.13045740127563477,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__avg_order_line_value__True__0.f0e40d04f8",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     avg_order_line_value is null or \n    (\n        avg_order_line_value is not null and (\n            1 = 0\n            \n            or avg_order_line_value < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.707038Z",
+          "completed_at": "2026-12-01T14:15:44.737091Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.745938Z",
+          "completed_at": "2026-12-01T14:15:44.821396Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.13564634323120117,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_range_gld_sales_summary_order_date__2000_01_01.cb8e2c7162",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     order_date is null or \n    (\n        order_date is not null and (\n            cast(order_date as date) < cast('2000-01-01' as date)\n            or cast(order_date as date) >\n             cast(getutcdate() as date) \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.724467Z",
+          "completed_at": "2026-12-01T14:15:44.740765Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.750577Z",
+          "completed_at": "2026-12-01T14:15:44.826266Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13805794715881348,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__avg_order_value__True__0.2dfd1b412e",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     avg_order_value is null or \n    (\n        avg_order_value is not null and (\n            1 = 0\n            \n            or avg_order_value < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.855245Z",
+          "completed_at": "2026-12-01T14:15:44.875555Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.889161Z",
+          "completed_at": "2026-12-01T14:15:44.972787Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.13548541069030762,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__discounted_revenue__True__0.3adb77cac2",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     discounted_revenue is null or \n    (\n        discounted_revenue is not null and (\n            1 = 0\n            \n            or discounted_revenue < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.869457Z",
+          "completed_at": "2026-12-01T14:15:44.893328Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.896507Z",
+          "completed_at": "2026-12-01T14:15:44.981025Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.13517189025878906,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__offline_orders__True__0.f0af2d5b62",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     offline_orders is null or \n    (\n        offline_orders is not null and (\n            1 = 0\n            \n            or offline_orders < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.875989Z",
+          "completed_at": "2026-12-01T14:15:44.900556Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.903814Z",
+          "completed_at": "2026-12-01T14:15:44.984544Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1343696117401123,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__online_orders__True__0.657d3b3f3a",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     online_orders is null or \n    (\n        online_orders is not null and (\n            1 = 0\n            \n            or online_orders < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:44.883521Z",
+          "completed_at": "2026-12-01T14:15:44.901001Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:44.907514Z",
+          "completed_at": "2026-12-01T14:15:44.992195Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13771367073059082,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__total_discount_amount__True__0.2ed6e14b06",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     total_discount_amount is null or \n    (\n        total_discount_amount is not null and (\n            1 = 0\n            \n            or total_discount_amount < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.016029Z",
+          "completed_at": "2026-12-01T14:15:45.037783Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.042001Z",
+          "completed_at": "2026-12-01T14:15:45.126804Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.12420272827148438,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__total_items_sold__True__0.7821cfcff9",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     total_items_sold is null or \n    (\n        total_items_sold is not null and (\n            1 = 0\n            \n            or total_items_sold < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.029410Z",
+          "completed_at": "2026-12-01T14:15:45.054128Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.058313Z",
+          "completed_at": "2026-12-01T14:15:45.135941Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.1270613670349121,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__total_orders__True__0.9534f78503",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     total_orders is null or \n    (\n        total_orders is not null and (\n            1 = 0\n            \n            or total_orders < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.033995Z",
+          "completed_at": "2026-12-01T14:15:45.055279Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.061520Z",
+          "completed_at": "2026-12-01T14:15:45.139977Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1287975311279297,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__total_revenue__True__0.6189884e6b",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     total_revenue is null or \n    (\n        total_revenue is not null and (\n            1 = 0\n            \n            or total_revenue < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.047640Z",
+          "completed_at": "2026-12-01T14:15:45.065227Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.067877Z",
+          "completed_at": "2026-12-01T14:15:45.142367Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1237785816192627,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_sales_summary_False__unique_customers__True__0.3f7936f418",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere\n     unique_customers is null or \n    (\n        unique_customers is not null and (\n            1 = 0\n            \n            or unique_customers < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.164298Z",
+          "completed_at": "2026-12-01T14:15:45.186571Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.196327Z",
+          "completed_at": "2026-12-01T14:15:45.267617Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.11938834190368652,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_gld_sales_summary_order_date.bb9cac975b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_date as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere order_date is not null\ngroup by order_date\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.191690Z",
+          "completed_at": "2026-12-01T14:15:45.207515Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.213065Z",
+          "completed_at": "2026-12-01T14:15:45.305108Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1380784511566162,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_gold_order_metrics",
+      "compiled": true,
+      "compiled_code": "select cast(order_date as varchar(30)) as entity_id, 'daily' as mart\nfrom \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\nwhere online_orders + offline_orders <> total_orders\n   or abs(avg_order_value * total_orders - total_revenue) > 0.10\nunion all\nselect cast(customer_id as varchar(30)), 'customer'\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere orders_with_discount > total_orders\n   or abs(avg_order_value * total_orders - total_revenue) > 0.10",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.181330Z",
+          "completed_at": "2026-12-01T14:15:45.209088Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.216493Z",
+          "completed_at": "2026-12-01T14:15:45.311885Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.14970707893371582,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_gld_customer_metrics_customer_type__Store__Individual.682ced0cb5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        customer_type as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\n    group by customer_type\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'Store','Individual'\n)\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.187774Z",
+          "completed_at": "2026-12-01T14:15:45.206391Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.209637Z",
+          "completed_at": "2026-12-01T14:15:45.315267Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.15123987197875977,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_gold_customer_activity",
+      "compiled": true,
+      "compiled_code": "select customer_id\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere orders_with_discount > total_orders\n   or (total_orders = 0 and (first_order_date is not null or last_order_date is not null\n       or total_revenue <> 0 or total_items_purchased <> 0 or avg_order_value <> 0))\n   or (total_orders > 0 and (first_order_date is null or last_order_date is null\n       or first_order_date > last_order_date))",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.359261Z",
+          "completed_at": "2026-12-01T14:15:45.375994Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.381938Z",
+          "completed_at": "2026-12-01T14:15:45.435117Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09120726585388184,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_null_gld_customer_metrics_customer_id.d4a2f89a39",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.353014Z",
+          "completed_at": "2026-12-01T14:15:45.374769Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.376589Z",
+          "completed_at": "2026-12-01T14:15:45.449105Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.11488223075866699,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_gld_customer_metrics_full_name.15563cabc5",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     full_name is null or \n    (full_name is not null and len(ltrim(rtrim(full_name))) = 0)\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.342487Z",
+          "completed_at": "2026-12-01T14:15:45.364449Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.366693Z",
+          "completed_at": "2026-12-01T14:15:45.493271Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.17005538940429688,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_gld_customer_metrics_True__last_order_date__first_order_date.2abfc50905",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n    \n    (\n        last_order_date is not null\n        and (first_order_date is null or last_order_date < first_order_date)\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.284663Z",
+          "completed_at": "2026-12-01T14:15:45.297233Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.299498Z",
+          "completed_at": "2026-12-01T14:15:45.543718Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.2675018310546875,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.assert_gold_revenue_reconciles",
+      "compiled": true,
+      "compiled_code": "with source_total as (\n    select coalesce(sum(line_total), 0) as revenue from \"AdventureWorks2014\".\"silver\".\"slvr_sales_orders\" where status = 5\n), mart_totals as (\n    select 'daily' as mart, coalesce(sum(total_revenue), 0) as revenue from \"AdventureWorks2014\".\"gold\".\"gld_sales_summary\"\n    union all\n    select 'customer', coalesce(sum(total_revenue), 0) from \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\n    union all\n    select 'product', coalesce(sum(total_revenue), 0) from \"AdventureWorks2014\".\"gold\".\"gld_product_performance\"\n)\nselect m.mart from mart_totals m cross join source_total s\nwhere abs(m.revenue - s.revenue) > 0.01",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.480857Z",
+          "completed_at": "2026-12-01T14:15:45.507160Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.510912Z",
+          "completed_at": "2026-12-01T14:15:45.584601Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.12377071380615234,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_customer_metrics_False__orders_with_discount__True__0.739ab4e01a",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     orders_with_discount is null or \n    (\n        orders_with_discount is not null and (\n            1 = 0\n            \n            or orders_with_discount < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.460567Z",
+          "completed_at": "2026-12-01T14:15:45.492251Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.495683Z",
+          "completed_at": "2026-12-01T14:15:45.592420Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.15320253372192383,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_customer_metrics_False__avg_order_value__True__0.b855d32e1d",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     avg_order_value is null or \n    (\n        avg_order_value is not null and (\n            1 = 0\n            \n            or avg_order_value < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.530225Z",
+          "completed_at": "2026-12-01T14:15:45.547300Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.551103Z",
+          "completed_at": "2026-12-01T14:15:45.643912Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13428139686584473,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_customer_metrics_False__total_items_purchased__True__0.a14dddba7d",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     total_items_purchased is null or \n    (\n        total_items_purchased is not null and (\n            1 = 0\n            \n            or total_items_purchased < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.569544Z",
+          "completed_at": "2026-12-01T14:15:45.588382Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.594126Z",
+          "completed_at": "2026-12-01T14:15:45.704099Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.14887166023254395,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_customer_metrics_False__total_orders__True__0.c10a7ab3dc",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     total_orders is null or \n    (\n        total_orders is not null and (\n            1 = 0\n            \n            or total_orders < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.633328Z",
+          "completed_at": "2026-12-01T14:15:45.649875Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.657207Z",
+          "completed_at": "2026-12-01T14:15:45.744786Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.12680506706237793,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.relationships_gld_customer_metrics_customer_id__customer_id__ref_slvr_customers_.9e893f3437",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select customer_id as from_field\n    from \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\n    where customer_id is not null\n),\n\nparent as (\n    select customer_id as to_field\n    from \"AdventureWorks2014\".\"silver\".\"slvr_customers\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.624433Z",
+          "completed_at": "2026-12-01T14:15:45.645787Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.650726Z",
+          "completed_at": "2026-12-01T14:15:45.751239Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.13904380798339844,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_gld_customer_metrics_False__total_revenue__True__0.d1dd91a827",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere\n     total_revenue is null or \n    (\n        total_revenue is not null and (\n            1 = 0\n            \n            or total_revenue < 0\n            \n            \n        )\n    )\n",
+      "relation_name": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:15:45.682376Z",
+          "completed_at": "2026-12-01T14:15:45.703096Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:15:45.706211Z",
+          "completed_at": "2026-12-01T14:15:45.759147Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.08352494239807129,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.dbt_sqlserver_project.unique_gld_customer_metrics_customer_id.33651a4cdd",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"gold\".\"gld_customer_metrics\"\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null
+    }
+  ],
+  "elapsed_time": 10.29136061668396,
+  "args": {
+    "invocation_command": "dbt build",
+    "quiet": false,
+    "resource_types": [],
+    "enable_legacy_logger": false,
+    "defer": false,
+    "profiles_dir": "/usr/app/dbt",
+    "exclude": [],
+    "require_explicit_package_overrides_for_builtin_materializations": true,
+    "exclude_resource_types": [],
+    "use_colors_file": true,
+    "warn_error_options": {
+      "include": [],
+      "exclude": []
+    },
+    "project_dir": "/usr/app/dbt",
+    "printer_width": 80,
+    "empty": false,
+    "log_format": "default",
+    "export_saved_queries": false,
+    "version_check": true,
+    "vars": {},
+    "log_format_file": "debug",
+    "require_resource_names_without_spaces": false,
+    "log_path": "/usr/app/dbt/logs",
+    "show_resource_report": false,
+    "static_parser": true,
+    "select": [],
+    "cache_selected_only": false,
+    "favor_state": false,
+    "partial_parse_file_diff": true,
+    "indirect_selection": "eager",
+    "use_colors": true,
+    "introspect": true,
+    "print": true,
+    "log_level": "info",
+    "write_json": true,
+    "include_saved_query": false,
+    "log_file_max_bytes": 10485760,
+    "partial_parse": true,
+    "log_level_file": "debug",
+    "strict_mode": false,
+    "populate_cache": true,
+    "source_freshness_run_project_hooks": false,
+    "send_anonymous_usage_stats": true,
+    "show": false,
+    "which": "build",
+    "macro_debugging": false
+  }
+}

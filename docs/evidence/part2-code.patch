@@ -1,0 +1,2197 @@
+--- a/dbt/dbt_project.yml
++++ b/dbt/dbt_project.yml
+@@ -25,5 +25,5 @@
+       +materialized: table
+       +schema: silver
+     gold:
+-      +materialized: table 
+-      +schema: gold+      +materialized: table
++      +schema: gold
+--- a/dbt/models/bronze/schema.yml
++++ b/dbt/models/bronze/schema.yml
+@@ -1,138 +1,253 @@
+ version: 2
+ models:
+-  - name: "brnz_customers"
+-    description: "One row per customer_id; projects and standardizes Sales.Customer without joins or row filtering."
+-    columns:
+-      - name: "customer_id"
+-        description: "Unique customer identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "person_id"
+-        description: "Optional Person.BusinessEntityID; null for store-only customers."
+-      - name: "store_id"
+-        description: "Optional store identifier."
+-      - name: "territory_id"
+-        description: "Sales territory identifier."
+-      - name: "account_number"
+-        description: "Trimmed customer account number."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp; not ingestion time."
+-  - name: "brnz_persons"
+-    description: "One row per person_id; projects and standardizes Person.Person without joins or row filtering."
+-    columns:
+-      - name: "person_id"
+-        description: "Unique person identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "first_name"
+-        description: "Trimmed first name; blank becomes null."
+-      - name: "last_name"
+-        description: "Trimmed last name; blank becomes null."
+-      - name: "email_promotion"
+-        description: "Email preference: 0 none, 1 AdventureWorks, 2 partners."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
+-  - name: "brnz_products"
+-    description: "One row per product_id; projects and standardizes Production.Product without joins or row filtering."
+-    columns:
+-      - name: "product_id"
+-        description: "Unique product identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "product_name"
+-        description: "Trimmed product name."
+-      - name: "product_number"
+-        description: "Trimmed product code."
+-      - name: "color"
+-        description: "Trimmed color; unspecified remains null."
+-      - name: "standard_cost"
+-        description: "Current standard unit cost; not historical cost."
+-      - name: "list_price"
+-        description: "Current list unit price."
+-      - name: "subcategory_id"
+-        description: "Optional product subcategory identifier."
+-      - name: "sell_start_date"
+-        description: "Date the product became available."
+-      - name: "sell_end_date"
+-        description: "Optional end of selling period."
+-      - name: "discontinued_date"
+-        description: "Optional discontinuation date."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
+-  - name: "brnz_product_subcategories"
+-    description: "One row per subcategory_id; projects and standardizes Production.ProductSubcategory without joins or row filtering."
+-    columns:
+-      - name: "subcategory_id"
+-        description: "Unique subcategory identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "category_id"
+-        description: "Parent product category identifier."
+-      - name: "subcategory_name"
+-        description: "Trimmed subcategory name."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
+-  - name: "brnz_product_categories"
+-    description: "One row per category_id; projects and standardizes Production.ProductCategory without joins or row filtering."
+-    columns:
+-      - name: "category_id"
+-        description: "Unique category identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "category_name"
+-        description: "Trimmed category name."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
+-  - name: "brnz_sales_orders"
+-    description: "One row per sales_order_id; projects and standardizes Sales.SalesOrderHeader without joins or row filtering."
+-    columns:
+-      - name: "sales_order_id"
+-        description: "Unique order header identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "order_date"
+-        description: "Order placement date."
+-      - name: "due_date"
+-        description: "Promised due date."
+-      - name: "ship_date"
+-        description: "Actual shipment date; null if not shipped."
+-      - name: "status"
+-        description: "1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled."
+-      - name: "online_order_flag"
+-        description: "1 online; 0 salesperson/offline order."
+-      - name: "customer_id"
+-        description: "Customer placing the order."
+-      - name: "territory_id"
+-        description: "Sales territory identifier."
+-      - name: "subtotal"
+-        description: "Header merchandise subtotal, excluding tax and freight."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
+-  - name: "brnz_sales_order_details"
+-    description: "One row per order_detail_id; projects and standardizes Sales.SalesOrderDetail without joins or row filtering."
+-    columns:
+-      - name: "order_detail_id"
+-        description: "Unique sales order line identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "sales_order_id"
+-        description: "Parent order identifier."
+-      - name: "product_id"
+-        description: "Ordered product identifier."
+-      - name: "order_qty"
+-        description: "Number of units on this order line."
+-      - name: "unit_price"
+-        description: "Unit selling price before line discount."
+-      - name: "unit_price_discount"
+-        description: "Discount fraction, e.g. 0.10 means 10 percent."
+-      - name: "line_total"
+-        description: "Net merchandise amount: quantity * unit price * (1-discount)."
+-      - name: "last_modified_date"
+-        description: "Source modification timestamp."
++- name: brnz_customers
++  description: One row per customer_id; projects and standardizes Sales.Customer without joins or row filtering.
++  columns:
++  - name: customer_id
++    description: Unique customer identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: person_id
++    description: Optional Person.BusinessEntityID; null for store-only customers.
++    data_tests:
++    - relationships:
++        to: ref('brnz_persons')
++        field: person_id
++  - name: store_id
++    description: Optional store identifier.
++  - name: territory_id
++    description: Sales territory identifier.
++  - name: account_number
++    description: Trimmed customer account number.
++    data_tests:
++    - not_null
++    - unique
++    - not_blank
++  - name: last_modified_date
++    description: Source modification timestamp; not ingestion time.
++- name: brnz_persons
++  description: One row per person_id; projects and standardizes Person.Person without joins or row filtering.
++  columns:
++  - name: person_id
++    description: Unique person identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: first_name
++    description: Trimmed first name; blank becomes null.
++  - name: last_name
++    description: Trimmed last name; blank becomes null.
++  - name: email_promotion
++    description: 'Email preference: 0 none, 1 AdventureWorks, 2 partners.'
++    data_tests:
++    - accepted_values:
++        values:
++        - 0
++        - 1
++        - 2
++        quote: false
++  - name: last_modified_date
++    description: Source modification timestamp.
++- name: brnz_products
++  description: One row per product_id; projects and standardizes Production.Product without joins or row filtering.
++  columns:
++  - name: product_id
++    description: Unique product identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: product_name
++    description: Trimmed product name.
++    data_tests:
++    - not_blank
++  - name: product_number
++    description: Trimmed product code.
++    data_tests:
++    - not_null
++    - unique
++    - not_blank
++  - name: color
++    description: Trimmed color; unspecified remains null.
++  - name: standard_cost
++    description: Current standard unit cost; not historical cost.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: list_price
++    description: Current list unit price.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: subcategory_id
++    description: Optional product subcategory identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_product_subcategories')
++        field: subcategory_id
++  - name: sell_start_date
++    description: Date the product became available.
++  - name: sell_end_date
++    description: Optional end of selling period.
++    data_tests:
++    - date_not_before:
++        reference_column: sell_start_date
++        allow_null: true
++  - name: discontinued_date
++    description: Optional discontinuation date.
++  - name: last_modified_date
++    description: Source modification timestamp.
++- name: brnz_product_subcategories
++  description: One row per subcategory_id; projects and standardizes Production.ProductSubcategory without joins
++    or row filtering.
++  columns:
++  - name: subcategory_id
++    description: Unique subcategory identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: category_id
++    description: Parent product category identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_product_categories')
++        field: category_id
++  - name: subcategory_name
++    description: Trimmed subcategory name.
++    data_tests:
++    - not_blank
++  - name: last_modified_date
++    description: Source modification timestamp.
++- name: brnz_product_categories
++  description: One row per category_id; projects and standardizes Production.ProductCategory without joins or row
++    filtering.
++  columns:
++  - name: category_id
++    description: Unique category identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: category_name
++    description: Trimmed category name.
++    data_tests:
++    - not_blank
++  - name: last_modified_date
++    description: Source modification timestamp.
++- name: brnz_sales_orders
++  description: One row per sales_order_id; projects and standardizes Sales.SalesOrderHeader without joins or row
++    filtering.
++  columns:
++  - name: sales_order_id
++    description: Unique order header identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: order_date
++    description: Order placement date.
++    data_tests:
++    - date_range:
++        min_date: '2000-01-01'
++  - name: due_date
++    description: Promised due date.
++    data_tests:
++    - date_not_before:
++        reference_column: order_date
++  - name: ship_date
++    description: Actual shipment date; null if not shipped.
++    data_tests:
++    - date_not_before:
++        reference_column: order_date
++        allow_null: true
++  - name: status
++    description: 1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled.
++    data_tests:
++    - accepted_values:
++        values:
++        - 1
++        - 2
++        - 3
++        - 4
++        - 5
++        - 6
++        quote: false
++  - name: online_order_flag
++    description: 1 online; 0 salesperson/offline order.
++    data_tests:
++    - accepted_values:
++        values:
++        - 0
++        - 1
++        quote: false
++  - name: customer_id
++    description: Customer placing the order.
++    data_tests:
++    - relationships:
++        to: ref('brnz_customers')
++        field: customer_id
++  - name: territory_id
++    description: Sales territory identifier.
++  - name: subtotal
++    description: Header merchandise subtotal, excluding tax and freight.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: last_modified_date
++    description: Source modification timestamp.
++- name: brnz_sales_order_details
++  description: One row per order_detail_id; projects and standardizes Sales.SalesOrderDetail without joins or row
++    filtering.
++  columns:
++  - name: order_detail_id
++    description: Unique sales order line identifier.
++    data_tests:
++    - not_null
++    - unique
++  - name: sales_order_id
++    description: Parent order identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_sales_orders')
++        field: sales_order_id
++  - name: product_id
++    description: Ordered product identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_products')
++        field: product_id
++  - name: order_qty
++    description: Number of units on this order line.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: false
++        allow_null: false
++  - name: unit_price
++    description: Unit selling price before line discount.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: unit_price_discount
++    description: Discount fraction, e.g. 0.10 means 10 percent.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++        max_value: 1
++  - name: line_total
++    description: 'Net merchandise amount: quantity * unit price * (1-discount).'
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: last_modified_date
++    description: Source modification timestamp.
+--- a/dbt/models/bronze/src_adventureworks.yml
++++ b/dbt/models/bronze/src_adventureworks.yml
+@@ -1,156 +1,191 @@
+ version: 2
+ sources:
+-  - name: "adventureworks"
+-    database: "AdventureWorks2014"
+-    schema: "Sales"
+-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
+-    loaded_at_field: "ModifiedDate"
+-    freshness:
+-      warn_after:
+-        count: 24
+-        period: "hour"
+-      error_after:
+-        count: 48
+-        period: "hour"
+-    tables:
+-      - name: "Customer"
+-        description: "Original Sales.Customer; historical source data is unchanged."
+-        columns:
+-          - name: "CustomerID"
+-            description: "Unique customer identifier."
+-          - name: "PersonID"
+-            description: "Optional Person.BusinessEntityID; null for store-only customers."
+-          - name: "StoreID"
+-            description: "Optional store identifier."
+-          - name: "TerritoryID"
+-            description: "Sales territory identifier."
+-          - name: "AccountNumber"
+-            description: "Trimmed customer account number."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp; not ingestion time."
+-      - name: "SalesOrderHeader"
+-        description: "Original Sales.SalesOrderHeader; historical source data is unchanged."
+-        columns:
+-          - name: "SalesOrderID"
+-            description: "Unique order header identifier."
+-          - name: "OrderDate"
+-            description: "Order placement date."
+-          - name: "DueDate"
+-            description: "Promised due date."
+-          - name: "ShipDate"
+-            description: "Actual shipment date; null if not shipped."
+-          - name: "Status"
+-            description: "1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled."
+-          - name: "OnlineOrderFlag"
+-            description: "1 online; 0 salesperson/offline order."
+-          - name: "CustomerID"
+-            description: "Customer placing the order."
+-          - name: "TerritoryID"
+-            description: "Sales territory identifier."
+-          - name: "SubTotal"
+-            description: "Header merchandise subtotal, excluding tax and freight."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
+-      - name: "SalesOrderDetail"
+-        description: "Original Sales.SalesOrderDetail; historical source data is unchanged."
+-        columns:
+-          - name: "SalesOrderDetailID"
+-            description: "Unique sales order line identifier."
+-          - name: "SalesOrderID"
+-            description: "Parent order identifier."
+-          - name: "ProductID"
+-            description: "Ordered product identifier."
+-          - name: "OrderQty"
+-            description: "Number of units on this order line."
+-          - name: "UnitPrice"
+-            description: "Unit selling price before line discount."
+-          - name: "UnitPriceDiscount"
+-            description: "Discount fraction, e.g. 0.10 means 10 percent."
+-          - name: "LineTotal"
+-            description: "Net merchandise amount: quantity * unit price * (1-discount)."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
+-  - name: "adventureworks_person"
+-    database: "AdventureWorks2014"
+-    schema: "Person"
+-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
+-    loaded_at_field: "ModifiedDate"
+-    freshness:
+-      warn_after:
+-        count: 24
+-        period: "hour"
+-      error_after:
+-        count: 48
+-        period: "hour"
+-    tables:
+-      - name: "Person"
+-        description: "Original Person.Person; historical source data is unchanged."
+-        columns:
+-          - name: "BusinessEntityID"
+-            description: "Unique person identifier."
+-          - name: "FirstName"
+-            description: "Trimmed first name; blank becomes null."
+-          - name: "LastName"
+-            description: "Trimmed last name; blank becomes null."
+-          - name: "EmailPromotion"
+-            description: "Email preference: 0 none, 1 AdventureWorks, 2 partners."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
+-  - name: "adventureworks_production"
+-    database: "AdventureWorks2014"
+-    schema: "Production"
+-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
+-    loaded_at_field: "ModifiedDate"
+-    freshness:
+-      warn_after:
+-        count: 24
+-        period: "hour"
+-      error_after:
+-        count: 48
+-        period: "hour"
+-    tables:
+-      - name: "Product"
+-        description: "Original Production.Product; historical source data is unchanged."
+-        columns:
+-          - name: "ProductID"
+-            description: "Unique product identifier."
+-          - name: "Name"
+-            description: "Trimmed product name."
+-          - name: "ProductNumber"
+-            description: "Trimmed product code."
+-          - name: "Color"
+-            description: "Trimmed color; unspecified remains null."
+-          - name: "StandardCost"
+-            description: "Current standard unit cost; not historical cost."
+-          - name: "ListPrice"
+-            description: "Current list unit price."
+-          - name: "ProductSubcategoryID"
+-            description: "Optional product subcategory identifier."
+-          - name: "SellStartDate"
+-            description: "Date the product became available."
+-          - name: "SellEndDate"
+-            description: "Optional end of selling period."
+-          - name: "DiscontinuedDate"
+-            description: "Optional discontinuation date."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
+-      - name: "ProductSubcategory"
+-        description: "Original Production.ProductSubcategory; historical source data is unchanged."
+-        columns:
+-          - name: "ProductSubcategoryID"
+-            description: "Unique subcategory identifier."
+-          - name: "ProductCategoryID"
+-            description: "Parent product category identifier."
+-          - name: "Name"
+-            description: "Trimmed subcategory name."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
+-      - name: "ProductCategory"
+-        description: "Original Production.ProductCategory; historical source data is unchanged."
+-        columns:
+-          - name: "ProductCategoryID"
+-            description: "Unique category identifier."
+-          - name: "Name"
+-            description: "Trimmed category name."
+-          - name: "ModifiedDate"
+-            description: "Source modification timestamp."
++- name: adventureworks
++  database: AdventureWorks2014
++  schema: Sales
++  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
++  loaded_at_field: ModifiedDate
++  freshness:
++    warn_after:
++      count: 24
++      period: hour
++    error_after:
++      count: 48
++      period: hour
++  tables:
++  - name: Customer
++    description: Original Sales.Customer; historical source data is unchanged.
++    columns:
++    - name: CustomerID
++      description: Unique customer identifier.
++    - name: PersonID
++      description: Optional Person.BusinessEntityID; null for store-only customers.
++    - name: StoreID
++      description: Optional store identifier.
++    - name: TerritoryID
++      description: Sales territory identifier.
++    - name: AccountNumber
++      description: Trimmed customer account number.
++    - name: ModifiedDate
++      description: Source modification timestamp; not ingestion time.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++  - name: SalesOrderHeader
++    description: Original Sales.SalesOrderHeader; historical source data is unchanged.
++    columns:
++    - name: SalesOrderID
++      description: Unique order header identifier.
++    - name: OrderDate
++      description: Order placement date.
++    - name: DueDate
++      description: Promised due date.
++    - name: ShipDate
++      description: Actual shipment date; null if not shipped.
++    - name: Status
++      description: 1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled.
++    - name: OnlineOrderFlag
++      description: 1 online; 0 salesperson/offline order.
++    - name: CustomerID
++      description: Customer placing the order.
++    - name: TerritoryID
++      description: Sales territory identifier.
++    - name: SubTotal
++      description: Header merchandise subtotal, excluding tax and freight.
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++  - name: SalesOrderDetail
++    description: Original Sales.SalesOrderDetail; historical source data is unchanged.
++    columns:
++    - name: SalesOrderDetailID
++      description: Unique sales order line identifier.
++    - name: SalesOrderID
++      description: Parent order identifier.
++    - name: ProductID
++      description: Ordered product identifier.
++    - name: OrderQty
++      description: Number of units on this order line.
++    - name: UnitPrice
++      description: Unit selling price before line discount.
++    - name: UnitPriceDiscount
++      description: Discount fraction, e.g. 0.10 means 10 percent.
++    - name: LineTotal
++      description: 'Net merchandise amount: quantity * unit price * (1-discount).'
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++- name: adventureworks_person
++  database: AdventureWorks2014
++  schema: Person
++  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
++  loaded_at_field: ModifiedDate
++  freshness:
++    warn_after:
++      count: 24
++      period: hour
++    error_after:
++      count: 48
++      period: hour
++  tables:
++  - name: Person
++    description: Original Person.Person; historical source data is unchanged.
++    columns:
++    - name: BusinessEntityID
++      description: Unique person identifier.
++    - name: FirstName
++      description: Trimmed first name; blank becomes null.
++    - name: LastName
++      description: Trimmed last name; blank becomes null.
++    - name: EmailPromotion
++      description: 'Email preference: 0 none, 1 AdventureWorks, 2 partners.'
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++- name: adventureworks_production
++  database: AdventureWorks2014
++  schema: Production
++  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
++  loaded_at_field: ModifiedDate
++  freshness:
++    warn_after:
++      count: 24
++      period: hour
++    error_after:
++      count: 48
++      period: hour
++  tables:
++  - name: Product
++    description: Original Production.Product; historical source data is unchanged.
++    columns:
++    - name: ProductID
++      description: Unique product identifier.
++    - name: Name
++      description: Trimmed product name.
++    - name: ProductNumber
++      description: Trimmed product code.
++    - name: Color
++      description: Trimmed color; unspecified remains null.
++    - name: StandardCost
++      description: Current standard unit cost; not historical cost.
++    - name: ListPrice
++      description: Current list unit price.
++    - name: ProductSubcategoryID
++      description: Optional product subcategory identifier.
++    - name: SellStartDate
++      description: Date the product became available.
++    - name: SellEndDate
++      description: Optional end of selling period.
++    - name: DiscontinuedDate
++      description: Optional discontinuation date.
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++  - name: ProductSubcategory
++    description: Original Production.ProductSubcategory; historical source data is unchanged.
++    columns:
++    - name: ProductSubcategoryID
++      description: Unique subcategory identifier.
++    - name: ProductCategoryID
++      description: Parent product category identifier.
++    - name: Name
++      description: Trimmed subcategory name.
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
++  - name: ProductCategory
++    description: Original Production.ProductCategory; historical source data is unchanged.
++    columns:
++    - name: ProductCategoryID
++      description: Unique category identifier.
++    - name: Name
++      description: Trimmed category name.
++    - name: ModifiedDate
++      description: Source modification timestamp.
++    meta:
++      expected_refresh: daily (assumed SLA for a live source)
++      expected_latency_hours: 24
++      historical_snapshot: true
++      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+--- a/dbt/models/gold/schema.yml
++++ b/dbt/models/gold/schema.yml
+@@ -1,95 +1,216 @@
+ version: 2
+ models:
+-  - name: "gld_sales_summary"
+-    description: "Daily shipped-sales mart, one row per order date. Status=5 only; net merchandise amounts exclude tax/freight."
+-    columns:
+-      - name: "order_date"
+-        description: "Unique order placement date with shipped sales."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "total_orders"
+-        description: "Distinct shipped order count."
+-      - name: "unique_customers"
+-        description: "Distinct customers with shipped orders."
+-      - name: "total_items_sold"
+-        description: "Sum of units on shipped order lines."
+-      - name: "total_revenue"
+-        description: "Net shipped merchandise revenue; excludes tax and freight."
+-      - name: "avg_order_value"
+-        description: "Total net revenue divided by distinct shipped orders."
+-      - name: "avg_order_line_value"
+-        description: "Unweighted mean net order-line revenue; distinct from average order value."
+-      - name: "online_orders"
+-        description: "Distinct online shipped orders; an order with multiple lines counts once."
+-      - name: "offline_orders"
+-        description: "Distinct offline shipped orders."
+-      - name: "discounted_revenue"
+-        description: "Net revenue from lines with a positive discount fraction."
+-      - name: "total_discount_amount"
+-        description: "Sum of gross minus net line revenue."
+-  - name: "gld_customer_metrics"
+-    description: "Customer lifetime shipped-sales mart, one row per customer including nonbuyers."
+-    columns:
+-      - name: "customer_id"
+-        description: "Unique customer identifier; includes customers without shipped sales."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "full_name"
+-        description: "Display name from Silver customer."
+-      - name: "customer_type"
+-        description: "Store or Individual."
+-        data_tests:
+-          - accepted_values:
+-              values:
+-                - "Store"
+-                - "Individual"
+-      - name: "territory_id"
+-        description: "Customer sales territory."
+-      - name: "total_orders"
+-        description: "Distinct shipped orders, zero if none."
+-      - name: "total_revenue"
+-        description: "Net shipped merchandise revenue, zero if none."
+-      - name: "avg_order_value"
+-        description: "Net revenue divided by distinct orders, zero if no shipped orders."
+-      - name: "total_items_purchased"
+-        description: "Total shipped units, zero if none."
+-      - name: "first_order_date"
+-        description: "First shipped order placement date; null if none."
+-      - name: "last_order_date"
+-        description: "Last shipped order placement date; null if none."
+-      - name: "orders_with_discount"
+-        description: "Distinct shipped orders containing at least one discounted line."
+-  - name: "gld_product_performance"
+-    description: "Product shipped-sales mart, one row per product including unsold products; profit uses current standard cost."
+-    columns:
+-      - name: "product_id"
+-        description: "Unique product identifier; includes products with no shipped sales."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "product_name"
+-        description: "Product name."
+-      - name: "category_name"
+-        description: "Product category label."
+-      - name: "subcategory_name"
+-        description: "Product subcategory label."
+-      - name: "color"
+-        description: "Product color or N/A."
+-      - name: "list_price"
+-        description: "Current catalog price."
+-      - name: "standard_cost"
+-        description: "Current standard unit cost."
+-      - name: "total_orders"
+-        description: "Distinct shipped orders containing this product; not additive across products."
+-      - name: "total_quantity_sold"
+-        description: "Units shipped, zero if none."
+-      - name: "total_revenue"
+-        description: "Net shipped merchandise revenue, zero if none."
+-      - name: "avg_selling_price"
+-        description: "Net revenue divided by units sold (quantity weighted); null if no units."
+-      - name: "estimated_profit"
+-        description: "Net revenue minus units multiplied by CURRENT standard cost; estimate, not realized profit."
+-      - name: "estimated_profit_margin_pct"
+-        description: "100 * estimated profit / net revenue; null for zero revenue."
++- name: gld_sales_summary
++  description: Daily shipped-sales mart, one row per order date. Status=5 only; net merchandise amounts exclude
++    tax/freight.
++  columns:
++  - name: order_date
++    description: Unique order placement date with shipped sales.
++    data_tests:
++    - not_null
++    - unique
++    - date_range:
++        min_date: '2000-01-01'
++  - name: total_orders
++    description: Distinct shipped order count.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: unique_customers
++    description: Distinct customers with shipped orders.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_items_sold
++    description: Sum of units on shipped order lines.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_revenue
++    description: Net shipped merchandise revenue; excludes tax and freight.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: avg_order_value
++    description: Total net revenue divided by distinct shipped orders.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: avg_order_line_value
++    description: Unweighted mean net order-line revenue; distinct from average order value.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: online_orders
++    description: Distinct online shipped orders; an order with multiple lines counts once.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: offline_orders
++    description: Distinct offline shipped orders.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: discounted_revenue
++    description: Net revenue from lines with a positive discount fraction.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_discount_amount
++    description: Sum of gross minus net line revenue.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++- name: gld_customer_metrics
++  description: Customer lifetime shipped-sales mart, one row per customer including nonbuyers.
++  columns:
++  - name: customer_id
++    description: Unique customer identifier; includes customers without shipped sales.
++    data_tests:
++    - not_null
++    - unique
++    - relationships:
++        to: ref('slvr_customers')
++        field: customer_id
++  - name: full_name
++    description: Display name from Silver customer.
++    data_tests:
++    - not_blank
++  - name: customer_type
++    description: Store or Individual.
++    data_tests:
++    - accepted_values:
++        values:
++        - Store
++        - Individual
++  - name: territory_id
++    description: Customer sales territory.
++  - name: total_orders
++    description: Distinct shipped orders, zero if none.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_revenue
++    description: Net shipped merchandise revenue, zero if none.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: avg_order_value
++    description: Net revenue divided by distinct orders, zero if no shipped orders.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_items_purchased
++    description: Total shipped units, zero if none.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: first_order_date
++    description: First shipped order placement date; null if none.
++  - name: last_order_date
++    description: Last shipped order placement date; null if none.
++    data_tests:
++    - date_not_before:
++        reference_column: first_order_date
++        allow_null: true
++  - name: orders_with_discount
++    description: Distinct shipped orders containing at least one discounted line.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++- name: gld_product_performance
++  description: Product shipped-sales mart, one row per product including unsold products; profit uses current standard
++    cost.
++  columns:
++  - name: product_id
++    description: Unique product identifier; includes products with no shipped sales.
++    data_tests:
++    - not_null
++    - unique
++    - relationships:
++        to: ref('slvr_products')
++        field: product_id
++  - name: product_name
++    description: Product name.
++  - name: category_name
++    description: Product category label.
++  - name: subcategory_name
++    description: Product subcategory label.
++  - name: color
++    description: Product color or N/A.
++  - name: list_price
++    description: Current catalog price.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: standard_cost
++    description: Current standard unit cost.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_orders
++    description: Distinct shipped orders containing this product; not additive across products.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_quantity_sold
++    description: Units shipped, zero if none.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: total_revenue
++    description: Net shipped merchandise revenue, zero if none.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: avg_selling_price
++    description: Net revenue divided by units sold (quantity weighted); null if no units.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: true
++  - name: estimated_profit
++    description: Net revenue minus units multiplied by CURRENT standard cost; estimate, not realized profit.
++  - name: estimated_profit_margin_pct
++    description: 100 * estimated profit / net revenue; null for zero revenue.
+--- /dev/null
++++ b/dbt/models/qa/qa_part2_invalid_rows.sql
+@@ -0,0 +1,20 @@
++{{ config(enabled=var('enable_part2_test_lab', false), materialized='table', schema='qa', tags=['part2_lab']) }}
++-- Deliberately invalid QA data. Never used as input to Bronze/Silver/Gold.
++select
++    case_id, record_id, parent_id, category, quantity, discount, label,
++    cast(order_date as date) as order_date,
++    cast(ship_date as date) as ship_date
++from (values
++    (1,  1,    1, 'A',  2, cast(0.10 as decimal(9,6)), 'Valid', '2014-01-01', '2014-01-02'),
++    (2,  null, 1, 'A',  1, 0.00, 'Null primary key', '2014-01-01', '2014-01-02'),
++    (3,  1,    1, 'A',  1, 0.00, 'Duplicate key', '2014-01-01', '2014-01-02'),
++    (4,  4, 9999, 'A',  1, 0.00, 'Orphan key', '2014-01-01', '2014-01-02'),
++    (5,  5,    1, 'X',  1, 0.00, 'Invalid category', '2014-01-01', '2014-01-02'),
++    (6,  6,    1, 'A', -1, 0.00, 'Negative quantity', '2014-01-01', '2014-01-02'),
++    (7,  7,    1, 'A',  1, 1.10, 'Discount over 100 percent', '2014-01-01', '2014-01-02'),
++    (8,  8,    1, 'A',  1, 0.00, '   ', '2014-01-01', '2014-01-02'),
++    (9,  9,    1, 'A',  1, 0.00, 'Date outside range', '1999-12-31', '2000-01-01'),
++    (10, 10,   1, 'A',  1, 0.00, 'Shipment before order', '2014-01-02', '2014-01-01'),
++    (11, 11,   1, 'A',  1, 0.00, 'Optional shipment date', '2014-01-01', null),
++    (12, 12,   1, 'B',  1, 1.00, 'Upper bound discount', '2014-01-01', '2014-01-01')
++) fixture(case_id, record_id, parent_id, category, quantity, discount, label, order_date, ship_date)
+--- /dev/null
++++ b/dbt/models/qa/schema.yml
+@@ -0,0 +1,50 @@
++version: 2
++models:
++  - name: qa_part2_invalid_rows
++    description: Opt-in isolated negative-test lab. Cases 1/11/12 are valid boundaries; cases 2..10 each demonstrate one validation failure. Disabled by default.
++    columns:
++      - name: case_id
++        description: Unique fixture row number used to explain the deliberate error.
++      - name: record_id
++        description: Case 2 is NULL and case 3 duplicates case 1.
++        data_tests:
++          - not_null
++          - unique
++      - name: parent_id
++        description: Case 4 references nonexistent category 9999.
++        data_tests:
++          - relationships:
++              to: ref('brnz_product_categories')
++              field: category_id
++      - name: category
++        description: Case 5 has X; only A and B are allowed.
++        data_tests:
++          - accepted_values:
++              values: ['A', 'B']
++      - name: quantity
++        description: Case 6 is negative; the minimum exclusive bound is zero.
++        data_tests:
++          - numeric_range:
++              min_value: 0
++              min_inclusive: false
++      - name: discount
++        description: Case 7 exceeds 1; 0 and 1 are valid inclusive boundaries.
++        data_tests:
++          - numeric_range:
++              min_value: 0
++              max_value: 1
++      - name: label
++        description: Case 8 contains only spaces.
++        data_tests:
++          - not_blank
++      - name: order_date
++        description: Case 9 precedes the lower bound.
++        data_tests:
++          - date_range:
++              min_date: '2000-01-01'
++      - name: ship_date
++        description: Case 10 precedes the order date; case 11 NULL and same-day case 12 are valid.
++        data_tests:
++          - date_not_before:
++              reference_column: order_date
++              allow_null: true
+--- a/dbt/models/silver/schema.yml
++++ b/dbt/models/silver/schema.yml
+@@ -1,147 +1,246 @@
+ version: 2
+ models:
+-  - name: "slvr_customers"
+-    description: "Customer dimension joining Bronze customers and persons; one row per customer."
+-    columns:
+-      - name: "customer_id"
+-        description: "Unique customer identifier; one row per Sales.Customer."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "account_number"
+-        description: "Customer account number."
+-      - name: "first_name"
+-        description: "Person first name; Unknown when not available."
+-      - name: "last_name"
+-        description: "Person last name; Unknown when not available."
+-      - name: "full_name"
+-        description: "Store <StoreID> for stores, otherwise person full name with Unknown fallbacks."
+-      - name: "customer_type"
+-        description: "Store if StoreID is present, otherwise Individual."
+-        data_tests:
+-          - accepted_values:
+-              values:
+-                - "Store"
+-                - "Individual"
+-      - name: "email_promotion"
+-        description: "Person email preference; null when no matching person exists."
+-      - name: "store_id"
+-        description: "Optional source store identifier."
+-      - name: "territory_id"
+-        description: "Sales territory identifier."
+-      - name: "last_modified_date"
+-        description: "Latest modification of the joined customer and person."
+-  - name: "slvr_products"
+-    description: "Product dimension joining Bronze products, subcategories and categories; one row per product."
+-    columns:
+-      - name: "product_id"
+-        description: "Unique product identifier."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "product_name"
+-        description: "Trimmed source product name."
+-      - name: "product_number"
+-        description: "Trimmed source product code."
+-      - name: "color"
+-        description: "Source color, N/A when unspecified."
+-      - name: "standard_cost"
+-        description: "Current standard unit cost; not a historical accounting cost."
+-      - name: "list_price"
+-        description: "Current catalog price per unit."
+-      - name: "subcategory_id"
+-        description: "Optional source subcategory identifier."
+-      - name: "subcategory_name"
+-        description: "Subcategory label, Uncategorized if absent."
+-      - name: "category_id"
+-        description: "Optional parent category identifier."
+-      - name: "category_name"
+-        description: "Category label, Uncategorized if absent."
+-      - name: "sell_start_date"
+-        description: "First availability date."
+-      - name: "sell_end_date"
+-        description: "Optional last selling date."
+-      - name: "is_discontinued"
+-        description: "1 if source DiscontinuedDate exists, otherwise 0."
+-      - name: "last_modified_date"
+-        description: "Latest modification of product, subcategory and category."
+-  - name: "slvr_sales_orders"
+-    description: "Order-line fact joining Bronze headers and details. All statuses and invalid values are retained for testing rather than silently dropped."
+-    columns:
+-      - name: "sales_order_id"
+-        description: "Parent order identifier; repeats across order lines."
+-        data_tests:
+-          - "not_null"
+-          - relationships:
+-              to: "ref('brnz_sales_orders')"
+-              field: "sales_order_id"
+-      - name: "order_detail_id"
+-        description: "Unique order line identifier; model grain."
+-        data_tests:
+-          - "not_null"
+-          - "unique"
+-      - name: "order_date"
+-        description: "Order placement date."
+-        data_tests:
+-          - "not_null"
+-      - name: "due_date"
+-        description: "Promised due date."
+-      - name: "ship_date"
+-        description: "Shipment date, nullable."
+-      - name: "status"
+-        description: "Source status 1..6; all statuses retained in Silver."
+-        data_tests:
+-          - accepted_values:
+-              values:
+-                - 1
+-                - 2
+-                - 3
+-                - 4
+-                - 5
+-                - 6
+-              quote: false
+-      - name: "order_channel"
+-        description: "Online if OnlineOrderFlag=1, otherwise Offline."
+-        data_tests:
+-          - accepted_values:
+-              values:
+-                - "Online"
+-                - "Offline"
+-      - name: "customer_id"
+-        description: "Customer placing the order."
+-        data_tests:
+-          - "not_null"
+-          - relationships:
+-              to: "ref('slvr_customers')"
+-              field: "customer_id"
+-      - name: "territory_id"
+-        description: "Order sales territory."
+-      - name: "product_id"
+-        description: "Ordered product."
+-        data_tests:
+-          - "not_null"
+-          - relationships:
+-              to: "ref('slvr_products')"
+-              field: "product_id"
+-      - name: "order_qty"
+-        description: "Units ordered on this line."
+-        data_tests:
+-          - "not_null"
+-      - name: "unit_price"
+-        description: "Price per unit before discount."
+-      - name: "unit_price_discount"
+-        description: "Fractional discount between 0 and 1."
+-      - name: "line_total"
+-        description: "Source net merchandise line revenue, excluding tax and freight."
+-        data_tests:
+-          - "not_null"
+-      - name: "gross_amount"
+-        description: "Quantity multiplied by unit price, before discount."
+-      - name: "discount_amount"
+-        description: "Gross amount minus net line revenue."
+-      - name: "effective_unit_price"
+-        description: "Net line revenue divided by quantity; null for zero quantity."
+-      - name: "has_discount"
+-        description: "1 when the discount fraction is positive, otherwise 0."
+-      - name: "last_modified_date"
+-        description: "Latest modification of order header and line."
++- name: slvr_customers
++  description: Customer dimension joining Bronze customers and persons; one row per customer.
++  columns:
++  - name: customer_id
++    description: Unique customer identifier; one row per Sales.Customer.
++    data_tests:
++    - not_null
++    - unique
++    - relationships:
++        to: ref('brnz_customers')
++        field: customer_id
++  - name: account_number
++    description: Customer account number.
++  - name: first_name
++    description: Person first name; Unknown when not available.
++  - name: last_name
++    description: Person last name; Unknown when not available.
++  - name: full_name
++    description: Store <StoreID> for stores, otherwise person full name with Unknown fallbacks.
++    data_tests:
++    - not_blank
++  - name: customer_type
++    description: Store if StoreID is present, otherwise Individual.
++    data_tests:
++    - accepted_values:
++        values:
++        - Store
++        - Individual
++  - name: email_promotion
++    description: Person email preference; null when no matching person exists.
++    data_tests:
++    - accepted_values:
++        values:
++        - 0
++        - 1
++        - 2
++        quote: false
++  - name: store_id
++    description: Optional source store identifier.
++  - name: territory_id
++    description: Sales territory identifier.
++  - name: last_modified_date
++    description: Latest modification of the joined customer and person.
++- name: slvr_products
++  description: Product dimension joining Bronze products, subcategories and categories; one row per product.
++  columns:
++  - name: product_id
++    description: Unique product identifier.
++    data_tests:
++    - not_null
++    - unique
++    - relationships:
++        to: ref('brnz_products')
++        field: product_id
++  - name: product_name
++    description: Trimmed source product name.
++    data_tests:
++    - not_blank
++  - name: product_number
++    description: Trimmed source product code.
++    data_tests:
++    - not_null
++    - unique
++    - not_blank
++  - name: color
++    description: Source color, N/A when unspecified.
++  - name: standard_cost
++    description: Current standard unit cost; not a historical accounting cost.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: list_price
++    description: Current catalog price per unit.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: subcategory_id
++    description: Optional source subcategory identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_product_subcategories')
++        field: subcategory_id
++  - name: subcategory_name
++    description: Subcategory label, Uncategorized if absent.
++  - name: category_id
++    description: Optional parent category identifier.
++    data_tests:
++    - relationships:
++        to: ref('brnz_product_categories')
++        field: category_id
++  - name: category_name
++    description: Category label, Uncategorized if absent.
++  - name: sell_start_date
++    description: First availability date.
++  - name: sell_end_date
++    description: Optional last selling date.
++    data_tests:
++    - date_not_before:
++        reference_column: sell_start_date
++        allow_null: true
++  - name: is_discontinued
++    description: 1 if source DiscontinuedDate exists, otherwise 0.
++    data_tests:
++    - accepted_values:
++        values:
++        - 0
++        - 1
++        quote: false
++  - name: last_modified_date
++    description: Latest modification of product, subcategory and category.
++- name: slvr_sales_orders
++  description: Order-line fact joining Bronze headers and details. All statuses and invalid values are retained
++    for testing rather than silently dropped.
++  columns:
++  - name: sales_order_id
++    description: Parent order identifier; repeats across order lines.
++    data_tests:
++    - not_null
++    - relationships:
++        to: ref('brnz_sales_orders')
++        field: sales_order_id
++  - name: order_detail_id
++    description: Unique order line identifier; model grain.
++    data_tests:
++    - not_null
++    - unique
++  - name: order_date
++    description: Order placement date.
++    data_tests:
++    - not_null
++    - date_range:
++        min_date: '2000-01-01'
++  - name: due_date
++    description: Promised due date.
++    data_tests:
++    - date_not_before:
++        reference_column: order_date
++  - name: ship_date
++    description: Shipment date, nullable.
++    data_tests:
++    - date_not_before:
++        reference_column: order_date
++        allow_null: true
++  - name: status
++    description: Source status 1..6; all statuses retained in Silver.
++    data_tests:
++    - accepted_values:
++        values:
++        - 1
++        - 2
++        - 3
++        - 4
++        - 5
++        - 6
++        quote: false
++  - name: order_channel
++    description: Online if OnlineOrderFlag=1, otherwise Offline.
++    data_tests:
++    - accepted_values:
++        values:
++        - Online
++        - Offline
++  - name: customer_id
++    description: Customer placing the order.
++    data_tests:
++    - not_null
++    - relationships:
++        to: ref('slvr_customers')
++        field: customer_id
++  - name: territory_id
++    description: Order sales territory.
++  - name: product_id
++    description: Ordered product.
++    data_tests:
++    - not_null
++    - relationships:
++        to: ref('slvr_products')
++        field: product_id
++  - name: order_qty
++    description: Units ordered on this line.
++    data_tests:
++    - not_null
++    - numeric_range:
++        min_value: 0
++        min_inclusive: false
++        allow_null: false
++  - name: unit_price
++    description: Price per unit before discount.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: unit_price_discount
++    description: Fractional discount between 0 and 1.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++        max_value: 1
++  - name: line_total
++    description: Source net merchandise line revenue, excluding tax and freight.
++    data_tests:
++    - not_null
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: gross_amount
++    description: Quantity multiplied by unit price, before discount.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: discount_amount
++    description: Gross amount minus net line revenue.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: effective_unit_price
++    description: Net line revenue divided by quantity; null for zero quantity.
++    data_tests:
++    - numeric_range:
++        min_value: 0
++        min_inclusive: true
++        allow_null: false
++  - name: has_discount
++    description: 1 when the discount fraction is positive, otherwise 0.
++    data_tests:
++    - accepted_values:
++        values:
++        - 0
++        - 1
++        quote: false
++  - name: last_modified_date
++    description: Latest modification of order header and line.
+--- a/dbt/packages.yml
++++ b/dbt/packages.yml
+@@ -1,3 +1,3 @@
+ packages:
+   - package: dbt-labs/dbt_utils
+-    version: 1.1.1 +    version: 1.1.1
+--- /dev/null
++++ b/dbt/scripts/build_practice_guides.py
+@@ -0,0 +1,181 @@
++"""Build beginner guides from templates, live code and verified run evidence.
++
++Run from the repository root in Ubuntu: python3 dbt/scripts/build_practice_guides.py
++Only Python's standard library is required. This script does not change SQL models.
++"""
++import hashlib
++import difflib
++import json
++from pathlib import Path
++import re
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++DBT = ROOT / 'dbt'
++TEMPLATES = ROOT / 'docs/practice'
++REPORT = json.loads((DBT / 'artifacts/part2_validation.json').read_text(encoding='utf-8'))
++assert REPORT['status'] == 'pass', 'Run verify_part2.py successfully before publishing verified guides'
++
++BRONZE = sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (DBT/'models/bronze').glob('brnz_*.sql'))
++SILVER = sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (DBT/'models/silver').glob('*.sql'))
++GOLD = sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (DBT/'models/gold').glob('*.sql'))
++SCHEMAS = [f'dbt/models/{layer}/schema.yml' for layer in ('bronze','silver','gold')]
++GENERIC = sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (DBT/'tests/generic').glob('*') if path.is_file())
++SINGULAR = sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (DBT/'tests').glob('*.sql'))
++SOURCES = ['dbt/models/bronze/src_adventureworks.yml']
++INSPECT = ['dbt/scripts/inspect_requirement.py']
++VERIFY1 = ['dbt/scripts/verify_part1.py']
++SUPPORT = ['docker-compose.yml','dbt/dbt_project.yml','dbt/profiles.yml','dbt/Dockerfile',
++           'dbt/requirements.txt','dbt/packages.yml','dbt/package-lock.yml','dbt/.dockerignore',
++           'sqlserver/Dockerfile','sqlserver/download_backup.py','sqlserver/restore_db.sh']
++REQ_FILES = {
++    'P1-B1':SOURCES+BRONZE+['dbt/models/sources.yml'],
++    'P1-B2':BRONZE,
++    'P1-B3':SOURCES+['dbt/scripts/verify_part2.py'],
++    'P1-B4':SCHEMAS+SOURCES+VERIFY1,
++    'P1-S1':SILVER+['dbt/dbt_project.yml'],
++    'P1-S2':SILVER,
++    'P1-S3':SILVER,
++    'P1-S4':[SCHEMAS[1]]+GENERIC+SINGULAR,
++    'P1-G1':GOLD+[SCHEMAS[2]],
++    'P1-G2':GOLD+SINGULAR+VERIFY1,
++    'P1-G3':['dbt/dbt_project.yml']+GOLD,
++    'P1-G4':GOLD+[SCHEMAS[2]]+SINGULAR+VERIFY1,
++    'P2-S1':SCHEMAS+['dbt/scripts/verify_part2.py'],
++    'P2-S2':SCHEMAS,
++    'P2-S3':SCHEMAS,
++    'P2-S4':SCHEMAS,
++    'P2-C1':GENERIC+SCHEMAS,
++    'P2-C2':SINGULAR,
++    'P2-C3':GENERIC+SCHEMAS,
++    'P2-F1':SOURCES+['dbt/scripts/verify_part2.py'],
++    'P2-F2':SOURCES+['dbt/scripts/verify_part2.py'],
++    'P2-F3':SOURCES+['dbt/scripts/verify_part2.py'],
++}
++PART2_EXTRA = ['dbt/models/qa/qa_part2_invalid_rows.sql','dbt/models/qa/schema.yml',
++               'dbt/scripts/configure_part2_tests.py','dbt/scripts/verify_part2.py',
++               'dbt/scripts/build_practice_guides.py']
++
++def purpose(path):
++    if '/models/bronze/brnz_' in path:
++        return 'Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable.'
++    if '/models/silver/' in path and path.endswith('.sql'):
++        return 'Silver: join các Bronze và tạo cột nghiệp vụ ở grain đã mô tả.'
++    if '/models/gold/' in path and path.endswith('.sql'):
++        return 'Gold: tổng hợp shipped sales, xử lý NULL/mẫu số 0 và tạo index qua post-hook.'
++    if path in SCHEMAS:
++        return 'Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.'
++    if path in SOURCES:
++        return '7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot.'
++    if '/tests/generic/' in path:
++        return 'Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments.'
++    if path in SINGULAR:
++        return 'SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2.'
++    if '/models/qa/' in path:
++        return 'Part 2 thêm 12 case QA và 9 test cố ý FAIL; disabled trong pipeline mặc định.'
++    descriptions = {
++        'docker-compose.yml':'Cấu hình nền được cung cấp; dùng hai service sqlserver/dbt, không sửa file này trong Part 1/2.',
++        'dbt/dbt_project.yml':'Cấu hình đường dẫn và materialization/schema; Part 2 chỉ dọn whitespace cuối dòng, không đổi logic.',
++        'dbt/profiles.yml':'Part 1 sửa hostname sqlserver và ODBC 18; thông tin kết nối có thể override bằng environment.',
++        'dbt/Dockerfile':'Part 1 dùng Python 3.11/Debian 12 và cài ODBC 18, dbt 1.8.7 để chạy được trong WSL.',
++        'dbt/requirements.txt':'Part 1 đồng bộ core/adapter 1.8.7, pyodbc 5.1.0 và dotenv.',
++        'dbt/packages.yml':'Khai báo dbt_utils của code nền; dbt deps cài package này.',
++        'dbt/package-lock.yml':'Khóa phiên bản package dbt đã resolve.',
++        'dbt/.dockerignore':'Part 1 loại target/logs/packages/cache khỏi build context.',
++        'sqlserver/Dockerfile':'Part 1 chuẩn bị backup AdventureWorks trong image SQL Server 2019.',
++        'sqlserver/download_backup.py':'Part 1 tải backup chính thức theo range nhỏ, có retry/timeout/kiểm tra độ dài.',
++        'sqlserver/restore_db.sh':'Part 1 chờ readiness, restore nếu chưa có và tạo user lab; giữ database có sẵn.',
++        'dbt/models/sources.yml':'Part 1 bỏ nguồn raw.dbo không đúng schema; nguồn thật chỉ khai báo một chỗ.',
++        'dbt/scripts/verify_part1.py':'Part 1 đối chiếu catalog/cột, số dòng, Gold metrics với source và index thật.',
++        'dbt/scripts/configure_part2_tests.py':'Part 2 thêm khai báo YAML/SLA có thể chạy lại, giữ description và không tạo duplicate test.',
++        'dbt/scripts/verify_part2.py':'Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence.',
++        'dbt/scripts/inspect_requirement.py':'Part 2 thêm command đọc SQL/artifact theo ID requirement cho người mới thực hành.',
++        'dbt/scripts/build_practice_guides.py':'Part 2 sinh hai guide, file/line/hash inventory và chép toàn bộ code thật vào phụ lục.',
++    }
++    return descriptions.get(path, 'Code hỗ trợ requirement; xem toàn bộ source ở phụ lục.')
++
++def anchor(path):
++    return 'code-' + re.sub('[^a-z0-9]+','-',path.lower()).strip('-')
++
++def source(path):
++    return (ROOT/path).read_text(encoding='utf-8').rstrip()+'\n'
++
++def info(path):
++    content = source(path)
++    return {'path':path,'line_count':len(content.splitlines()),
++            'sha256_lf':hashlib.sha256(content.encode('utf-8')).hexdigest(),'purpose':purpose(path)}
++
++inventory = {}
++for part in ('part1','part2'):
++    prefix = 'P1-' if part=='part1' else 'P2-'
++    reqs = {key:value for key,value in REQ_FILES.items() if key.startswith(prefix)}
++    paths = sorted(set(path for files in reqs.values() for path in files) | set(INSPECT)
++                   | set(SUPPORT if part=='part1' else PART2_EXTRA))
++    # Part 1 references current Part 2 tests; include their definitions and runner too.
++    if part=='part1':
++        paths = sorted(set(paths+GENERIC+SINGULAR+PART2_EXTRA))
++    inventory[part] = {'requirements':reqs,'files':[info(path) for path in paths]}
++    body = (TEMPLATES/f'{part}_walkthrough.md').read_text(encoding='utf-8')
++    headings = re.findall(r'^## (P[12]-[A-Z]\d) — \*\*(.+)\*\*$',body,re.MULTILINE)
++    assert len(headings)==len(reqs), 'Every requirement needs its own heading'
++    toc = ['## Mục lục theo từng dòng Requirements','']
++    toc += [f'- [{key} — **{title}**](#req-{key.lower()})' for key,title in headings]
++    for key,title in headings:
++        body = body.replace(f'## {key} — **{title}**',f'<a id="req-{key.lower()}"></a>\n\n## {key} — **{title}**')
++    body = body.replace('{{SYSTEM_START}}','\n'.join(toc)+'\n\n'+(TEMPLATES/'system_start.md').read_text(encoding='utf-8'))
++    file_map = ['| File (bấm để đọc toàn bộ code) | Mục đích |','|---|---|']
++    for path in paths:
++        file_map.append(f'| [{path}](#{anchor(path)}) | {purpose(path)} |')
++    file_map += ['', 'Template tài liệu: `docs/practice/system_start.md`, `part1_walkthrough.md`,',
++                 '`part2_walkthrough.md`. Kết quả/command: `dbt/artifacts/part2_validation.json`.',
++                 'Inventory file/dòng/hash: `docs/evidence/code_inventory.json`.',
++                 'Diff code Part 2 so với commit Part 1 `47841ce`: `docs/evidence/part2-code.patch`.']
++    body = body.replace('{{FILE_MAP}}','\n'.join(file_map))
++    for requirement, files in reqs.items():
++        links = ['**File/code làm bằng chứng:**']
++        for path in dict.fromkeys(files):
++            metadata = info(path)
++            links.append(f"- [{path} — L1–L{metadata['line_count']}](#{anchor(path)}): {purpose(path)}")
++        body = body.replace('{{FILES:'+requirement+'}}','\n\n'.join([links[0],'\n'.join(links[1:])]))
++    for group, result in REPORT['requirement_commands'].items():
++        count = result['passed']
++        body = body.replace('{{EXPECTED:'+group+'}}',f'`PASS={count} WARN=0 ERROR=0 SKIP=0 TOTAL={count}`')
++    actual = ['| Nhóm test dữ liệu thật | Số test PASS |','|---|---:|']
++    for group,count in REPORT['coverage']['test_types'].items():
++        actual.append(f'| {group} | {count} |')
++    build_count = REPORT['coverage']['model_count'] + REPORT['coverage']['test_count']
++    actual += ['',f"**Tổng: {REPORT['coverage']['model_count']} model + {REPORT['coverage']['test_count']} test, PASS={build_count}.**",
++               'Lab riêng: 9/9 test FAIL đúng dự kiến; source thật: 7/7 ERROR STALE do snapshot lịch sử.',
++               f"Thời điểm kiểm chứng (UTC): `{REPORT['checked_at_utc']}`.",
++               'Các con số là kết quả chạy thực tế, không phải output giả định được gõ thay dbt.']
++    body = body.replace('{{ACTUAL_RESULTS}}','\n\n'.join(['\n'.join(actual[:2+len(REPORT['coverage']['test_types'])]),'\n'.join(actual[2+len(REPORT['coverage']['test_types']):])]))
++    appendix = ['## Phụ lục — toàn bộ code và bằng chứng file/dòng',
++                'Các khối dưới được chép nguyên từ working tree đã kiểm chứng (chuẩn hóa LF ở cuối file).',
++                'L1 là dòng đầu trong mỗi khối; so SHA256 với inventory nếu muốn kiểm tra file có đổi sau khi sinh guide.',
++                'Code YAML gọi generic test và file SQL định nghĩa test đều được đưa đầy đủ, không chỉ trích một ví dụ.']
++    for path in paths:
++        metadata = info(path)
++        extension = Path(path).suffix
++        language = {'.py':'python','.sql':'sql','.yml':'yaml','.sh':'bash','.txt':'text'}.get(extension,'dockerfile' if path.endswith('Dockerfile') else 'text')
++        appendix += [f'<a id="{anchor(path)}"></a>',f'### `{path}`',
++                     f"L1–L{metadata['line_count']}; SHA256 (LF): `{metadata['sha256_lf']}`.",
++                     purpose(path),f'```{language}\n{source(path).rstrip()}\n```']
++    assert not re.search(r'\{\{(?:FILES:|EXPECTED:|SYSTEM_START|FILE_MAP|ACTUAL_RESULTS)',body.replace('{{CODE_APPENDIX}}','')), 'Unresolved guide placeholder'
++    body = body.replace('{{CODE_APPENDIX}}','\n\n'.join(appendix))
++    output = ROOT / ('PART1_DATA_MODELS.md' if part=='part1' else 'PART2_AUTOMATED_TESTING.md')
++    output.write_text(body.rstrip()+'\n',encoding='utf-8',newline='\n')
++    print(f'Wrote {output.name}: {len(reqs)} requirements, {len(paths)} complete source files')
++evidence = ROOT/'docs/evidence'
++evidence.mkdir(parents=True,exist_ok=True)
++(evidence/'code_inventory.json').write_text(json.dumps(inventory,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
++patch = []
++code_paths = sorted({item['path'] for entry in inventory.values() for item in entry['files']
++                     if item['path'].startswith('dbt/') and Path(item['path']).suffix in ('.sql','.yml','.py')})
++for path in code_paths:
++    previous = subprocess.run(['git','-c',f'safe.directory={ROOT.as_posix()}','show',f'47841ce:{path}'],
++                              cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
++    before = previous.stdout.splitlines(keepends=True) if previous.returncode==0 else []
++    after = source(path).splitlines(keepends=True)
++    if before != after:
++        patch.extend(difflib.unified_diff(before,after,fromfile='a/'+path if previous.returncode==0 else '/dev/null',tofile='b/'+path))
++(evidence/'part2-code.patch').write_text(''.join(patch),encoding='utf-8',newline='\n')
+--- /dev/null
++++ b/dbt/scripts/configure_part2_tests.py
+@@ -0,0 +1,112 @@
++"""Idempotently add Part 2 declarations, preserving model/column descriptions."""
++from pathlib import Path
++
++import yaml
++
++ROOT = Path(__file__).resolve().parents[1]
++additions = {}
++
++def add(model, column, *tests):
++    additions.setdefault(model, {}).setdefault(column, []).extend(tests)
++
++def relationship(model, column, parent, field):
++    add(model, column, {'relationships': {'to': f"ref('{parent}')", 'field': field}})
++
++def values(model, column, allowed, quote=True):
++    add(model, column, {'accepted_values': {'values': allowed, 'quote': quote}})
++
++def numeric(model, column, lower=0, upper=None, inclusive=True, allow_null=False):
++    bounds = {'min_value': lower, 'min_inclusive': inclusive, 'allow_null': allow_null}
++    if upper is not None:
++        bounds['max_value'] = upper
++    add(model, column, {'numeric_range': bounds})
++
++for model, column, parent, field in [
++    ('brnz_customers','person_id','brnz_persons','person_id'),
++    ('brnz_products','subcategory_id','brnz_product_subcategories','subcategory_id'),
++    ('brnz_product_subcategories','category_id','brnz_product_categories','category_id'),
++    ('brnz_sales_orders','customer_id','brnz_customers','customer_id'),
++    ('brnz_sales_order_details','sales_order_id','brnz_sales_orders','sales_order_id'),
++    ('brnz_sales_order_details','product_id','brnz_products','product_id'),
++    ('slvr_customers','customer_id','brnz_customers','customer_id'),
++    ('slvr_products','product_id','brnz_products','product_id'),
++    ('slvr_products','subcategory_id','brnz_product_subcategories','subcategory_id'),
++    ('slvr_products','category_id','brnz_product_categories','category_id'),
++    ('gld_customer_metrics','customer_id','slvr_customers','customer_id'),
++    ('gld_product_performance','product_id','slvr_products','product_id'),
++]:
++    relationship(model, column, parent, field)
++
++for model in ('brnz_products','slvr_products'):
++    add(model, 'product_number', 'not_null', 'unique', 'not_blank')
++    add(model, 'product_name', 'not_blank')
++    numeric(model, 'standard_cost')
++    numeric(model, 'list_price')
++    add(model, 'sell_end_date', {'date_not_before': {'reference_column':'sell_start_date','allow_null':True}})
++add('brnz_customers', 'account_number', 'not_null', 'unique', 'not_blank')
++for model in ('brnz_product_categories','brnz_product_subcategories'):
++    add(model, 'category_name' if model.endswith('categories') and not model.endswith('subcategories') else 'subcategory_name', 'not_blank')
++values('brnz_persons','email_promotion',[0,1,2],False)
++values('slvr_customers','email_promotion',[0,1,2],False)
++values('brnz_sales_orders','status',[1,2,3,4,5,6],False)
++values('brnz_sales_orders','online_order_flag',[0,1],False)
++values('slvr_products','is_discontinued',[0,1],False)
++values('slvr_sales_orders','has_discount',[0,1],False)
++values('slvr_sales_orders','order_channel',['Online','Offline'])
++values('slvr_customers','customer_type',['Store','Individual'])
++for model in ('slvr_customers','gld_customer_metrics'):
++    add(model, 'full_name', 'not_blank')
++
++for model in ('brnz_sales_orders','slvr_sales_orders'):
++    add(model,'order_date',{'date_range':{'min_date':'2000-01-01'}})
++    add(model,'due_date',{'date_not_before':{'reference_column':'order_date'}})
++    add(model,'ship_date',{'date_not_before':{'reference_column':'order_date','allow_null':True}})
++numeric('brnz_sales_orders','subtotal')
++for model in ('brnz_sales_order_details','slvr_sales_orders'):
++    numeric(model,'order_qty',inclusive=False)
++    numeric(model,'unit_price')
++    numeric(model,'unit_price_discount',upper=1)
++    numeric(model,'line_total')
++for column in ('gross_amount','discount_amount','effective_unit_price'):
++    numeric('slvr_sales_orders',column)
++
++for model, columns in {
++    'gld_sales_summary':['total_orders','unique_customers','total_items_sold','total_revenue','avg_order_value','avg_order_line_value','online_orders','offline_orders','discounted_revenue','total_discount_amount'],
++    'gld_customer_metrics':['total_orders','total_revenue','avg_order_value','total_items_purchased','orders_with_discount'],
++    'gld_product_performance':['list_price','standard_cost','total_orders','total_quantity_sold','total_revenue'],
++}.items():
++    for column in columns:
++        numeric(model,column)
++numeric('gld_product_performance','avg_selling_price',allow_null=True)
++# Negative estimated profit is meaningful and must not be rejected as dirty data.
++add('gld_sales_summary','order_date',{'date_range':{'min_date':'2000-01-01'}})
++add('gld_customer_metrics','last_order_date',{'date_not_before':{'reference_column':'first_order_date','allow_null':True}})
++
++for layer in ('bronze','silver','gold'):
++    path = ROOT / 'models' / layer / 'schema.yml'
++    document = yaml.safe_load(path.read_text(encoding='utf-8'))
++    for model in document['models']:
++        for column in model['columns']:
++            existing = column.setdefault('data_tests', [])
++            for test in additions.get(model['name'], {}).get(column['name'], []):
++                kind = test if isinstance(test, str) else next(iter(test))
++                kinds = [entry if isinstance(entry, str) else next(iter(entry)) for entry in existing]
++                if kind not in kinds:
++                    existing.append(test)
++            if not existing:
++                column.pop('data_tests')
++    path.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True, width=110), encoding='utf-8', newline='\n')
++print('Updated Bronze/Silver/Gold schema.yml test declarations.')
++
++source_path = ROOT / 'models/bronze/src_adventureworks.yml'
++sources = yaml.safe_load(source_path.read_text(encoding='utf-8'))
++for source in sources['sources']:
++    for table in source['tables']:
++        table['meta'] = {
++            'expected_refresh': 'daily (assumed SLA for a live source)',
++            'expected_latency_hours': 24,
++            'historical_snapshot': True,
++            'timestamp_semantics': 'ModifiedDate is a business modification timestamp, not ingestion time.',
++        }
++source_path.write_text(yaml.safe_dump(sources, sort_keys=False, allow_unicode=True, width=110), encoding='utf-8', newline='\n')
++print('Documented daily-source SLA and historical snapshot semantics on all 7 source tables.')
+--- /dev/null
++++ b/dbt/scripts/inspect_requirement.py
+@@ -0,0 +1,87 @@
++"""Read-only SQL/artifact inspection for the requirement-by-requirement guides."""
++import json
++import os
++from pathlib import Path
++import sys
++
++import pyodbc
++
++ROOT = Path(__file__).resolve().parents[1]
++
++def artifact(name):
++    return json.loads((ROOT / 'artifacts' / name).read_text(encoding='utf-8'))
++
++checks = {
++    'P1-B1': '''SELECT 'Sales.Customer' AS source, (SELECT COUNT(*) FROM Sales.Customer) AS source_rows, (SELECT COUNT(*) FROM bronze.brnz_customers) AS bronze_rows
++UNION ALL SELECT 'Person.Person', (SELECT COUNT(*) FROM Person.Person), (SELECT COUNT(*) FROM bronze.brnz_persons)
++UNION ALL SELECT 'Production.Product', (SELECT COUNT(*) FROM Production.Product), (SELECT COUNT(*) FROM bronze.brnz_products)
++UNION ALL SELECT 'Production.ProductSubcategory', (SELECT COUNT(*) FROM Production.ProductSubcategory), (SELECT COUNT(*) FROM bronze.brnz_product_subcategories)
++UNION ALL SELECT 'Production.ProductCategory', (SELECT COUNT(*) FROM Production.ProductCategory), (SELECT COUNT(*) FROM bronze.brnz_product_categories)
++UNION ALL SELECT 'Sales.SalesOrderHeader', (SELECT COUNT(*) FROM Sales.SalesOrderHeader), (SELECT COUNT(*) FROM bronze.brnz_sales_orders)
++UNION ALL SELECT 'Sales.SalesOrderDetail', (SELECT COUNT(*) FROM Sales.SalesOrderDetail), (SELECT COUNT(*) FROM bronze.brnz_sales_order_details)''',
++    'P1-B2': '''SELECT COUNT(*) AS dirty_nonnull_product_names FROM bronze.brnz_products
++WHERE product_name IS NOT NULL AND (DATALENGTH(product_name) <> DATALENGTH(LTRIM(RTRIM(product_name))) OR LEN(product_name)=0)''',
++    'P1-S1': "SELECT name AS silver_model FROM sys.tables WHERE schema_id=SCHEMA_ID('silver') ORDER BY name",
++    'P1-S2': '''SELECT TOP (5) order_detail_id, order_qty, unit_price, unit_price_discount, line_total,
++gross_amount, discount_amount, effective_unit_price, order_channel, has_discount
++FROM silver.slvr_sales_orders WHERE has_discount=1 ORDER BY order_detail_id''',
++    'P1-S3': '''SELECT (SELECT COUNT(*) FROM Sales.SalesOrderDetail) AS source_lines,
++(SELECT COUNT(*) FROM bronze.brnz_sales_orders h JOIN bronze.brnz_sales_order_details d ON h.sales_order_id=d.sales_order_id) AS bronze_join_lines,
++(SELECT COUNT(*) FROM silver.slvr_sales_orders) AS silver_lines''',
++    'P1-G1': "SELECT name AS gold_mart FROM sys.tables WHERE schema_id=SCHEMA_ID('gold') ORDER BY name",
++    'P1-G2': '''SELECT SUM(total_orders) AS total_orders, SUM(total_items_sold) AS units, SUM(total_revenue) AS revenue,
++SUM(online_orders) AS online_orders, SUM(offline_orders) AS offline_orders FROM gold.gld_sales_summary''',
++    'P1-G3': '''SELECT t.name AS mart, i.name AS index_name, i.is_unique FROM sys.indexes i
++JOIN sys.tables t ON t.object_id=i.object_id JOIN sys.schemas s ON s.schema_id=t.schema_id
++WHERE s.name='gold' AND i.name LIKE 'ix_gld_%' ORDER BY t.name''',
++    'P1-G4': '''SELECT 'customer' AS mart, COUNT(*) AS rows_without_sales,
++SUM(CASE WHEN total_revenue=0 AND total_items_purchased=0 AND avg_order_value=0 AND first_order_date IS NULL AND last_order_date IS NULL THEN 0 ELSE 1 END) AS invalid_rows
++FROM gold.gld_customer_metrics WHERE total_orders=0
++UNION ALL SELECT 'product', COUNT(*), SUM(CASE WHEN total_revenue=0 AND avg_selling_price IS NULL AND estimated_profit_margin_pct IS NULL THEN 0 ELSE 1 END)
++FROM gold.gld_product_performance WHERE total_quantity_sold=0''',
++}
++
++if len(sys.argv) != 2:
++    raise SystemExit('Usage: python scripts/inspect_requirement.py P1-B1 (or another ID from the guides)')
++requirement = sys.argv[1]
++if requirement in checks:
++    settings = {
++        'DRIVER':os.getenv('DBT_SQLSERVER_DRIVER','ODBC Driver 18 for SQL Server'),
++        'SERVER':os.getenv('DBT_SQLSERVER_HOST','sqlserver'), 'DATABASE':'AdventureWorks2014',
++        'UID':os.getenv('DBT_SQLSERVER_USER','imrandbtnew'), 'PWD':os.getenv('DBT_SQLSERVER_PASSWORD','Imran@12345'),
++        'Encrypt':'yes', 'TrustServerCertificate':'yes',
++    }
++    connection_string = ';'.join(k+'={'+v.replace('}','}}')+'}' for k,v in settings.items())
++    with pyodbc.connect(connection_string) as connection:
++        cursor = connection.cursor()
++        cursor.execute(checks[requirement])
++        columns = [column[0] for column in cursor.description]
++        output = [dict(zip(columns,row)) for row in cursor.fetchall()]
++    print('SQL (read-only):\n' + checks[requirement])
++elif requirement == 'P1-B4':
++    report = artifact('part1_validation.json')
++    output = {'model_count':report['model_count'], 'documented_columns':sum(report['documented_columns'].values()),
++              'by_model':report['documented_columns']}
++elif requirement in ('P1-B3','P2-F1','P2-F2','P2-F3'):
++    report = artifact('part2_validation.json')
++    output = {'command':report['freshness_command'], 'freshness':report['freshness']}
++    if requirement == 'P2-F3':
++        manifest = json.loads((ROOT / 'target/manifest.json').read_text(encoding='utf-8'))
++        output['latency_metadata'] = {name:node['meta'] for name,node in manifest['sources'].items()}
++elif requirement == 'P1-S4':
++    report = artifact('part2_validation.json')
++    output = {name:value for name,value in report['coverage']['models'].items() if name.startswith('slvr_')}
++elif requirement in ('P2-S1','P2-S2','P2-S3','P2-S4'):
++    name = {'P2-S1':'not_null','P2-S2':'unique','P2-S3':'relationships','P2-S4':'accepted_values'}[requirement]
++    report = artifact('part2_validation.json')
++    output = {'test_type':name, 'result':report['requirement_commands'][name],
++              'primary_key_coverage':report['coverage']['models'] if requirement=='P2-S1' else None}
++elif requirement in ('P2-C1','P2-C3'):
++    report = artifact('part2_validation.json')
++    output = {name:report['requirement_commands'][name] for name in ('numeric_range','date_range','date_not_before','not_blank')}
++elif requirement == 'P2-C2':
++    report = artifact('part2_validation.json')
++    output = report['requirement_commands']['business_rules']
++else:
++    raise SystemExit(f'Unknown requirement ID: {requirement}')
++print(json.dumps(output, indent=2, ensure_ascii=False, default=str))
+--- /dev/null
++++ b/dbt/scripts/verify_part2.py
+@@ -0,0 +1,144 @@
++"""Run Part 2, preserve evidence, and prove bad QA rows are detected.
++
++Usage inside the dbt container: python scripts/verify_part2.py
++All subprocess arguments are passed as a list; no shell quoting is required.
++"""
++from collections import Counter
++from datetime import datetime, timezone
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++ARTIFACTS = ROOT / 'artifacts'
++ARTIFACTS.mkdir(exist_ok=True)
++
++def read_json(path):
++    return json.loads(path.read_text(encoding='utf-8'))
++
++def save(name, value):
++    (ARTIFACTS / name).write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
++
++def run(label, arguments, expected=(0,)):
++    print(f'[{label}] {" ".join(arguments)}', flush=True)
++    with (ARTIFACTS / f'part2-{label}.log').open('w', encoding='utf-8') as output:
++        result = subprocess.run(arguments, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, text=True)
++    if result.returncode not in expected:
++        log = (ARTIFACTS / f'part2-{label}.log').read_text(encoding='utf-8')
++        print(log[-8000:], file=sys.stderr)
++        raise RuntimeError(f'{label} exited {result.returncode}; expected {expected}')
++    return {'command':arguments, 'exit_code':result.returncode, 'log':f'artifacts/part2-{label}.log'}
++
++report = {'checked_at_utc':datetime.now(timezone.utc).isoformat(), 'status':'running'}
++try:
++    report['build'] = run('build', ['dbt','build'])
++    build = read_json(ROOT / 'target/run_results.json')
++    save('part2-build-results.json', build)
++    manifest = read_json(ROOT / 'target/manifest.json')
++    models = {key:node for key,node in manifest['nodes'].items()
++              if node['resource_type']=='model' and node['package_name']=='dbt_sqlserver_project'}
++    tests = {key:node for key,node in manifest['nodes'].items()
++             if node['resource_type']=='test' and node['package_name']=='dbt_sqlserver_project' and node['config']['enabled']}
++    assert len(models) == 13, f'Expected 13 production models, found {len(models)}'
++    assert all(row['status'] in ('pass','success') for row in build['results']), 'Build contains failed or skipped nodes'
++    results = {row['unique_id']:row for row in build['results']}
++    assert set(models).issubset(results), 'Build did not execute every production model'
++    assert set(tests).issubset(results), 'Build did not execute every production test'
++
++    primary_keys = {
++        'brnz_customers':'customer_id','brnz_persons':'person_id','brnz_products':'product_id',
++        'brnz_product_subcategories':'subcategory_id','brnz_product_categories':'category_id',
++        'brnz_sales_orders':'sales_order_id','brnz_sales_order_details':'order_detail_id',
++        'slvr_customers':'customer_id','slvr_products':'product_id','slvr_sales_orders':'order_detail_id',
++        'gld_customer_metrics':'customer_id','gld_product_performance':'product_id','gld_sales_summary':'order_date',
++    }
++    coverage = {}
++    for model_id, model in models.items():
++        attached = [test for test in tests.values() if test.get('attached_node') == model_id]
++        key = primary_keys[model['name']]
++        key_tests = {test.get('test_metadata',{}).get('name') for test in attached
++                     if test.get('column_name') == key}
++        assert {'not_null','unique'} <= key_tests, f"Missing PK tests: {model['name']}.{key}"
++        coverage[model['name']] = {'primary_key':key, 'primary_key_tests':sorted(key_tests),
++                                 'attached_test_count':len(attached)}
++    names = Counter(node.get('test_metadata',{}).get('name','singular') for node in tests.values())
++    expected_custom = {'numeric_range','date_range','date_not_before','not_blank'}
++    assert expected_custom <= names.keys(), 'Not every custom generic test has a production invocation'
++    report['coverage'] = {'model_count':len(models), 'test_count':len(tests),
++                          'test_types':dict(sorted(names.items())), 'models':coverage}
++
++    groups = {}
++    for name in ('not_null','unique','relationships','accepted_values','numeric_range','date_range','date_not_before','not_blank'):
++        item = run(name, ['dbt','test','--select',f'test_name:{name}'])
++        group_results = read_json(ROOT / 'target/run_results.json')['results']
++        assert group_results and all(row['status']=='pass' for row in group_results), f'Group {name} did not pass'
++        item.update(test_count=len(group_results), passed=len(group_results))
++        groups[name] = item
++    item = run('business-rules', ['dbt','test','--select','test_type:singular'])
++    singular_results = read_json(ROOT / 'target/run_results.json')['results']
++    assert len(singular_results) >= 6 and all(row['status']=='pass' for row in singular_results)
++    item.update(test_count=len(singular_results), passed=len(singular_results))
++    groups['business_rules'] = item
++    report['requirement_commands'] = groups
++
++    report['freshness_command'] = run('freshness', ['dbt','source','freshness'], expected=(1,))
++    fresh = read_json(ROOT / 'target/sources.json')
++    save('part2-sources.json', fresh)
++    assert len(manifest['sources']) == len(fresh['results']) == 7, 'Freshness must cover all seven sources'
++    freshness = []
++    for result in fresh['results']:
++        node = manifest['sources'][result['unique_id']]
++        assert result['status']=='error' and result.get('max_loaded_at'), 'Expected stale data, not a query/runtime error'
++        assert node['loaded_at_field']=='ModifiedDate'
++        assert node['freshness']['warn_after']=={'count':24,'period':'hour'}
++        assert node['freshness']['error_after']=={'count':48,'period':'hour'}
++        assert node['meta']['expected_latency_hours']==24
++        freshness.append({'source':result['unique_id'], 'status':result['status'],
++                          'max_loaded_at':result['max_loaded_at'],
++                          'age_seconds':result['max_loaded_at_time_ago_in_s'],
++                          'warn_after_hours':24, 'error_after_hours':48})
++    report['freshness'] = {'source_count':7, 'stale_count':7,
++                           'interpretation':'Historical snapshot is stale. This is not a freshness PASS.', 'sources':freshness}
++
++    lab_args = ['--vars',json.dumps({'enable_part2_test_lab':True}), '--target-path','target/part2-lab']
++    report['negative_lab_setup'] = run('negative-lab-setup', ['dbt','run','--select','qa_part2_invalid_rows'] + lab_args)
++    report['negative_lab_command'] = run('negative-lab', ['dbt','test','--select','qa_part2_invalid_rows','--store-failures'] + lab_args, expected=(1,))
++    lab_results = read_json(ROOT / 'target/part2-lab/run_results.json')
++    lab_manifest = read_json(ROOT / 'target/part2-lab/manifest.json')
++    save('part2-negative-lab-results.json', lab_results)
++    failures = []
++    for result in lab_results['results']:
++        node = lab_manifest['nodes'][result['unique_id']]
++        assert result['status']=='fail' and result['failures']==1, f'Unexpected QA result: {result}'
++        failures.append({'test':node['name'], 'type':node['test_metadata']['name'],
++                         'column':node.get('column_name'), 'failures':result['failures'],
++                         'failure_relation':node.get('relation_name')})
++    assert len(failures)==9, f'Expected nine deliberately failing test invocations, got {len(failures)}'
++    report['negative_lab'] = {'status':'expected failures observed', 'failed_tests':9,
++                              'note':'The unique test returns one duplicate-key group, representing two rows.', 'tests':failures}
++
++    report['docs'] = run('docs', ['dbt','docs','generate'])
++    report['part1_regression'] = run('part1-regression', [sys.executable,'scripts/verify_part1.py'])
++    part1 = read_json(ARTIFACTS / 'part1_validation.json')
++    assert part1['status']=='pass'
++    report['part1_summary'] = {'documented_columns':sum(part1['documented_columns'].values()),
++                               'model_count':part1['model_count'], 'source_metrics':part1['source_metrics']}
++    # Make the current evidence readable by inspection commands before final status.
++    save('part2_validation.json', report)
++    report['requirement_inspections'] = {}
++    requirement_ids = [f'P1-B{i}' for i in range(1,5)] + [f'P1-S{i}' for i in range(1,5)] + [f'P1-G{i}' for i in range(1,5)]
++    requirement_ids += [f'P2-S{i}' for i in range(1,5)] + [f'P2-C{i}' for i in range(1,4)] + [f'P2-F{i}' for i in range(1,4)]
++    for requirement in requirement_ids:
++        report['requirement_inspections'][requirement] = run('inspect-'+requirement, [sys.executable,'scripts/inspect_requirement.py',requirement])
++    report['status'] = 'pass'
++    report['meaning'] = 'Production model/data tests pass; QA errors are detected; all real sources are correctly reported stale.'
++except Exception as error:
++    report['status'] = 'failed'
++    report['error'] = str(error)
++    save('part2_validation.json', report)
++    raise
++save('part2_validation.json', report)
++print(json.dumps({'status':report['status'], 'coverage':report['coverage']['test_types'],
++                  'production_tests':report['coverage']['test_count'], 'negative_lab_failures':9,
++                  'stale_sources':7, 'report':'artifacts/part2_validation.json'}, indent=2))
+--- /dev/null
++++ b/dbt/tests/assert_gold_customer_activity.sql
+@@ -0,0 +1,7 @@
++select customer_id
++from {{ ref('gld_customer_metrics') }}
++where orders_with_discount > total_orders
++   or (total_orders = 0 and (first_order_date is not null or last_order_date is not null
++       or total_revenue <> 0 or total_items_purchased <> 0 or avg_order_value <> 0))
++   or (total_orders > 0 and (first_order_date is null or last_order_date is null
++       or first_order_date > last_order_date))
+--- /dev/null
++++ b/dbt/tests/assert_gold_product_metrics.sql
+@@ -0,0 +1,9 @@
++select product_id
++from {{ ref('gld_product_performance') }}
++where abs(estimated_profit - (total_revenue - total_quantity_sold * standard_cost)) > 0.01
++   or (total_quantity_sold = 0 and avg_selling_price is not null)
++   or (total_quantity_sold > 0 and (avg_selling_price is null
++       or abs(avg_selling_price * total_quantity_sold - total_revenue) > 0.10))
++   or (total_revenue = 0 and estimated_profit_margin_pct is not null)
++   or (total_revenue <> 0 and (estimated_profit_margin_pct is null
++       or abs(estimated_profit_margin_pct - estimated_profit / nullif(total_revenue, 0) * 100) > 0.01))
+--- /dev/null
++++ b/dbt/tests/generic/date_not_before.sql
+@@ -0,0 +1,11 @@
++{% test date_not_before(model, column_name, reference_column, allow_null=false) %}
++{# Optional end dates may be NULL; a present end date needs a valid start date. #}
++select *
++from {{ model }}
++where
++    {% if not allow_null %} {{ column_name }} is null or {% endif %}
++    (
++        {{ column_name }} is not null
++        and ({{ reference_column }} is null or {{ column_name }} < {{ reference_column }})
++    )
++{% endtest %}
+--- /dev/null
++++ b/dbt/tests/generic/date_range.sql
+@@ -0,0 +1,15 @@
++{% test date_range(model, column_name, min_date='2000-01-01', max_date=none, allow_null=false) %}
++{# max_date omitted means today's UTC date, not an artificial sample-data clock. #}
++select *
++from {{ model }}
++where
++    {% if not allow_null %} {{ column_name }} is null or {% endif %}
++    (
++        {{ column_name }} is not null and (
++            cast({{ column_name }} as date) < cast('{{ min_date }}' as date)
++            or cast({{ column_name }} as date) >
++            {% if max_date is not none %} cast('{{ max_date }}' as date)
++            {% else %} cast(getutcdate() as date) {% endif %}
++        )
++    )
++{% endtest %}
+--- /dev/null
++++ b/dbt/tests/generic/not_blank.sql
+@@ -0,0 +1,7 @@
++{% test not_blank(model, column_name, allow_null=false) %}
++select *
++from {{ model }}
++where
++    {% if not allow_null %} {{ column_name }} is null or {% endif %}
++    ({{ column_name }} is not null and len(ltrim(rtrim({{ column_name }}))) = 0)
++{% endtest %}
+--- /dev/null
++++ b/dbt/tests/generic/numeric_range.sql
+@@ -0,0 +1,21 @@
++{% test numeric_range(model, column_name, min_value=none, max_value=none, min_inclusive=true, max_inclusive=true, allow_null=false) %}
++{# Return invalid rows: dbt passes only when the result has zero rows. #}
++{% if min_value is none and max_value is none %}
++    {{ exceptions.raise_compiler_error('numeric_range requires min_value or max_value') }}
++{% endif %}
++select *
++from {{ model }}
++where
++    {% if not allow_null %} {{ column_name }} is null or {% endif %}
++    (
++        {{ column_name }} is not null and (
++            1 = 0
++            {% if min_value is not none %}
++            or {{ column_name }} {{ '<' if min_inclusive else '<=' }} {{ min_value }}
++            {% endif %}
++            {% if max_value is not none %}
++            or {{ column_name }} {{ '>' if max_inclusive else '>=' }} {{ max_value }}
++            {% endif %}
++        )
++    )
++{% endtest %}
+--- /dev/null
++++ b/dbt/tests/generic/schema.yml
+@@ -0,0 +1,33 @@
++version: 2
++macros:
++  - name: test_numeric_range
++    description: Reject NULL by default and numbers outside configurable inclusive/exclusive limits. Used for positive quantities, nonnegative money and fractional discounts.
++    arguments:
++      - {name: model, type: Relation, description: Relation supplied by dbt.}
++      - {name: column_name, type: string, description: Numeric column to validate.}
++      - {name: min_value, type: number, description: Optional lower bound.}
++      - {name: max_value, type: number, description: Optional upper bound.}
++      - {name: min_inclusive, type: boolean, description: Whether equality to the lower bound is allowed.}
++      - {name: max_inclusive, type: boolean, description: Whether equality to the upper bound is allowed.}
++      - {name: allow_null, type: boolean, description: Whether NULL is a valid business value.}
++  - name: test_date_range
++    description: Reject dates before min_date or after max_date (today UTC by default). This validates plausibility and does not claim historical data is fresh.
++    arguments:
++      - {name: model, type: Relation, description: Relation supplied by dbt.}
++      - {name: column_name, type: string, description: Date or datetime column.}
++      - {name: min_date, type: string, description: ISO lower bound YYYY-MM-DD.}
++      - {name: max_date, type: string, description: Optional ISO upper bound; defaults to today UTC.}
++      - {name: allow_null, type: boolean, description: Allow missing optional dates.}
++  - name: test_date_not_before
++    description: Reject an end date earlier than its reference/start date. A non-NULL end with NULL reference also fails.
++    arguments:
++      - {name: model, type: Relation, description: Relation supplied by dbt.}
++      - {name: column_name, type: string, description: End date column.}
++      - {name: reference_column, type: string, description: Start date column.}
++      - {name: allow_null, type: boolean, description: Allow optional end dates to be NULL.}
++  - name: test_not_blank
++    description: Reject empty strings and strings containing only ordinary spaces after trim. NULL fails unless explicitly allowed. Tabs/newlines are outside this test's scope.
++    arguments:
++      - {name: model, type: Relation, description: Relation supplied by dbt.}
++      - {name: column_name, type: string, description: Character column.}
++      - {name: allow_null, type: boolean, description: Allow NULL strings.}

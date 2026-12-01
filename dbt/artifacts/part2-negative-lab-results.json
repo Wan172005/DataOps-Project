@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-12-01T14:17:00.794056Z",
+    "invocation_id": "2d89ab3d-f8b9-40a2-8121-9d02172d28df",
+    "env": {}
+  },
+  "results": [
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.149459Z",
+          "completed_at": "2026-12-01T14:16:59.194457Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.197511Z",
+          "completed_at": "2026-12-01T14:16:59.737065Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.6085028648376465,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.accepted_values_qa_part2_invalid_rows_category__A__B.4c069f38da",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        category as value_field,\n        count(*) as n_records\n\n    from \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\n    group by category\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'A','B'\n)\n\n\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"accepted_values_qa_part2_invalid_rows_category__A__B\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.174702Z",
+          "completed_at": "2026-12-01T14:16:59.195715Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.229866Z",
+          "completed_at": "2026-12-01T14:16:59.787644Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.6507868766784668,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.date_range_qa_part2_invalid_rows_order_date__2000_01_01.9bdfa1f9de",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere\n     order_date is null or \n    (\n        order_date is not null and (\n            cast(order_date as date) < cast('2000-01-01' as date)\n            or cast(order_date as date) >\n             cast(getutcdate() as date) \n        )\n    )\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"date_range_qa_part2_invalid_rows_order_date__2000_01_01\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.165762Z",
+          "completed_at": "2026-12-01T14:16:59.195102Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.219329Z",
+          "completed_at": "2026-12-01T14:16:59.819059Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.6896505355834961,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.date_not_before_qa_part2_invalid_rows_True__ship_date__order_date.95a3363fb6",
+      "compiled": true,
+      "compiled_code": "\n\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere\n    \n    (\n        ship_date is not null\n        and (order_date is null or ship_date < order_date)\n    )\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"date_not_before_qa_part2_inval_2bae87d86e5b367300843edaf397cc93\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.181399Z",
+          "completed_at": "2026-12-01T14:16:59.196869Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.234885Z",
+          "completed_at": "2026-12-01T14:16:59.821151Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.6890254020690918,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.not_blank_qa_part2_invalid_rows_label.0a2ed8e54a",
+      "compiled": true,
+      "compiled_code": "\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere\n     label is null or \n    (label is not null and len(ltrim(rtrim(label))) = 0)\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"not_blank_qa_part2_invalid_rows_label\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.777689Z",
+          "completed_at": "2026-12-01T14:16:59.797757Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.802010Z",
+          "completed_at": "2026-12-01T14:17:00.371845Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.6197826862335205,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.not_null_qa_part2_invalid_rows_record_id.fec1e168db",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere record_id is null\n\n\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"not_null_qa_part2_invalid_rows_record_id\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.833892Z",
+          "completed_at": "2026-12-01T14:16:59.860916Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.864929Z",
+          "completed_at": "2026-12-01T14:17:00.411659Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.5991735458374023,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_qa_part2_invalid_rows_discount__1__0.e4c65d83b4",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere\n     discount is null or \n    (\n        discount is not null and (\n            1 = 0\n            \n            or discount < 0\n            \n            \n            or discount > 1\n            \n        )\n    )\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"numeric_range_qa_part2_invalid_rows_discount__1__0\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.881025Z",
+          "completed_at": "2026-12-01T14:16:59.900111Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.909572Z",
+          "completed_at": "2026-12-01T14:17:00.473031Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.6152997016906738,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.relationships_qa_part2_invalid_rows_parent_id__category_id__ref_brnz_product_categories_.76c0990ccc",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select parent_id as from_field\n    from \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\n    where parent_id is not null\n),\n\nparent as (\n    select category_id as to_field\n    from \"AdventureWorks2014\".\"bronze\".\"brnz_product_categories\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"relationships_qa_part2_invalid_caaa4fccea7ea467ea1b35a2fd3bffc9\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:59.873279Z",
+          "completed_at": "2026-12-01T14:16:59.896973Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:59.901161Z",
+          "completed_at": "2026-12-01T14:17:00.480054Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.6252231597900391,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.numeric_range_qa_part2_invalid_rows_quantity__False__0.93375ec216",
+      "compiled": true,
+      "compiled_code": "\n\n\nselect *\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere\n     quantity is null or \n    (\n        quantity is not null and (\n            1 = 0\n            \n            or quantity <= 0\n            \n            \n        )\n    )\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"numeric_range_qa_part2_invalid_rows_quantity__False__0\""
+    },
+    {
+      "status": "fail",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:17:00.422737Z",
+          "completed_at": "2026-12-01T14:17:00.442335Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:17:00.444542Z",
+          "completed_at": "2026-12-01T14:17:00.764955Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.3573148250579834,
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "message": "Got 1 result, configured to fail if != 0",
+      "failures": 1,
+      "unique_id": "test.dbt_sqlserver_project.unique_qa_part2_invalid_rows_record_id.d9dc37b1da",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    record_id as unique_field,\n    count(*) as n_records\n\nfrom \"AdventureWorks2014\".\"qa\".\"qa_part2_invalid_rows\"\nwhere record_id is not null\ngroup by record_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": "\"AdventureWorks2014\".\"dbt_test__audit\".\"unique_qa_part2_invalid_rows_record_id\""
+    }
+  ],
+  "elapsed_time": 1.8313887119293213,
+  "args": {
+    "show_resource_report": false,
+    "send_anonymous_usage_stats": true,
+    "select": [
+      "qa_part2_invalid_rows"
+    ],
+    "profiles_dir": "/usr/app/dbt",
+    "printer_width": 80,
+    "log_file_max_bytes": 10485760,
+    "strict_mode": false,
+    "require_resource_names_without_spaces": false,
+    "introspect": true,
+    "log_path": "/usr/app/dbt/logs",
+    "enable_legacy_logger": false,
+    "exclude": [],
+    "project_dir": "/usr/app/dbt",
+    "partial_parse": true,
+    "quiet": false,
+    "version_check": true,
+    "vars": {
+      "enable_part2_test_lab": true
+    },
+    "warn_error_options": {
+      "include": [],
+      "exclude": []
+    },
+    "log_format_file": "debug",
+    "which": "test",
+    "populate_cache": true,
+    "store_failures": true,
+    "indirect_selection": "eager",
+    "log_level": "info",
+    "defer": false,
+    "favor_state": false,
+    "partial_parse_file_diff": true,
+    "source_freshness_run_project_hooks": false,
+    "static_parser": true,
+    "target_path": "target/part2-lab",
+    "use_colors_file": true,
+    "write_json": true,
+    "macro_debugging": false,
+    "print": true,
+    "log_level_file": "debug",
+    "log_format": "default",
+    "invocation_command": "dbt test --select qa_part2_invalid_rows --store-failures --vars {\"enable_part2_test_lab\": true} --target-path target/part2-lab",
+    "require_explicit_package_overrides_for_builtin_materializations": true,
+    "cache_selected_only": false,
+    "use_colors": true
+  }
+}

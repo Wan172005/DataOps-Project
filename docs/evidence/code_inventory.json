@@ -1,0 +1,589 @@
+{
+  "part1": {
+    "requirements": {
+      "P1-B1": [
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/models/bronze/brnz_customers.sql",
+        "dbt/models/bronze/brnz_example.sql",
+        "dbt/models/bronze/brnz_persons.sql",
+        "dbt/models/bronze/brnz_product_categories.sql",
+        "dbt/models/bronze/brnz_product_subcategories.sql",
+        "dbt/models/bronze/brnz_products.sql",
+        "dbt/models/bronze/brnz_sales_order_details.sql",
+        "dbt/models/bronze/brnz_sales_orders.sql",
+        "dbt/models/sources.yml"
+      ],
+      "P1-B2": [
+        "dbt/models/bronze/brnz_customers.sql",
+        "dbt/models/bronze/brnz_example.sql",
+        "dbt/models/bronze/brnz_persons.sql",
+        "dbt/models/bronze/brnz_product_categories.sql",
+        "dbt/models/bronze/brnz_product_subcategories.sql",
+        "dbt/models/bronze/brnz_products.sql",
+        "dbt/models/bronze/brnz_sales_order_details.sql",
+        "dbt/models/bronze/brnz_sales_orders.sql"
+      ],
+      "P1-B3": [
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/scripts/verify_part2.py"
+      ],
+      "P1-B4": [
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml",
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/scripts/verify_part1.py"
+      ],
+      "P1-S1": [
+        "dbt/models/silver/slvr_customers.sql",
+        "dbt/models/silver/slvr_products.sql",
+        "dbt/models/silver/slvr_sales_orders.sql",
+        "dbt/dbt_project.yml"
+      ],
+      "P1-S2": [
+        "dbt/models/silver/slvr_customers.sql",
+        "dbt/models/silver/slvr_products.sql",
+        "dbt/models/silver/slvr_sales_orders.sql"
+      ],
+      "P1-S3": [
+        "dbt/models/silver/slvr_customers.sql",
+        "dbt/models/silver/slvr_products.sql",
+        "dbt/models/silver/slvr_sales_orders.sql"
+      ],
+      "P1-S4": [
+        "dbt/models/silver/schema.yml",
+        "dbt/tests/generic/date_not_before.sql",
+        "dbt/tests/generic/date_range.sql",
+        "dbt/tests/generic/not_blank.sql",
+        "dbt/tests/generic/numeric_range.sql",
+        "dbt/tests/generic/schema.yml",
+        "dbt/tests/assert_gold_customer_activity.sql",
+        "dbt/tests/assert_gold_order_metrics.sql",
+        "dbt/tests/assert_gold_product_metrics.sql",
+        "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "dbt/tests/assert_sales_line_business_rules.sql"
+      ],
+      "P1-G1": [
+        "dbt/models/gold/gld_customer_metrics.sql",
+        "dbt/models/gold/gld_product_performance.sql",
+        "dbt/models/gold/gld_sales_summary.sql",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P1-G2": [
+        "dbt/models/gold/gld_customer_metrics.sql",
+        "dbt/models/gold/gld_product_performance.sql",
+        "dbt/models/gold/gld_sales_summary.sql",
+        "dbt/tests/assert_gold_customer_activity.sql",
+        "dbt/tests/assert_gold_order_metrics.sql",
+        "dbt/tests/assert_gold_product_metrics.sql",
+        "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "dbt/tests/assert_sales_line_business_rules.sql",
+        "dbt/scripts/verify_part1.py"
+      ],
+      "P1-G3": [
+        "dbt/dbt_project.yml",
+        "dbt/models/gold/gld_customer_metrics.sql",
+        "dbt/models/gold/gld_product_performance.sql",
+        "dbt/models/gold/gld_sales_summary.sql"
+      ],
+      "P1-G4": [
+        "dbt/models/gold/gld_customer_metrics.sql",
+        "dbt/models/gold/gld_product_performance.sql",
+        "dbt/models/gold/gld_sales_summary.sql",
+        "dbt/models/gold/schema.yml",
+        "dbt/tests/assert_gold_customer_activity.sql",
+        "dbt/tests/assert_gold_order_metrics.sql",
+        "dbt/tests/assert_gold_product_metrics.sql",
+        "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "dbt/tests/assert_sales_line_business_rules.sql",
+        "dbt/scripts/verify_part1.py"
+      ]
+    },
+    "files": [
+      {
+        "path": "dbt/.dockerignore",
+        "line_count": 4,
+        "sha256_lf": "ccff88db6a175070a2c3efc1f75fd82ca0937adfdfda93b4f1380211f1a770aa",
+        "purpose": "Part 1 loại target/logs/packages/cache khỏi build context."
+      },
+      {
+        "path": "dbt/Dockerfile",
+        "line_count": 15,
+        "sha256_lf": "3eac65296565b3838a5fd9f60d9e54794362d8bc4784d59bf2a968303621e7ed",
+        "purpose": "Part 1 dùng Python 3.11/Debian 12 và cài ODBC 18, dbt 1.8.7 để chạy được trong WSL."
+      },
+      {
+        "path": "dbt/dbt_project.yml",
+        "line_count": 29,
+        "sha256_lf": "50d9d727d0727735481b78b369c6db89cc1a3e40129e9c34a80c66358b8a9deb",
+        "purpose": "Cấu hình đường dẫn và materialization/schema; Part 2 chỉ dọn whitespace cuối dòng, không đổi logic."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_customers.sql",
+        "line_count": 8,
+        "sha256_lf": "0f49b9295c07f8ddf93f8b3764228e3a0d045d9305b69c1fd77d20c80457ff68",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_example.sql",
+        "line_count": 3,
+        "sha256_lf": "bda6a6c247d460b93fbdcbe392140fdd2f7122dfd36ad0a5cf2faed83d0ace92",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_persons.sql",
+        "line_count": 7,
+        "sha256_lf": "f93529e6128ecaf6e43aee9dce9ee1a575d48da1e3cb3934fe29c1ee1670bed2",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_product_categories.sql",
+        "line_count": 5,
+        "sha256_lf": "931cf8574bf9c3373ebe9bcea33be3f33daa7fab7fc8927088f748bf10edc3c9",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_product_subcategories.sql",
+        "line_count": 6,
+        "sha256_lf": "75e46765f81057368f2843ab2e8c961e52c14e3585b7bcf0aa4c9bd130a42bf4",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_products.sql",
+        "line_count": 13,
+        "sha256_lf": "0d8edd48923f4965905ed6692b38363ccaeb3dfe932aac0c6b88ce9636107edc",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_sales_order_details.sql",
+        "line_count": 10,
+        "sha256_lf": "2d1837dd74ddce3ee2074250e94dc62cd1560494c1cb07f5e4a125f0aa498b4b",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/brnz_sales_orders.sql",
+        "line_count": 12,
+        "sha256_lf": "052d5f82d78d384f01e70f326b930e576f0b28ce6e56ce9f1261879447dc0017",
+        "purpose": "Bronze: đọc một source, đặt tên/kiểu cột và làm sạch chuỗi; example được disable."
+      },
+      {
+        "path": "dbt/models/bronze/schema.yml",
+        "line_count": 253,
+        "sha256_lf": "a26e830c43990f22648a236ab4c36f463ddfc9333486de26bb43836c4032893e",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/models/bronze/src_adventureworks.yml",
+        "line_count": 191,
+        "sha256_lf": "bb4a04cfb3f4efebe597f89cdb1e1f95133abe62122e66be9675dc8ce1d03b9a",
+        "purpose": "7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot."
+      },
+      {
+        "path": "dbt/models/gold/gld_customer_metrics.sql",
+        "line_count": 28,
+        "sha256_lf": "a606631970f952b204821e79227127d619d0f73ef07fdc204759e08601057158",
+        "purpose": "Gold: tổng hợp shipped sales, xử lý NULL/mẫu số 0 và tạo index qua post-hook."
+      },
+      {
+        "path": "dbt/models/gold/gld_product_performance.sql",
+        "line_count": 30,
+        "sha256_lf": "2651ee647b5eaa8437c9351353957e0923862c47d9e13f1b8fdebefcb889295c",
+        "purpose": "Gold: tổng hợp shipped sales, xử lý NULL/mẫu số 0 và tạo index qua post-hook."
+      },
+      {
+        "path": "dbt/models/gold/gld_sales_summary.sql",
+        "line_count": 16,
+        "sha256_lf": "7fa3c923cc419a5a2c01beecbdb20c20e070b9db62aa737cf23d66db64d04ac9",
+        "purpose": "Gold: tổng hợp shipped sales, xử lý NULL/mẫu số 0 và tạo index qua post-hook."
+      },
+      {
+        "path": "dbt/models/gold/schema.yml",
+        "line_count": 216,
+        "sha256_lf": "0e0e2692f592f70173088ed5d699bf34a80f9f8cf8f76e70bf7bd4416a2ec685",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/models/qa/qa_part2_invalid_rows.sql",
+        "line_count": 20,
+        "sha256_lf": "ac0015fbfbcd002f51e15c77ec535a605d2e13e5c5908581f24bfc0c778ad653",
+        "purpose": "Part 2 thêm 12 case QA và 9 test cố ý FAIL; disabled trong pipeline mặc định."
+      },
+      {
+        "path": "dbt/models/qa/schema.yml",
+        "line_count": 50,
+        "sha256_lf": "8a696f591e243dcd21e48f17a9225ff92588475e4ebd19eed73c5438f20da133",
+        "purpose": "Part 2 thêm 12 case QA và 9 test cố ý FAIL; disabled trong pipeline mặc định."
+      },
+      {
+        "path": "dbt/models/silver/schema.yml",
+        "line_count": 246,
+        "sha256_lf": "cdcaec231f1bf6d31b2a65a3a696ee046d5498d0be892dfcabf653d6daf9c3f6",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/models/silver/slvr_customers.sql",
+        "line_count": 15,
+        "sha256_lf": "9d57cda08571ddc692f7999326d8e0143fa0977212c424e4c1073e7c9f769872",
+        "purpose": "Silver: join các Bronze và tạo cột nghiệp vụ ở grain đã mô tả."
+      },
+      {
+        "path": "dbt/models/silver/slvr_products.sql",
+        "line_count": 20,
+        "sha256_lf": "671f8423ea6360415df9cb81563c0e9e679a3c5a42d7a7364d96ff9b58555622",
+        "purpose": "Silver: join các Bronze và tạo cột nghiệp vụ ở grain đã mô tả."
+      },
+      {
+        "path": "dbt/models/silver/slvr_sales_orders.sql",
+        "line_count": 24,
+        "sha256_lf": "0f39d2a0893b0ea19d383c158ed9e88bbddff72c93b1f2eba3011d2158e1e0db",
+        "purpose": "Silver: join các Bronze và tạo cột nghiệp vụ ở grain đã mô tả."
+      },
+      {
+        "path": "dbt/models/sources.yml",
+        "line_count": 3,
+        "sha256_lf": "230b503e49cd80099e2e61abb6d1c432e79950ecaa67c7a7e4dfe539d23a9fee",
+        "purpose": "Part 1 bỏ nguồn raw.dbo không đúng schema; nguồn thật chỉ khai báo một chỗ."
+      },
+      {
+        "path": "dbt/package-lock.yml",
+        "line_count": 4,
+        "sha256_lf": "c3b209cf204c24a1b43c6b3d8edd5dfabf0dc4972f0488d45fa8b6c57bcebff1",
+        "purpose": "Khóa phiên bản package dbt đã resolve."
+      },
+      {
+        "path": "dbt/packages.yml",
+        "line_count": 3,
+        "sha256_lf": "a7d065d82e3881d0ba8984d4933ff5e72ab7c5a85225fd8803758e5cb17f6a10",
+        "purpose": "Khai báo dbt_utils của code nền; dbt deps cài package này."
+      },
+      {
+        "path": "dbt/profiles.yml",
+        "line_count": 18,
+        "sha256_lf": "4ca8c6d4e9d29a8e38aa736089b9f3f6bca737e7af34c8d58293895c203e1927",
+        "purpose": "Part 1 sửa hostname sqlserver và ODBC 18; thông tin kết nối có thể override bằng environment."
+      },
+      {
+        "path": "dbt/requirements.txt",
+        "line_count": 4,
+        "sha256_lf": "a540e72fda627053c46d03f2e044b693476100f5d210af2fe82c38ef9914abc8",
+        "purpose": "Part 1 đồng bộ core/adapter 1.8.7, pyodbc 5.1.0 và dotenv."
+      },
+      {
+        "path": "dbt/scripts/build_practice_guides.py",
+        "line_count": 181,
+        "sha256_lf": "16c07ac7767c80cdda445b84fa187f4288003c78fe2829f17fc10527bd77396a",
+        "purpose": "Part 2 sinh hai guide, file/line/hash inventory và chép toàn bộ code thật vào phụ lục."
+      },
+      {
+        "path": "dbt/scripts/configure_part2_tests.py",
+        "line_count": 112,
+        "sha256_lf": "d59b6b7e52d763f09c39eb608416d3aa0e07793db5c86823071efc75a0325988",
+        "purpose": "Part 2 thêm khai báo YAML/SLA có thể chạy lại, giữ description và không tạo duplicate test."
+      },
+      {
+        "path": "dbt/scripts/inspect_requirement.py",
+        "line_count": 87,
+        "sha256_lf": "edbcb3cda668c17b6b01c942499099c853c0e1cc2f0b74f4883a2fd925b884b5",
+        "purpose": "Part 2 thêm command đọc SQL/artifact theo ID requirement cho người mới thực hành."
+      },
+      {
+        "path": "dbt/scripts/verify_part1.py",
+        "line_count": 103,
+        "sha256_lf": "5c15bbe8ce4b996020ad0639af20858c6b0f84decb3e14fee6f5177d02efd961",
+        "purpose": "Part 1 đối chiếu catalog/cột, số dòng, Gold metrics với source và index thật."
+      },
+      {
+        "path": "dbt/scripts/verify_part2.py",
+        "line_count": 144,
+        "sha256_lf": "c8a79b98832c22bd66587a9b6ca0032c0c627bc6cdada712715a97e4caf2cc4f",
+        "purpose": "Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence."
+      },
+      {
+        "path": "dbt/tests/assert_gold_customer_activity.sql",
+        "line_count": 7,
+        "sha256_lf": "fce5c54fdef9cc74893c8611568fa205e92dc3313da16d881b196d5ca42907b7",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_order_metrics.sql",
+        "line_count": 9,
+        "sha256_lf": "3038454642c9cd47f747423215f2c5d9694f89c58d0449155f8f3c22e53d7016",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_product_metrics.sql",
+        "line_count": 9,
+        "sha256_lf": "09e85c7c813d27f08c447d1c9cfc4706a6e008350f1f73cd4432510394a8fc59",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "line_count": 11,
+        "sha256_lf": "251e8142b8f0674096b27b4e94d9c0dd4ad087272e13c370617ff98ed916cd96",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "line_count": 8,
+        "sha256_lf": "f0eb701c6558e0922ac901ab52bfdf5e6c88f9349c7020cc260e685a7eb92311",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_sales_line_business_rules.sql",
+        "line_count": 7,
+        "sha256_lf": "61bd3980359c329159a918ffa079e693b9d6ebb26a697c89581415213ef4a708",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/generic/date_not_before.sql",
+        "line_count": 11,
+        "sha256_lf": "7eb5bf78b8a672eeee345329d8e75f51c1016978a055ccde502fd30fa1f7174e",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/date_range.sql",
+        "line_count": 15,
+        "sha256_lf": "930bad042907bf8aef47d642c1a9186799a47e23c39653046a89663b29cd677a",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/not_blank.sql",
+        "line_count": 7,
+        "sha256_lf": "08a5d9e54522b3043dc9b68c8beef7d532e4e1e4a94fb03565874b634254f3eb",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/numeric_range.sql",
+        "line_count": 21,
+        "sha256_lf": "8a8ed01cc3c3de5f6ec949d1662318b2314709f0095e97ea6e7dcf51ba848676",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/schema.yml",
+        "line_count": 33,
+        "sha256_lf": "8377702b1efcb1d0fc88e22efb13e910bd162fbbbf6733bd277cd841c2114d62",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "docker-compose.yml",
+        "line_count": 95,
+        "sha256_lf": "9caad36dc1bfca08d12818a309475dc780c953b4d3e53a00a7d1f8f531910033",
+        "purpose": "Cấu hình nền được cung cấp; dùng hai service sqlserver/dbt, không sửa file này trong Part 1/2."
+      },
+      {
+        "path": "sqlserver/Dockerfile",
+        "line_count": 13,
+        "sha256_lf": "2046558f7b4f5fb509575ea02d51eb968f04369db5653d71cd913c4774adbc15",
+        "purpose": "Part 1 chuẩn bị backup AdventureWorks trong image SQL Server 2019."
+      },
+      {
+        "path": "sqlserver/download_backup.py",
+        "line_count": 51,
+        "sha256_lf": "0f4b84932ed05a6d32c6baa49160d5af55db0b8cb89f0556bbf54b5760aa552f",
+        "purpose": "Part 1 tải backup chính thức theo range nhỏ, có retry/timeout/kiểm tra độ dài."
+      },
+      {
+        "path": "sqlserver/restore_db.sh",
+        "line_count": 33,
+        "sha256_lf": "539c5e0446b600af59174afdc65d28ea0e88ef64766fd28ceea71595ed92554b",
+        "purpose": "Part 1 chờ readiness, restore nếu chưa có và tạo user lab; giữ database có sẵn."
+      }
+    ]
+  },
+  "part2": {
+    "requirements": {
+      "P2-S1": [
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml",
+        "dbt/scripts/verify_part2.py"
+      ],
+      "P2-S2": [
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P2-S3": [
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P2-S4": [
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P2-C1": [
+        "dbt/tests/generic/date_not_before.sql",
+        "dbt/tests/generic/date_range.sql",
+        "dbt/tests/generic/not_blank.sql",
+        "dbt/tests/generic/numeric_range.sql",
+        "dbt/tests/generic/schema.yml",
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P2-C2": [
+        "dbt/tests/assert_gold_customer_activity.sql",
+        "dbt/tests/assert_gold_order_metrics.sql",
+        "dbt/tests/assert_gold_product_metrics.sql",
+        "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "dbt/tests/assert_sales_line_business_rules.sql"
+      ],
+      "P2-C3": [
+        "dbt/tests/generic/date_not_before.sql",
+        "dbt/tests/generic/date_range.sql",
+        "dbt/tests/generic/not_blank.sql",
+        "dbt/tests/generic/numeric_range.sql",
+        "dbt/tests/generic/schema.yml",
+        "dbt/models/bronze/schema.yml",
+        "dbt/models/silver/schema.yml",
+        "dbt/models/gold/schema.yml"
+      ],
+      "P2-F1": [
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/scripts/verify_part2.py"
+      ],
+      "P2-F2": [
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/scripts/verify_part2.py"
+      ],
+      "P2-F3": [
+        "dbt/models/bronze/src_adventureworks.yml",
+        "dbt/scripts/verify_part2.py"
+      ]
+    },
+    "files": [
+      {
+        "path": "dbt/models/bronze/schema.yml",
+        "line_count": 253,
+        "sha256_lf": "a26e830c43990f22648a236ab4c36f463ddfc9333486de26bb43836c4032893e",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/models/bronze/src_adventureworks.yml",
+        "line_count": 191,
+        "sha256_lf": "bb4a04cfb3f4efebe597f89cdb1e1f95133abe62122e66be9675dc8ce1d03b9a",
+        "purpose": "7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot."
+      },
+      {
+        "path": "dbt/models/gold/schema.yml",
+        "line_count": 216,
+        "sha256_lf": "0e0e2692f592f70173088ed5d699bf34a80f9f8cf8f76e70bf7bd4416a2ec685",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/models/qa/qa_part2_invalid_rows.sql",
+        "line_count": 20,
+        "sha256_lf": "ac0015fbfbcd002f51e15c77ec535a605d2e13e5c5908581f24bfc0c778ad653",
+        "purpose": "Part 2 thêm 12 case QA và 9 test cố ý FAIL; disabled trong pipeline mặc định."
+      },
+      {
+        "path": "dbt/models/qa/schema.yml",
+        "line_count": 50,
+        "sha256_lf": "8a696f591e243dcd21e48f17a9225ff92588475e4ebd19eed73c5438f20da133",
+        "purpose": "Part 2 thêm 12 case QA và 9 test cố ý FAIL; disabled trong pipeline mặc định."
+      },
+      {
+        "path": "dbt/models/silver/schema.yml",
+        "line_count": 246,
+        "sha256_lf": "cdcaec231f1bf6d31b2a65a3a696ee046d5498d0be892dfcabf653d6daf9c3f6",
+        "purpose": "Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation."
+      },
+      {
+        "path": "dbt/scripts/build_practice_guides.py",
+        "line_count": 181,
+        "sha256_lf": "16c07ac7767c80cdda445b84fa187f4288003c78fe2829f17fc10527bd77396a",
+        "purpose": "Part 2 sinh hai guide, file/line/hash inventory và chép toàn bộ code thật vào phụ lục."
+      },
+      {
+        "path": "dbt/scripts/configure_part2_tests.py",
+        "line_count": 112,
+        "sha256_lf": "d59b6b7e52d763f09c39eb608416d3aa0e07793db5c86823071efc75a0325988",
+        "purpose": "Part 2 thêm khai báo YAML/SLA có thể chạy lại, giữ description và không tạo duplicate test."
+      },
+      {
+        "path": "dbt/scripts/inspect_requirement.py",
+        "line_count": 87,
+        "sha256_lf": "edbcb3cda668c17b6b01c942499099c853c0e1cc2f0b74f4883a2fd925b884b5",
+        "purpose": "Part 2 thêm command đọc SQL/artifact theo ID requirement cho người mới thực hành."
+      },
+      {
+        "path": "dbt/scripts/verify_part2.py",
+        "line_count": 144,
+        "sha256_lf": "c8a79b98832c22bd66587a9b6ca0032c0c627bc6cdada712715a97e4caf2cc4f",
+        "purpose": "Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence."
+      },
+      {
+        "path": "dbt/tests/assert_gold_customer_activity.sql",
+        "line_count": 7,
+        "sha256_lf": "fce5c54fdef9cc74893c8611568fa205e92dc3313da16d881b196d5ca42907b7",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_order_metrics.sql",
+        "line_count": 9,
+        "sha256_lf": "3038454642c9cd47f747423215f2c5d9694f89c58d0449155f8f3c22e53d7016",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_product_metrics.sql",
+        "line_count": 9,
+        "sha256_lf": "09e85c7c813d27f08c447d1c9cfc4706a6e008350f1f73cd4432510394a8fc59",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_gold_revenue_reconciles.sql",
+        "line_count": 11,
+        "sha256_lf": "251e8142b8f0674096b27b4e94d9c0dd4ad087272e13c370617ff98ed916cd96",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_order_subtotal_reconciles.sql",
+        "line_count": 8,
+        "sha256_lf": "f0eb701c6558e0922ac901ab52bfdf5e6c88f9349c7020cc260e685a7eb92311",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/assert_sales_line_business_rules.sql",
+        "line_count": 7,
+        "sha256_lf": "61bd3980359c329159a918ffa079e693b9d6ebb26a697c89581415213ef4a708",
+        "purpose": "SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2."
+      },
+      {
+        "path": "dbt/tests/generic/date_not_before.sql",
+        "line_count": 11,
+        "sha256_lf": "7eb5bf78b8a672eeee345329d8e75f51c1016978a055ccde502fd30fa1f7174e",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/date_range.sql",
+        "line_count": 15,
+        "sha256_lf": "930bad042907bf8aef47d642c1a9186799a47e23c39653046a89663b29cd677a",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/not_blank.sql",
+        "line_count": 7,
+        "sha256_lf": "08a5d9e54522b3043dc9b68c8beef7d532e4e1e4a94fb03565874b634254f3eb",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/numeric_range.sql",
+        "line_count": 21,
+        "sha256_lf": "8a8ed01cc3c3de5f6ec949d1662318b2314709f0095e97ea6e7dcf51ba848676",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      },
+      {
+        "path": "dbt/tests/generic/schema.yml",
+        "line_count": 33,
+        "sha256_lf": "8377702b1efcb1d0fc88e22efb13e910bd162fbbbf6733bd277cd841c2114d62",
+        "purpose": "Part 2 thêm khuôn generic test tái sử dụng hoặc tài liệu macro/arguments."
+      }
+    ]
+  }
+}

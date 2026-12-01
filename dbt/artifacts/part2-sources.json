@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/sources/v3.json",
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-12-01T14:16:47.896656Z",
+    "invocation_id": "35e2344f-7f5b-44b3-a806-5ca2fccff2fe",
+    "env": {}
+  },
+  "results": [
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks.Customer",
+      "max_loaded_at": "2014-09-12T11:15:07.263000+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.786325+00:00",
+      "max_loaded_at_time_ago_in_s": 385614100.523325,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.732772Z",
+          "completed_at": "2026-12-01T14:16:47.732778Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.736604Z",
+          "completed_at": "2026-12-01T14:16:47.795979Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.07090473175048828
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks.SalesOrderHeader",
+      "max_loaded_at": "2014-07-07T00:00:00+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.790406+00:00",
+      "max_loaded_at_time_ago_in_s": 391443407.790406,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.734865Z",
+          "completed_at": "2026-12-01T14:16:47.734871Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.739126Z",
+          "completed_at": "2026-12-01T14:16:47.813820Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.08662271499633789
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks_person.Person",
+      "max_loaded_at": "2015-04-15T16:33:33.123000+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.790406+00:00",
+      "max_loaded_at_time_ago_in_s": 367018994.667406,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.735725Z",
+          "completed_at": "2026-12-01T14:16:47.735729Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.740178Z",
+          "completed_at": "2026-12-01T14:16:47.824906Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.09670734405517578
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks.SalesOrderDetail",
+      "max_loaded_at": "2014-06-30T00:00:00+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.786325+00:00",
+      "max_loaded_at_time_ago_in_s": 392048207.786325,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.733821Z",
+          "completed_at": "2026-12-01T14:16:47.733829Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.738032Z",
+          "completed_at": "2026-12-01T14:16:47.826702Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10075616836547852
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks_production.Product",
+      "max_loaded_at": "2014-02-08T10:03:55.510000+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.835367+00:00",
+      "max_loaded_at_time_ago_in_s": 404280772.325367,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.804768Z",
+          "completed_at": "2026-12-01T14:16:47.804774Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.805705Z",
+          "completed_at": "2026-12-01T14:16:47.846467Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.044188737869262695
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks_production.ProductCategory",
+      "max_loaded_at": "2008-04-30T00:00:00+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.872098+00:00",
+      "max_loaded_at_time_ago_in_s": 586621007.872098,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.839261Z",
+          "completed_at": "2026-12-01T14:16:47.839271Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.844152Z",
+          "completed_at": "2026-12-01T14:16:47.877543Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.045282840728759766
+    },
+    {
+      "unique_id": "source.dbt_sqlserver_project.adventureworks_production.ProductSubcategory",
+      "max_loaded_at": "2008-04-30T00:00:00+00:00",
+      "snapshotted_at": "2026-12-01T14:16:47.876174+00:00",
+      "max_loaded_at_time_ago_in_s": 586621007.876174,
+      "status": "error",
+      "criteria": {
+        "warn_after": {
+          "count": 24,
+          "period": "hour"
+        },
+        "error_after": {
+          "count": 48,
+          "period": "hour"
+        },
+        "filter": null
+      },
+      "adapter_response": {
+        "_message": "OK",
+        "rows_affected": -1
+      },
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-01T14:16:47.853599Z",
+          "completed_at": "2026-12-01T14:16:47.853608Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-01T14:16:47.856924Z",
+          "completed_at": "2026-12-01T14:16:47.881933Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03959250450134277
+    }
+  ],
+  "elapsed_time": 0.26268982887268066
+}

@@ -1,156 +1,191 @@
 version: 2
 sources:
-  - name: "adventureworks"
-    database: "AdventureWorks2014"
-    schema: "Sales"
-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
-    loaded_at_field: "ModifiedDate"
-    freshness:
-      warn_after:
-        count: 24
-        period: "hour"
-      error_after:
-        count: 48
-        period: "hour"
-    tables:
-      - name: "Customer"
-        description: "Original Sales.Customer; historical source data is unchanged."
-        columns:
-          - name: "CustomerID"
-            description: "Unique customer identifier."
-          - name: "PersonID"
-            description: "Optional Person.BusinessEntityID; null for store-only customers."
-          - name: "StoreID"
-            description: "Optional store identifier."
-          - name: "TerritoryID"
-            description: "Sales territory identifier."
-          - name: "AccountNumber"
-            description: "Trimmed customer account number."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp; not ingestion time."
-      - name: "SalesOrderHeader"
-        description: "Original Sales.SalesOrderHeader; historical source data is unchanged."
-        columns:
-          - name: "SalesOrderID"
-            description: "Unique order header identifier."
-          - name: "OrderDate"
-            description: "Order placement date."
-          - name: "DueDate"
-            description: "Promised due date."
-          - name: "ShipDate"
-            description: "Actual shipment date; null if not shipped."
-          - name: "Status"
-            description: "1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled."
-          - name: "OnlineOrderFlag"
-            description: "1 online; 0 salesperson/offline order."
-          - name: "CustomerID"
-            description: "Customer placing the order."
-          - name: "TerritoryID"
-            description: "Sales territory identifier."
-          - name: "SubTotal"
-            description: "Header merchandise subtotal, excluding tax and freight."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
-      - name: "SalesOrderDetail"
-        description: "Original Sales.SalesOrderDetail; historical source data is unchanged."
-        columns:
-          - name: "SalesOrderDetailID"
-            description: "Unique sales order line identifier."
-          - name: "SalesOrderID"
-            description: "Parent order identifier."
-          - name: "ProductID"
-            description: "Ordered product identifier."
-          - name: "OrderQty"
-            description: "Number of units on this order line."
-          - name: "UnitPrice"
-            description: "Unit selling price before line discount."
-          - name: "UnitPriceDiscount"
-            description: "Discount fraction, e.g. 0.10 means 10 percent."
-          - name: "LineTotal"
-            description: "Net merchandise amount: quantity * unit price * (1-discount)."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
-  - name: "adventureworks_person"
-    database: "AdventureWorks2014"
-    schema: "Person"
-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
-    loaded_at_field: "ModifiedDate"
-    freshness:
-      warn_after:
-        count: 24
-        period: "hour"
-      error_after:
-        count: 48
-        period: "hour"
-    tables:
-      - name: "Person"
-        description: "Original Person.Person; historical source data is unchanged."
-        columns:
-          - name: "BusinessEntityID"
-            description: "Unique person identifier."
-          - name: "FirstName"
-            description: "Trimmed first name; blank becomes null."
-          - name: "LastName"
-            description: "Trimmed last name; blank becomes null."
-          - name: "EmailPromotion"
-            description: "Email preference: 0 none, 1 AdventureWorks, 2 partners."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
-  - name: "adventureworks_production"
-    database: "AdventureWorks2014"
-    schema: "Production"
-    description: "Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time."
-    loaded_at_field: "ModifiedDate"
-    freshness:
-      warn_after:
-        count: 24
-        period: "hour"
-      error_after:
-        count: 48
-        period: "hour"
-    tables:
-      - name: "Product"
-        description: "Original Production.Product; historical source data is unchanged."
-        columns:
-          - name: "ProductID"
-            description: "Unique product identifier."
-          - name: "Name"
-            description: "Trimmed product name."
-          - name: "ProductNumber"
-            description: "Trimmed product code."
-          - name: "Color"
-            description: "Trimmed color; unspecified remains null."
-          - name: "StandardCost"
-            description: "Current standard unit cost; not historical cost."
-          - name: "ListPrice"
-            description: "Current list unit price."
-          - name: "ProductSubcategoryID"
-            description: "Optional product subcategory identifier."
-          - name: "SellStartDate"
-            description: "Date the product became available."
-          - name: "SellEndDate"
-            description: "Optional end of selling period."
-          - name: "DiscontinuedDate"
-            description: "Optional discontinuation date."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
-      - name: "ProductSubcategory"
-        description: "Original Production.ProductSubcategory; historical source data is unchanged."
-        columns:
-          - name: "ProductSubcategoryID"
-            description: "Unique subcategory identifier."
-          - name: "ProductCategoryID"
-            description: "Parent product category identifier."
-          - name: "Name"
-            description: "Trimmed subcategory name."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
-      - name: "ProductCategory"
-        description: "Original Production.ProductCategory; historical source data is unchanged."
-        columns:
-          - name: "ProductCategoryID"
-            description: "Unique category identifier."
-          - name: "Name"
-            description: "Trimmed category name."
-          - name: "ModifiedDate"
-            description: "Source modification timestamp."
+- name: adventureworks
+  database: AdventureWorks2014
+  schema: Sales
+  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
+  loaded_at_field: ModifiedDate
+  freshness:
+    warn_after:
+      count: 24
+      period: hour
+    error_after:
+      count: 48
+      period: hour
+  tables:
+  - name: Customer
+    description: Original Sales.Customer; historical source data is unchanged.
+    columns:
+    - name: CustomerID
+      description: Unique customer identifier.
+    - name: PersonID
+      description: Optional Person.BusinessEntityID; null for store-only customers.
+    - name: StoreID
+      description: Optional store identifier.
+    - name: TerritoryID
+      description: Sales territory identifier.
+    - name: AccountNumber
+      description: Trimmed customer account number.
+    - name: ModifiedDate
+      description: Source modification timestamp; not ingestion time.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+  - name: SalesOrderHeader
+    description: Original Sales.SalesOrderHeader; historical source data is unchanged.
+    columns:
+    - name: SalesOrderID
+      description: Unique order header identifier.
+    - name: OrderDate
+      description: Order placement date.
+    - name: DueDate
+      description: Promised due date.
+    - name: ShipDate
+      description: Actual shipment date; null if not shipped.
+    - name: Status
+      description: 1 in process, 2 approved, 3 backordered, 4 rejected, 5 shipped, 6 cancelled.
+    - name: OnlineOrderFlag
+      description: 1 online; 0 salesperson/offline order.
+    - name: CustomerID
+      description: Customer placing the order.
+    - name: TerritoryID
+      description: Sales territory identifier.
+    - name: SubTotal
+      description: Header merchandise subtotal, excluding tax and freight.
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+  - name: SalesOrderDetail
+    description: Original Sales.SalesOrderDetail; historical source data is unchanged.
+    columns:
+    - name: SalesOrderDetailID
+      description: Unique sales order line identifier.
+    - name: SalesOrderID
+      description: Parent order identifier.
+    - name: ProductID
+      description: Ordered product identifier.
+    - name: OrderQty
+      description: Number of units on this order line.
+    - name: UnitPrice
+      description: Unit selling price before line discount.
+    - name: UnitPriceDiscount
+      description: Discount fraction, e.g. 0.10 means 10 percent.
+    - name: LineTotal
+      description: 'Net merchandise amount: quantity * unit price * (1-discount).'
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+- name: adventureworks_person
+  database: AdventureWorks2014
+  schema: Person
+  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
+  loaded_at_field: ModifiedDate
+  freshness:
+    warn_after:
+      count: 24
+      period: hour
+    error_after:
+      count: 48
+      period: hour
+  tables:
+  - name: Person
+    description: Original Person.Person; historical source data is unchanged.
+    columns:
+    - name: BusinessEntityID
+      description: Unique person identifier.
+    - name: FirstName
+      description: Trimmed first name; blank becomes null.
+    - name: LastName
+      description: Trimmed last name; blank becomes null.
+    - name: EmailPromotion
+      description: 'Email preference: 0 none, 1 AdventureWorks, 2 partners.'
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+- name: adventureworks_production
+  database: AdventureWorks2014
+  schema: Production
+  description: Historical AdventureWorks2014 snapshot. ModifiedDate measures source age, not restore time.
+  loaded_at_field: ModifiedDate
+  freshness:
+    warn_after:
+      count: 24
+      period: hour
+    error_after:
+      count: 48
+      period: hour
+  tables:
+  - name: Product
+    description: Original Production.Product; historical source data is unchanged.
+    columns:
+    - name: ProductID
+      description: Unique product identifier.
+    - name: Name
+      description: Trimmed product name.
+    - name: ProductNumber
+      description: Trimmed product code.
+    - name: Color
+      description: Trimmed color; unspecified remains null.
+    - name: StandardCost
+      description: Current standard unit cost; not historical cost.
+    - name: ListPrice
+      description: Current list unit price.
+    - name: ProductSubcategoryID
+      description: Optional product subcategory identifier.
+    - name: SellStartDate
+      description: Date the product became available.
+    - name: SellEndDate
+      description: Optional end of selling period.
+    - name: DiscontinuedDate
+      description: Optional discontinuation date.
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+  - name: ProductSubcategory
+    description: Original Production.ProductSubcategory; historical source data is unchanged.
+    columns:
+    - name: ProductSubcategoryID
+      description: Unique subcategory identifier.
+    - name: ProductCategoryID
+      description: Parent product category identifier.
+    - name: Name
+      description: Trimmed subcategory name.
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
+  - name: ProductCategory
+    description: Original Production.ProductCategory; historical source data is unchanged.
+    columns:
+    - name: ProductCategoryID
+      description: Unique category identifier.
+    - name: Name
+      description: Trimmed category name.
+    - name: ModifiedDate
+      description: Source modification timestamp.
+    meta:
+      expected_refresh: daily (assumed SLA for a live source)
+      expected_latency_hours: 24
+      historical_snapshot: true
+      timestamp_semantics: ModifiedDate is a business modification timestamp, not ingestion time.
