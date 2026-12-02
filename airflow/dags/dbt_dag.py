@@ -1,38 +1,58 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
+
+import pendulum
 from airflow import DAG
+from airflow.models.param import Param
 from airflow.operators.bash import BashOperator
 
-default_args = {
-    'owner': 'airflow',
-    'depends_on_past': False,
-    'email_on_failure': False,
-    'email_on_retry': False,
-    'retries': 1,
-    'retry_delay': timedelta(minutes=5),
-}
 
-dag = DAG(
-    'dbt_transform',
-    default_args=default_args,
-    description='Run dbt models',
-    schedule_interval=timedelta(minutes=5),
-    start_date=datetime(2024, 1, 1),
+with DAG(
+    dag_id="dbt_transform",
+    description="Build AdventureWorks layers and verify the resulting data",
+    start_date=pendulum.datetime(2024, 1, 1, tz="UTC"),
+    schedule="0 0 * * *",
     catchup=False,
-    tags=['dbt', 'sqlserver'],
-)
+    max_active_runs=1,
+    default_args={
+        "owner": "airflow",
+        "retries": 1,
+        "retry_delay": timedelta(minutes=1),
+        "execution_timeout": timedelta(minutes=30),
+        "email": ["dataops@lab.test"],
+        "email_on_retry": False,
+        "email_on_failure": True,
+    },
+    params={
+        "demo_quality_failure": Param(False, type="boolean", description="Run the Part 2 invalid-row fixture")
+    },
+    doc_md="""
+### AdventureWorks2014
+Daily at 00:00 UTC. The scheduler installs dbt packages, builds Bronze, Silver
+and Gold in order, then runs the project's data tests. Open a task's Log to see
+the dbt summary. After a final failure, inspect the local Mailpit inbox on port 8025.
+Enable demo_quality_failure on a manual run to exercise the isolated QA fixture.
+""",
+    tags=["dbt", "sqlserver"],
+) as dag:
+    def dbt_task(task_id, command):
+        return BashOperator(
+            task_id=task_id,
+            cwd="/opt/airflow/dbt",
+            bash_command=command,
+            do_xcom_push=False,
+        )
 
-# Define tasks using BashOperator to execute dbt commands in the dbt container
-dbt_run = BashOperator(
-    task_id='dbt_run',
-    bash_command='docker exec dbt_airflow_project-dbt-1 dbt run',
-    dag=dag,
-)
+    deps = dbt_task("dbt_deps", "dbt deps")
+    bronze = dbt_task("run_bronze", "dbt run --select path:models/bronze")
+    silver = dbt_task("run_silver", "dbt run --select path:models/silver")
+    gold = dbt_task("run_gold", "dbt run --select path:models/gold")
+    quality = dbt_task(
+        "dbt_test",
+        """set -e
+dbt test
+{% if params.demo_quality_failure %}
+dbt build --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}'
+{% endif %}""",
+    )
 
-dbt_test = BashOperator(
-    task_id='dbt_test',
-    bash_command='docker exec dbt_airflow_project-dbt-1 dbt test',
-    dag=dag,
-)
-
-# Set task dependencies
-dbt_run >> dbt_test 
+    deps >> bronze >> silver >> gold >> quality

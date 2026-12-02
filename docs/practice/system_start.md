@@ -1,48 +1,35 @@
-## Bắt đầu từ đâu? Đọc phần này trước khi chạy requirement
+## Khởi động Part 1 và Part 2 bằng PowerShell
 
-**Mục tiêu:** mở đúng terminal, bật hai service cần cho Part 1/2, kiểm tra kết nối,
-rồi chạy lệnh của từng requirement bên dưới. Hai Part này chạy **SQL Server + dbt**;
-Airflow và PostgreSQL thuộc phần điều phối sau. Chạy `docker compose up -d` không
-chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
+1. Mở Docker Desktop, chọn Linux containers và chờ engine sẵn sàng. Trong VS Code,
+   mở thư mục gốc của repo rồi chọn **Terminal → New Terminal → PowerShell**.
 
-1. Từ PowerShell/Windows Terminal, mở Ubuntu và **giữ terminal này mở**:
+2. Kiểm tra thư mục và engine trước khi build.
 
    ```powershell
-   wsl -d Ubuntu
-   ```
-
-   Expected output: prompt Linux, ví dụ `quang172@...:~$`. Từ bước 2 trở đi,
-   mọi command ghi `bash` đều chạy **trong Ubuntu**, không dán trực tiếp vào PowerShell.
-   Docker Engine của máy này nằm trong WSL; đóng phiên hoặc tắt WSL có thể làm service dừng.
-
-2. Vào thư mục chứa Compose, kiểm tra Docker:
-
-   ```bash
-   cd /mnt/d/DevOps/dbt_airflow_project_windows/dbt_airflow_project
-   pwd
+   Test-Path .\docker-compose.yml
    docker version
    docker compose version
    ```
 
-   Expected: `pwd` đúng đường dẫn trên; `docker version` có **Client và Server**;
-   Compose in phiên bản. Nếu project được đặt ở chỗ khác, thay đường dẫn `cd`.
-   Đây là Docker Engine trong WSL2, khác cấu hình Docker Desktop nêu trong đề;
-   cần thống nhất với giảng viên về cấu hình máy thực hành.
+   Kỳ vọng `True`, hai mục Client và Server, cùng phiên bản Compose v2.17 trở lên.
+   Nếu thấy `False`, dùng `Set-Location` tới thư mục chứa repo. Tất cả lệnh
+   Docker bên dưới chạy ngay tại đây. Part 3 có hướng dẫn bật thêm Airflow
+   và xem email lỗi trong [bài thực hành điều phối](PART3_AIRFLOW_ORCHESTRATION.md).
 
 3. Build image lần đầu hoặc sau khi đổi Dockerfile/requirements:
 
-   ```bash
+   ```powershell
    docker compose build sqlserver dbt
    ```
 
-   Expected: hai image `dbt_airflow_project-sqlserver` và `dbt_airflow_project-dbt`
+   Expected: hai image cho service `sqlserver` và `dbt`
    được build, exit code 0. Lần đầu cần Internet để lấy image, package và backup
    AdventureWorks2014 chính thức; lần sau Docker có thể dùng cache.
    Không cần `--no-cache` cho mỗi lần sửa SQL vì thư mục `dbt/` được bind mount.
 
 4. Bật service và kiểm tra:
 
-   ```bash
+   ```powershell
    docker compose up -d sqlserver dbt
    docker compose ps
    ```
@@ -52,7 +39,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 5. Chuẩn bị database và user dbt:
 
-   ```bash
+   ```powershell
    docker compose exec -T sqlserver bash /tmp/restore_db.sh
    ```
 
@@ -62,7 +49,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 6. Cài package và kiểm tra kết nối:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt dbt deps
    docker compose exec -T dbt dbt debug
    ```
@@ -73,7 +60,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 7. Tạo dữ liệu và chạy mọi test đang bật:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt dbt build
    ```
 
@@ -90,7 +77,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 8. Sinh tài liệu và bằng chứng cho cả hai Part:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt python scripts/verify_part2.py
    ```
 
@@ -125,10 +112,10 @@ không cần cài dbt lên Python Windows. `-T` tắt pseudo-TTY để output d�
 `dbt run` chỉ tạo model; `dbt test` chỉ kiểm tra model đã tồn tại; `dbt build`
 tạo model và chạy test theo dependency. `dbt source freshness` là bước riêng trong dbt 1.8.
 
-Sau một command, xem exit code ngay trong Ubuntu bằng:
+Sau một command, xem exit code ngay trong PowerShell bằng:
 
-```bash
-echo $?
+```powershell
+$LASTEXITCODE
 ```
 
 Expected: 0 cho thành công, 1 cho test FAIL/freshness STALE trong ví dụ này.
@@ -143,10 +130,9 @@ Không chạy lệnh khác ở giữa nếu muốn đọc exit code của comman
 - Mở **New Query**, chọn connection đó và chạy SELECT; kết quả hiện ở Results.
   Các script `inspect_requirement.py` bên dưới in đúng SQL đọc dữ liệu đã chạy,
   nên có thể copy SELECT đó sang VS Code để tự thực hành. Không chạy lệnh shell trong ô SQL.
-- Trong Ubuntu, bật dbt Docs ở terminal thứ hai:
+- Trong PowerShell, bật dbt Docs ở terminal thứ hai:
 
-  ```bash
-  cd /mnt/d/DevOps/dbt_airflow_project_windows/dbt_airflow_project
+  ```powershell
   docker compose exec -T dbt dbt docs generate
   docker compose run --rm --no-deps -p 8081:8081 dbt dbt docs serve --host 0.0.0.0 --port 8081
   ```
@@ -157,7 +143,7 @@ Không chạy lệnh khác ở giữa nếu muốn đọc exit code của comman
 
 ## Dừng hệ thống và xử lý lỗi
 
-```bash
+```powershell
 docker compose stop sqlserver dbt
 ```
 
@@ -166,11 +152,11 @@ Không cần `docker compose down -v`: tùy chọn `-v` xóa volume/database c�
 
 | Triệu chứng | Cách xử lý trên hệ thống |
 |---|---|
-| `service "dbt" is not running` | `docker compose up -d sqlserver dbt`, giữ terminal Ubuntu mở, chạy lại command. |
-| `Cannot connect to the Docker daemon` | Kiểm tra `docker version`; nếu daemon chưa chạy: `sudo systemctl start docker`. |
+| `service "dbt" is not running` | `docker compose up -d sqlserver dbt`, chạy lại command. |
+| `Cannot connect to the Docker daemon` | Kiểm tra `docker version`; mở Docker Desktop và chờ engine sẵn sàng. |
 | `Login failed` | Chạy `restore_db.sh`, rồi `dbt debug`; kiểm tra profile và biến môi trường trong container. |
 | Không tìm thấy model/table | Chạy `dbt build` trước `dbt test`/SQL đọc bảng. |
-| Cổng 1433 đã dùng | Xem `ss -ltnp 'sport = :1433'`; cần xử lý xung đột trước khi bật SQL Server. |
+| Cổng 1433 đã dùng | Xem `Get-NetTCPConnection -LocalPort 1433`; cần xử lý xung đột trước khi bật SQL Server. |
 | Test FAIL | Mở log trong `dbt/artifacts/`, chạy SQL compiled hoặc failure query để tìm dòng lỗi. |
 | Freshness STALE | Đọc chính sách snapshot lịch sử; không đổi ModifiedDate chỉ để PASS. |
 | Không biết code test ở đâu | Xem file/line và toàn bộ source ở phụ lục của Part tương ứng. |

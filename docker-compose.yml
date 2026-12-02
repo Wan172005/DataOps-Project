@@ -1,3 +1,24 @@
+x-airflow: &airflow
+  image: dataops-lab-airflow:2.10.5
+  environment: &airflow-env
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__CORE__FERNET_KEY: 46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho=
+    AIRFLOW__WEBSERVER__SECRET_KEY: dataops-local-lab
+    AIRFLOW__WEBSERVER__WORKERS: '2'
+    AIRFLOW__SMTP__SMTP_HOST: mailpit
+    AIRFLOW__SMTP__SMTP_PORT: '1025'
+    AIRFLOW__SMTP__SMTP_STARTTLS: 'false'
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: airflow@lab.test
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - ./airflow/logs:/opt/airflow/logs
+    - ./dbt/models:/opt/airflow/dbt/models:ro
+    - ./dbt/tests:/opt/airflow/dbt/tests:ro
+  networks:
+    - dbt_airflow_network
+
 services:
   sqlserver:
     build:
@@ -29,50 +50,47 @@ services:
     networks:
       - dbt_airflow_network
 
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks:
+      - dbt_airflow_network
+
   airflow-webserver:
+    <<: *airflow
     build:
       context: ./airflow
-      dockerfile: Dockerfile
+      additional_contexts:
+        dbt_project: ./dbt
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
-      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__CORE__LOAD_EXAMPLES=False
-      - AIRFLOW__CORE__FERNET_KEY=46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho=
-    volumes:
-      - ./airflow/dags:/opt/airflow/dags
-      - ./airflow/logs:/opt/airflow/logs
-      - ./airflow/plugins:/opt/airflow/plugins
-      - ./dbt:/opt/airflow/dbt
-      - /var/run/docker.sock:/var/run/docker.sock
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
     ports:
-      - "8080:8080"
-    command: bash -c "airflow db init && airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin && airflow webserver"
-    networks:
-      - dbt_airflow_network
+      - "127.0.0.1:8080:8080"
+    command: webserver
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
 
   airflow-scheduler:
-    build:
-      context: ./airflow
-      dockerfile: Dockerfile
+    <<: *airflow
+    pull_policy: never
     depends_on:
-      - airflow-webserver
-    environment:
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
-      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__CORE__LOAD_EXAMPLES=False
-      - AIRFLOW__CORE__FERNET_KEY=46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho=
-    volumes:
-      - ./airflow/dags:/opt/airflow/dags
-      - ./airflow/logs:/opt/airflow/logs
-      - ./airflow/plugins:/opt/airflow/plugins
-      - ./dbt:/opt/airflow/dbt
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: airflow scheduler
-    networks:
-      - dbt_airflow_network
+      airflow-webserver:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    command: scheduler
 
   dbt:
     build:
@@ -92,4 +110,4 @@ volumes:
 
 networks:
   dbt_airflow_network:
-    driver: bridge 
+    driver: bridge

@@ -22,7 +22,7 @@ và warn/error 24/48 giờ của Part 1. Bốn file test generic, macro document
 
 `scripts/configure_part2_tests.py` ghi các khai báo bằng YAML một cách lặp lại được:
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/configure_part2_tests.py
 ```
 
@@ -56,9 +56,9 @@ Ví dụ declaration thật trong `dbt/models/silver/schema.yml`:
   - unique
 ```
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:not_null
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S1
 ```
 
@@ -78,7 +78,7 @@ sales_order_id ở fact dòng hàng, vì một đơn có nhiều dòng hợp l�
 
 {{FILES:P2-S2}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:unique
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S2
 ```
@@ -113,7 +113,7 @@ Ví dụ declaration của fact:
       field: product_id
 ```
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:relationships
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S3
 ```
@@ -134,7 +134,7 @@ bảo đảm NOT NULL; việc thiếu giá trị được quyết định riêng
 
 {{FILES:P2-S4}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:accepted_values
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S4
 ```
@@ -160,7 +160,7 @@ Unicode whitespace/tab/newline; không mô tả nó như một bộ làm sạch 
 
 {{FILES:P2-C1}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:numeric_range
 docker compose exec -T dbt dbt test --select test_name:date_range
 docker compose exec -T dbt dbt test --select test_name:date_not_before
@@ -191,7 +191,7 @@ thay vì đơn vẫn tạo một số hợp lệ. Cần kiểm tra công thức 
 
 {{FILES:P2-C2}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_type:singular
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-C2
 ```
@@ -216,7 +216,7 @@ hiện tại nên không ép nó phải dương và không gọi nó là lợi n
 
 {{FILES:P2-C3}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:numeric_range test_name:date_range test_name:date_not_before test_name:not_blank
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-C3
 ```
@@ -234,10 +234,10 @@ source, các table kế thừa; tổng cộng **7 bảng**, không nhầm với 
 
 {{FILES:P2-F1}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt ls --resource-type source
 docker compose exec -T dbt dbt source freshness
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F1
 ```
 
@@ -254,9 +254,9 @@ sản xuất hay lịch cập nhật thực tế của Microsoft. Cả 7 bảng 
 
 {{FILES:P2-F2}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt source freshness
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F2
 ```
 
@@ -288,7 +288,7 @@ Với dbt 1.8, command là `dbt source freshness`; test data thông thường kh
 
 {{FILES:P2-F3}}
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F3
 ```
 
@@ -303,12 +303,12 @@ File `models/qa/qa_part2_invalid_rows.sql` tạo **12 dòng** trong schema `qa` 
 `enable_part2_test_lab=true`; mặc định disabled. Không model Bronze/Silver/Gold nào
 ref tới QA. `target/part2-lab` giữ manifest/compiled SQL riêng, tránh lẫn artifacts chính.
 
-Chạy **trong Ubuntu** (giữ nguyên dấu nháy đơn quanh JSON):
+Chạy trong PowerShell. Giá trị sau `--vars` là một chuỗi YAML.
 
-```bash
-docker compose exec -T dbt dbt run --select qa_part2_invalid_rows --vars '{"enable_part2_test_lab": true}' --target-path target/part2-lab
-docker compose exec -T dbt dbt test --select qa_part2_invalid_rows --vars '{"enable_part2_test_lab": true}' --target-path target/part2-lab --store-failures
-echo $?
+```powershell
+docker compose exec -T dbt dbt run --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}' --target-path target/part2-lab
+docker compose exec -T dbt dbt test --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}' --target-path target/part2-lab --store-failures
+$LASTEXITCODE
 ```
 
 **Expected:** run `PASS=1`; test `PASS=0 WARN=0 ERROR=9 SKIP=0 TOTAL=9`, exit 1.
@@ -374,11 +374,11 @@ Không thay đổi dữ liệu nguồn để đạt PASS; 7 nguồn lịch sử 
 
 Nội dung hướng dẫn gốc nằm trong `docs/practice/`. Sau khi sửa code hoặc kết quả:
 
-```bash
-python3 dbt/scripts/build_practice_guides.py
+```powershell
+python dbt/scripts/build_practice_guides.py
 ```
 
-Chạy bằng Python của Ubuntu tại thư mục chứa `docker-compose.yml` (không chạy trong
+Chạy bằng Python 3.10+ trên Windows tại thư mục chứa `docker-compose.yml` (không chạy trong
 container vì container dbt chỉ mount thư mục `dbt/`). Expected: sinh lại
 `PART1_DATA_MODELS.md`, `PART2_AUTOMATED_TESTING.md` và inventory
 code/hash. Script đọc **toàn bộ file thật** rồi chép vào phụ lục, thay số test bằng
