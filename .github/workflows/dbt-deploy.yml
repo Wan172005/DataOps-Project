@@ -28,7 +28,7 @@ jobs:
     env:
       DBT_TARGET: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -39,7 +39,7 @@ jobs:
           ROLLBACK_RUN_ID: ${{ inputs.rollback_run_id }}
         run: bash scripts/ci/select-release.sh
       - name: Check out release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ steps.release.outputs.sha }}
           persist-credentials: false
@@ -62,7 +62,7 @@ jobs:
             printf -- '- Rollback from run: %s\n' "${ROLLBACK_RUN_ID:-none}"
           } | tee part4-artifacts/deployment.md >> "$GITHUB_STEP_SUMMARY"
           docker compose logs --no-color > part4-artifacts/containers.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: deployment-${{ env.DBT_TARGET }}-${{ github.run_attempt }}
