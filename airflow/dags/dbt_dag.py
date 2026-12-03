@@ -23,7 +23,9 @@ with DAG(
         "email_on_failure": True,
     },
     params={
-        "demo_quality_failure": Param(False, type="boolean", description="Run the Part 2 invalid-row fixture")
+        "demo_quality_failure": Param(
+            False, type="boolean", description="Run the Part 2 invalid-row fixture"
+        )
     },
     doc_md="""
 ### AdventureWorks2014
@@ -34,6 +36,7 @@ Enable demo_quality_failure on a manual run to exercise the isolated QA fixture.
 """,
     tags=["dbt", "sqlserver"],
 ) as dag:
+
     def dbt_task(task_id, command):
         return BashOperator(
             task_id=task_id,

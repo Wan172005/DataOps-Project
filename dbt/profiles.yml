@@ -1,7 +1,7 @@
 dbt_airflow_project:
   target: dev
   outputs:
-    dev:
+    dev: &adventureworks
       type: sqlserver
       driver: "{{ env_var('DBT_SQLSERVER_DRIVER', 'ODBC Driver 18 for SQL Server') }}"
       server: "{{ env_var('DBT_SQLSERVER_HOST', 'sqlserver') }}"
@@ -16,3 +16,6 @@ dbt_airflow_project:
       threads: 4
       login_timeout: 30
       query_timeout: 300
+    prod:
+      <<: *adventureworks
+      threads: 2
