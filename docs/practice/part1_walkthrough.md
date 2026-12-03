@@ -62,7 +62,7 @@ trong 7 file Bronze và SELECT rõ các cột cần dùng. Nguồn `raw.dbo` sai
 
 **Chạy và kiểm chứng** (sau phần khởi động):
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/bronze
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-B1
 ```
@@ -94,7 +94,7 @@ khoảng trắng thừa. NULL vẫn biểu diễn thiếu dữ liệu, không t�
 
 {{FILES:P1-B2}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/bronze
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-B2
 docker compose exec -T dbt dbt test --select test_name:not_blank
@@ -115,9 +115,9 @@ error 48 giờ. Part 2 bổ sung metadata giải thích SLA và snapshot lịch 
 
 {{FILES:P1-B3}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt source freshness
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-B3
 ```
 
@@ -137,7 +137,7 @@ tên cột **thật trong catalog SQL Server** với khai báo có description, 
 
 {{FILES:P1-B4}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt docs generate
 docker compose exec -T dbt python scripts/verify_part1.py
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-B4
@@ -158,7 +158,7 @@ Danh sách grain và ý nghĩa cột cũng nằm nguyên trong source YAML ở p
 
 {{FILES:P1-S1}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/silver
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-S1
 ```
@@ -180,7 +180,7 @@ docker compose exec -T dbt python scripts/inspect_requirement.py P1-S1
 
 {{FILES:P1-S2}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/silver
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-S2
 docker compose exec -T dbt dbt test --select assert_sales_line_business_rules
@@ -199,7 +199,7 @@ Header và detail ghép theo `sales_order_id`, nhưng grain đầu ra là **dòn
 
 {{FILES:P1-S3}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt compile --select path:models/silver
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-S3
 ```
@@ -218,7 +218,7 @@ Part 2 bổ sung generic tests; các declaration hiện tại và code test đ�
 
 {{FILES:P1-S4}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select path:models/silver
 docker compose exec -T dbt dbt test --select assert_sales_line_business_rules assert_order_subtotal_reconciles
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-S4
@@ -240,7 +240,7 @@ Chỉ lấy đơn **status=5 (Shipped)** trong các tổng hợp bán hàng.
 
 {{FILES:P1-G1}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/gold
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-G1
 ```
@@ -257,7 +257,7 @@ Lợi nhuận được đặt tên **estimated_profit**, vì chỉ có StandardC
 
 {{FILES:P1-G2}}
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-G2
 docker compose exec -T dbt dbt test --select assert_gold_revenue_reconciles assert_gold_order_metrics assert_gold_product_metrics
 ```
@@ -277,7 +277,7 @@ Index được tạo lại sau mỗi lần dbt thay bảng; không tạo index h
 
 {{FILES:P1-G3}}
 
-```bash
+```powershell
 docker compose exec -T dbt dbt run --select path:models/gold
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-G3
 ```
@@ -296,7 +296,7 @@ Không cộng `total_orders` theo sản phẩm để suy ra tổng đơn toàn c
 
 {{FILES:P1-G4}}
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/inspect_requirement.py P1-G4
 docker compose exec -T dbt dbt test --select assert_gold_customer_activity assert_gold_product_metrics
 docker compose exec -T dbt python scripts/verify_part1.py

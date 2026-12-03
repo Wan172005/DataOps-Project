@@ -369,8 +369,8 @@
       },
       {
         "path": "docker-compose.yml",
-        "line_count": 95,
-        "sha256_lf": "9caad36dc1bfca08d12818a309475dc780c953b4d3e53a00a7d1f8f531910033",
+        "line_count": 113,
+        "sha256_lf": "dc052d6725091a2e82e3728fd2b0870a7bf103ef2c956a2a44fa44a5f8a0f911",
         "purpose": "Cấu hình nền được cung cấp; dùng hai service sqlserver/dbt, không sửa file này trong Part 1/2."
       },
       {

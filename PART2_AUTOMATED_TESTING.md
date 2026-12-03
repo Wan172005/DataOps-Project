@@ -21,51 +21,38 @@ bài lab QA lỗi mẫu bật theo yêu cầu. SQL biến đổi Bronze/Silver/G
 - [P2-F2 — **Set appropriate warning and error thresholds**](#req-p2-f2)
 - [P2-F3 — **Document expected data latency**](#req-p2-f3)
 
-## Bắt đầu từ đâu? Đọc phần này trước khi chạy requirement
+## Khởi động Part 1 và Part 2 bằng PowerShell
 
-**Mục tiêu:** mở đúng terminal, bật hai service cần cho Part 1/2, kiểm tra kết nối,
-rồi chạy lệnh của từng requirement bên dưới. Hai Part này chạy **SQL Server + dbt**;
-Airflow và PostgreSQL thuộc phần điều phối sau. Chạy `docker compose up -d` không
-chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
+1. Mở Docker Desktop, chọn Linux containers và chờ engine sẵn sàng. Trong VS Code,
+   mở thư mục gốc của repo rồi chọn **Terminal → New Terminal → PowerShell**.
 
-1. Từ PowerShell/Windows Terminal, mở Ubuntu và **giữ terminal này mở**:
+2. Kiểm tra thư mục và engine trước khi build.
 
    ```powershell
-   wsl -d Ubuntu
-   ```
-
-   Expected output: prompt Linux, ví dụ `quang172@...:~$`. Từ bước 2 trở đi,
-   mọi command ghi `bash` đều chạy **trong Ubuntu**, không dán trực tiếp vào PowerShell.
-   Docker Engine của máy này nằm trong WSL; đóng phiên hoặc tắt WSL có thể làm service dừng.
-
-2. Vào thư mục chứa Compose, kiểm tra Docker:
-
-   ```bash
-   cd /mnt/d/DevOps/dbt_airflow_project_windows/dbt_airflow_project
-   pwd
+   Test-Path .\docker-compose.yml
    docker version
    docker compose version
    ```
 
-   Expected: `pwd` đúng đường dẫn trên; `docker version` có **Client và Server**;
-   Compose in phiên bản. Nếu project được đặt ở chỗ khác, thay đường dẫn `cd`.
-   Đây là Docker Engine trong WSL2, khác cấu hình Docker Desktop nêu trong đề;
-   cần thống nhất với giảng viên về cấu hình máy thực hành.
+   Kỳ vọng `True`, hai mục Client và Server, cùng phiên bản Compose v2.17 trở lên.
+   Nếu thấy `False`, dùng `Set-Location` tới thư mục chứa repo. Tất cả lệnh
+   Docker bên dưới chạy ngay tại đây. Part 3 có hướng dẫn bật thêm Airflow
+   và xem email lỗi trong [bài thực hành điều phối](PART3_AIRFLOW_ORCHESTRATION.md).
 
 3. Build image lần đầu hoặc sau khi đổi Dockerfile/requirements:
 
-   ```bash
+   ```powershell
    docker compose build sqlserver dbt
    ```
 
-   Expected: hai image `dbt_airflow_project-sqlserver` và `dbt_airflow_project-dbt`
+   Expected: hai image cho service `sqlserver` và `dbt`
    được build, exit code 0. Lần đầu cần Internet để lấy image, package và backup
    AdventureWorks2014 chính thức; lần sau Docker có thể dùng cache.
    Không cần `--no-cache` cho mỗi lần sửa SQL vì thư mục `dbt/` được bind mount.
 
 4. Bật service và kiểm tra:
 
-   ```bash
+   ```powershell
    docker compose up -d sqlserver dbt
    docker compose ps
    ```
@@ -75,7 +62,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 5. Chuẩn bị database và user dbt:
 
-   ```bash
+   ```powershell
    docker compose exec -T sqlserver bash /tmp/restore_db.sh
    ```
 
@@ -85,7 +72,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 6. Cài package và kiểm tra kết nối:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt dbt deps
    docker compose exec -T dbt dbt debug
    ```
@@ -96,7 +83,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 7. Tạo dữ liệu và chạy mọi test đang bật:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt dbt build
    ```
 
@@ -113,7 +100,7 @@ chỉ định service sẽ bật cả Airflow, chưa cần cho các bài này.
 
 8. Sinh tài liệu và bằng chứng cho cả hai Part:
 
-   ```bash
+   ```powershell
    docker compose exec -T dbt python scripts/verify_part2.py
    ```
 
@@ -148,10 +135,10 @@ không cần cài dbt lên Python Windows. `-T` tắt pseudo-TTY để output d�
 `dbt run` chỉ tạo model; `dbt test` chỉ kiểm tra model đã tồn tại; `dbt build`
 tạo model và chạy test theo dependency. `dbt source freshness` là bước riêng trong dbt 1.8.
 
-Sau một command, xem exit code ngay trong Ubuntu bằng:
+Sau một command, xem exit code ngay trong PowerShell bằng:
 
-```bash
-echo $?
+```powershell
+$LASTEXITCODE
 ```
 
 Expected: 0 cho thành công, 1 cho test FAIL/freshness STALE trong ví dụ này.
@@ -166,10 +153,9 @@ Không chạy lệnh khác ở giữa nếu muốn đọc exit code của comman
 - Mở **New Query**, chọn connection đó và chạy SELECT; kết quả hiện ở Results.
   Các script `inspect_requirement.py` bên dưới in đúng SQL đọc dữ liệu đã chạy,
   nên có thể copy SELECT đó sang VS Code để tự thực hành. Không chạy lệnh shell trong ô SQL.
-- Trong Ubuntu, bật dbt Docs ở terminal thứ hai:
+- Trong PowerShell, bật dbt Docs ở terminal thứ hai:
 
-  ```bash
-  cd /mnt/d/DevOps/dbt_airflow_project_windows/dbt_airflow_project
+  ```powershell
   docker compose exec -T dbt dbt docs generate
   docker compose run --rm --no-deps -p 8081:8081 dbt dbt docs serve --host 0.0.0.0 --port 8081
   ```
@@ -180,7 +166,7 @@ Không chạy lệnh khác ở giữa nếu muốn đọc exit code của comman
 
 ## Dừng hệ thống và xử lý lỗi
 
-```bash
+```powershell
 docker compose stop sqlserver dbt
 ```
 
@@ -189,11 +175,11 @@ Không cần `docker compose down -v`: tùy chọn `-v` xóa volume/database c�
 
 | Triệu chứng | Cách xử lý trên hệ thống |
 |---|---|
-| `service "dbt" is not running` | `docker compose up -d sqlserver dbt`, giữ terminal Ubuntu mở, chạy lại command. |
-| `Cannot connect to the Docker daemon` | Kiểm tra `docker version`; nếu daemon chưa chạy: `sudo systemctl start docker`. |
+| `service "dbt" is not running` | `docker compose up -d sqlserver dbt`, chạy lại command. |
+| `Cannot connect to the Docker daemon` | Kiểm tra `docker version`; mở Docker Desktop và chờ engine sẵn sàng. |
 | `Login failed` | Chạy `restore_db.sh`, rồi `dbt debug`; kiểm tra profile và biến môi trường trong container. |
 | Không tìm thấy model/table | Chạy `dbt build` trước `dbt test`/SQL đọc bảng. |
-| Cổng 1433 đã dùng | Xem `ss -ltnp 'sport = :1433'`; cần xử lý xung đột trước khi bật SQL Server. |
+| Cổng 1433 đã dùng | Xem `Get-NetTCPConnection -LocalPort 1433`; cần xử lý xung đột trước khi bật SQL Server. |
 | Test FAIL | Mở log trong `dbt/artifacts/`, chạy SQL compiled hoặc failure query để tìm dòng lỗi. |
 | Freshness STALE | Đọc chính sách snapshot lịch sử; không đổi ModifiedDate chỉ để PASS. |
 | Không biết code test ở đâu | Xem file/line và toàn bộ source ở phụ lục của Part tương ứng. |
@@ -242,7 +228,7 @@ và warn/error 24/48 giờ của Part 1. Bốn file test generic, macro document
 
 `scripts/configure_part2_tests.py` ghi các khai báo bằng YAML một cách lặp lại được:
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/configure_part2_tests.py
 ```
 
@@ -283,9 +269,9 @@ Ví dụ declaration thật trong `dbt/models/silver/schema.yml`:
   - unique
 ```
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:not_null
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S1
 ```
 
@@ -311,7 +297,7 @@ sales_order_id ở fact dòng hàng, vì một đơn có nhiều dòng hợp l�
 - [dbt/models/silver/schema.yml — L1–L246](#code-dbt-models-silver-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 - [dbt/models/gold/schema.yml — L1–L216](#code-dbt-models-gold-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:unique
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S2
 ```
@@ -352,7 +338,7 @@ Ví dụ declaration của fact:
       field: product_id
 ```
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:relationships
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S3
 ```
@@ -379,7 +365,7 @@ bảo đảm NOT NULL; việc thiếu giá trị được quyết định riêng
 - [dbt/models/silver/schema.yml — L1–L246](#code-dbt-models-silver-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 - [dbt/models/gold/schema.yml — L1–L216](#code-dbt-models-gold-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:accepted_values
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-S4
 ```
@@ -416,7 +402,7 @@ Unicode whitespace/tab/newline; không mô tả nó như một bộ làm sạch 
 - [dbt/models/silver/schema.yml — L1–L246](#code-dbt-models-silver-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 - [dbt/models/gold/schema.yml — L1–L216](#code-dbt-models-gold-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:numeric_range
 docker compose exec -T dbt dbt test --select test_name:date_range
 docker compose exec -T dbt dbt test --select test_name:date_not_before
@@ -456,7 +442,7 @@ thay vì đơn vẫn tạo một số hợp lệ. Cần kiểm tra công thức 
 - [dbt/tests/assert_order_subtotal_reconciles.sql — L1–L8](#code-dbt-tests-assert-order-subtotal-reconciles-sql): SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2.
 - [dbt/tests/assert_sales_line_business_rules.sql — L1–L7](#code-dbt-tests-assert-sales-line-business-rules-sql): SELECT trả dòng vi phạm quy tắc nghiệp vụ; 4 test cũ tái dùng, 2 test customer/product mới ở Part 2.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_type:singular
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-C2
 ```
@@ -492,7 +478,7 @@ hiện tại nên không ép nó phải dương và không gọi nó là lợi n
 - [dbt/models/silver/schema.yml — L1–L246](#code-dbt-models-silver-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 - [dbt/models/gold/schema.yml — L1–L216](#code-dbt-models-gold-schema-yml): Description đầy đủ từng cột; Part 2 bổ sung PK/FK/domain và custom test invocation.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt test --select test_name:numeric_range test_name:date_range test_name:date_not_before test_name:not_blank
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-C3
 ```
@@ -515,10 +501,10 @@ source, các table kế thừa; tổng cộng **7 bảng**, không nhầm với 
 - [dbt/models/bronze/src_adventureworks.yml — L1–L191](#code-dbt-models-bronze-src-adventureworks-yml): 7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot.
 - [dbt/scripts/verify_part2.py — L1–L144](#code-dbt-scripts-verify-part2-py): Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt ls --resource-type source
 docker compose exec -T dbt dbt source freshness
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F1
 ```
 
@@ -540,9 +526,9 @@ sản xuất hay lịch cập nhật thực tế của Microsoft. Cả 7 bảng 
 - [dbt/models/bronze/src_adventureworks.yml — L1–L191](#code-dbt-models-bronze-src-adventureworks-yml): 7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot.
 - [dbt/scripts/verify_part2.py — L1–L144](#code-dbt-scripts-verify-part2-py): Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence.
 
-```bash
+```powershell
 docker compose exec -T dbt dbt source freshness
-echo $?
+$LASTEXITCODE
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F2
 ```
 
@@ -579,7 +565,7 @@ Với dbt 1.8, command là `dbt source freshness`; test data thông thường kh
 - [dbt/models/bronze/src_adventureworks.yml — L1–L191](#code-dbt-models-bronze-src-adventureworks-yml): 7 bảng nguồn đúng schema; ModifiedDate, ngưỡng 24/48 giờ và metadata SLA/snapshot.
 - [dbt/scripts/verify_part2.py — L1–L144](#code-dbt-scripts-verify-part2-py): Part 2 chạy build, từng nhóm test, freshness, QA lỗi mẫu và kiểm chứng lại Part 1; lưu evidence.
 
-```bash
+```powershell
 docker compose exec -T dbt python scripts/inspect_requirement.py P2-F3
 ```
 
@@ -594,12 +580,12 @@ File `models/qa/qa_part2_invalid_rows.sql` tạo **12 dòng** trong schema `qa` 
 `enable_part2_test_lab=true`; mặc định disabled. Không model Bronze/Silver/Gold nào
 ref tới QA. `target/part2-lab` giữ manifest/compiled SQL riêng, tránh lẫn artifacts chính.
 
-Chạy **trong Ubuntu** (giữ nguyên dấu nháy đơn quanh JSON):
+Chạy trong PowerShell. Giá trị sau `--vars` là một chuỗi YAML.
 
-```bash
-docker compose exec -T dbt dbt run --select qa_part2_invalid_rows --vars '{"enable_part2_test_lab": true}' --target-path target/part2-lab
-docker compose exec -T dbt dbt test --select qa_part2_invalid_rows --vars '{"enable_part2_test_lab": true}' --target-path target/part2-lab --store-failures
-echo $?
+```powershell
+docker compose exec -T dbt dbt run --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}' --target-path target/part2-lab
+docker compose exec -T dbt dbt test --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}' --target-path target/part2-lab --store-failures
+$LASTEXITCODE
 ```
 
 **Expected:** run `PASS=1`; test `PASS=0 WARN=0 ERROR=9 SKIP=0 TOTAL=9`, exit 1.
@@ -681,11 +667,11 @@ Không thay đổi dữ liệu nguồn để đạt PASS; 7 nguồn lịch sử 
 
 Nội dung hướng dẫn gốc nằm trong `docs/practice/`. Sau khi sửa code hoặc kết quả:
 
-```bash
-python3 dbt/scripts/build_practice_guides.py
+```powershell
+python dbt/scripts/build_practice_guides.py
 ```
 
-Chạy bằng Python của Ubuntu tại thư mục chứa `docker-compose.yml` (không chạy trong
+Chạy bằng Python 3.10+ trên Windows tại thư mục chứa `docker-compose.yml` (không chạy trong
 container vì container dbt chỉ mount thư mục `dbt/`). Expected: sinh lại
 `PART1_DATA_MODELS.md`, `PART2_AUTOMATED_TESTING.md` và inventory
 code/hash. Script đọc **toàn bộ file thật** rồi chép vào phụ lục, thay số test bằng
