@@ -31,7 +31,7 @@ mkdir -p "$results"
 
     # Keep the test artifact even when dbt exits with a data quality failure.
     test_status=0
-    rm -f "dbt/$target_path/run_results.json"
+    docker compose exec -T dbt rm -f -- "$target_path/run_results.json"
     dbt_for_target test || test_status=$?
     if [[ -f "dbt/$target_path/run_results.json" ]]; then
         cp "dbt/$target_path/run_results.json" "$results/test-results.json"

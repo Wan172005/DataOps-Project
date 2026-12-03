@@ -26,6 +26,7 @@ Repo dùng môi trường GitHub tên `dev` và `prod`. Nếu repo chưa có nh�
 | Restore, deps, debug | Trong `deploy.log`, kiểm tra lỗi SQL Server readiness, package hoặc driver/login. |
 | Compile hoặc run | Mở dòng lỗi đầu tiên của dbt. Dựa vào tên model trong log để mở SQL ở `dbt/models/`. |
 | Test | So tên test trong log với YAML ở thư mục model hoặc SQL trong `dbt/tests/`. `test-results.json` giữ status của từng test đã thực thi. |
+| Quyền ghi artifact | dbt ghi file dưới `dbt/target` bằng user của container. Script dọn `run_results.json` trong container để dùng đúng quyền trên runner Linux. |
 | Health check | Đối chiếu schema theo bảng trên và các dòng đếm của ba mart Gold. |
 | Rollback selection | Kiểm tra Run ID thuộc lượt `push` thành công của **dbt Deployment** trên cùng nhánh. Commit phải là tổ tiên của HEAD. |
 
