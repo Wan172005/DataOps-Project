@@ -1,0 +1,7 @@
+[sqlfluff]
+dialect = tsql
+templater = jinja
+rules = CP01,LT12,AM01,CV02
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True

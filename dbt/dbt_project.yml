@@ -20,10 +20,10 @@ models:
   dbt_sqlserver_project:
     bronze:
       +materialized: view
-      +schema: bronze
+      +schema: "{{ 'prod_bronze' if target.name == 'prod' else 'bronze' }}"
     silver:
       +materialized: table
-      +schema: silver
+      +schema: "{{ 'prod_silver' if target.name == 'prod' else 'silver' }}"
     gold:
       +materialized: table
-      +schema: gold
+      +schema: "{{ 'prod_gold' if target.name == 'prod' else 'gold' }}"

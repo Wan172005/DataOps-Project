@@ -11,3 +11,4 @@ airflow/logs/
 .DS_Store
 Thumbs.db
 dbt/.user.yml
+part4-artifacts/
