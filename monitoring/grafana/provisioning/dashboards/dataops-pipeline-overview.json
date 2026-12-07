@@ -1,0 +1,325 @@
+{
+  "id": null,
+  "uid": "dataops-pipeline-overview",
+  "title": "DataOps Pipeline Overview",
+  "tags": ["dataops", "airflow", "dbt", "sqlserver"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "editable": true,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "SQL Server Status",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_sqlserver_up", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Airflow Success Rate",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_airflow_dag_success_rate{dag_id=\"dbt_transform\"}", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "No runs yet",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 70 },
+              { "color": "green", "value": 90 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "dbt Test Pass Rate",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_dbt_test_pass_rate", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 95 },
+              { "color": "green", "value": 100 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "dbt Tests Passed",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_dbt_tests_status_total{status=\"pass\"}", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "orange", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Gold Shipped Orders",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_gold_kpi{metric=\"total_shipped_orders\"}", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "decimals": 0, "color": { "mode": "fixed", "fixedColor": "blue" } },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Gold Net Revenue (USD)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 20, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        { "expr": "dataops_gold_kpi{metric=\"total_net_revenue\"}", "instant": true, "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "currencyUSD", "decimals": 0, "color": { "mode": "fixed", "fixedColor": "super-light-green" } },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Airflow Avg Task Duration (seconds)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 7 },
+      "targets": [
+        {
+          "expr": "dataops_airflow_task_avg_duration_seconds{dag_id=\"dbt_transform\"}",
+          "legendFormat": "{{task_id}}",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "dag_id": true, "instance": true, "job": true }, "renameByName": { "task_id": "Task", "Value": "Avg Duration (s)" } } }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s", "color": { "mode": "palette-classic" } },
+        "overrides": []
+      },
+      "options": { "orientation": "horizontal", "showValue": "always" }
+    },
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Airflow DAG Runs by State",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 12, "y": 4, "w": 6, "h": 7 },
+      "targets": [
+        {
+          "expr": "dataops_airflow_dag_runs_total{dag_id=\"dbt_transform\"}",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "dag_id": true, "instance": true, "job": true }, "renameByName": { "state": "State", "Value": "Runs" } } }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "color": { "mode": "palette-classic" } },
+        "overrides": []
+      },
+      "options": { "orientation": "vertical", "showValue": "always" }
+    },
+    {
+      "id": 9,
+      "type": "barchart",
+      "title": "dbt Test Results Breakdown",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 18, "y": 4, "w": 6, "h": 7 },
+      "targets": [
+        {
+          "expr": "dataops_dbt_tests_status_total",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "instance": true, "job": true }, "renameByName": { "status": "Status", "Value": "Tests" } } }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "color": { "mode": "palette-classic" } },
+        "overrides": []
+      },
+      "options": { "orientation": "vertical", "showValue": "always" }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Recent Airflow DAG Runs (Live PostgreSQL)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "airflow-postgres" },
+      "gridPos": { "x": 0, "y": 11, "w": 14, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT dag_id, run_id, run_type, state, start_date, end_date, ROUND(EXTRACT(EPOCH FROM (COALESCE(end_date, NOW()) - start_date))::numeric, 1) AS duration_sec FROM dag_run ORDER BY start_date DESC NULLS LAST LIMIT 20;"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "state" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  { "type": "value", "options": { "success": { "color": "green", "text": "SUCCESS" }, "failed": { "color": "red", "text": "FAILED" }, "running": { "color": "blue", "text": "RUNNING" }, "queued": { "color": "yellow", "text": "QUEUED" } } }
+                ]
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-background" } }
+            ]
+          }
+        ]
+      },
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "start_date", "desc": true }] }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Recent Airflow Task Executions & Retries (Live PostgreSQL)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "airflow-postgres" },
+      "gridPos": { "x": 14, "y": 11, "w": 10, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT run_id, task_id, state, try_number, ROUND(COALESCE(duration, 0)::numeric, 2) AS duration_sec, start_date FROM task_instance ORDER BY start_date DESC NULLS LAST LIMIT 25;"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "state" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  { "type": "value", "options": { "success": { "color": "green", "text": "SUCCESS" }, "failed": { "color": "red", "text": "FAILED" }, "upstream_failed": { "color": "orange", "text": "UPSTREAM_FAILED" }, "up_for_retry": { "color": "yellow", "text": "RETRYING" } } }
+                ]
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-background" } }
+            ]
+          }
+        ]
+      },
+      "options": { "showHeader": true }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Pipeline Scrape & SQL Server Latency (seconds)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 0, "y": 19, "w": 12, "h": 7 },
+      "targets": [
+        { "expr": "dataops_sqlserver_query_duration_seconds", "legendFormat": "SQL Server Query Latency", "refId": "A" },
+        { "expr": "dataops_airflow_last_run_duration_seconds{dag_id=\"dbt_transform\"}", "legendFormat": "Last DAG Run Duration", "refId": "B" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s" },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "type": "barchart",
+      "title": "Medallion Model Row Counts (Bronze / Silver / Gold)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 12, "y": 19, "w": 12, "h": 7 },
+      "targets": [
+        {
+          "expr": "dataops_model_row_count",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "instance": true, "job": true, "schema": true, "layer": true }, "renameByName": { "model": "Model", "Value": "Rows" } } },
+        { "id": "sortBy", "options": { "sort": [{ "field": "Rows", "desc": true }] } }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "color": { "mode": "continuous-BlPu" } },
+        "overrides": []
+      },
+      "options": { "orientation": "horizontal", "showValue": "always" }
+    }
+  ]
+}

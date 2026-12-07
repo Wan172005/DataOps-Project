@@ -12,3 +12,4 @@ airflow/logs/
 Thumbs.db
 dbt/.user.yml
 part4-artifacts/
+lineage/dist/

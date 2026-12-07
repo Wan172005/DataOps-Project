@@ -30,9 +30,11 @@ with DAG(
     doc_md="""
 ### AdventureWorks2014
 Daily at 00:00 UTC. The scheduler installs dbt packages, builds Bronze, Silver
-and Gold in order, then runs the project's data tests. Open a task's Log to see
-the dbt summary. After a final failure, inspect the local Mailpit inbox on port 8025.
-Enable demo_quality_failure on a manual run to exercise the isolated QA fixture.
+and Gold in order, runs all data tests, then refreshes dbt docs/lineage artifacts.
+Open a task's Log to see the dbt summary. After a final failure, inspect the local
+Mailpit inbox on port 8025. Monitor runs in Grafana (port 3000) and inspect
+interactive lineage on port 8082. Enable demo_quality_failure on a manual run to
+exercise the isolated QA fixture.
 """,
     tags=["dbt", "sqlserver"],
 ) as dag:
@@ -48,14 +50,21 @@ Enable demo_quality_failure on a manual run to exercise the isolated QA fixture.
     deps = dbt_task("dbt_deps", "dbt deps")
     bronze = dbt_task("run_bronze", "dbt run --select path:models/bronze")
     silver = dbt_task("run_silver", "dbt run --select path:models/silver")
-    gold = dbt_task("run_gold", "dbt run --select path:models/gold")
+    gold = dbt_task(
+        "run_gold",
+        """set -e
+dbt run --select path:models/gold
+cp target/run_results.json target/model_results.json""",
+    )
     quality = dbt_task(
         "dbt_test",
         """set -e
 dbt test
+cp target/run_results.json target/test_results.json
 {% if params.demo_quality_failure %}
 dbt build --select qa_part2_invalid_rows --vars '{enable_part2_test_lab: true}'
 {% endif %}""",
     )
+    docs = dbt_task("generate_docs", "dbt docs generate")
 
-    deps >> bronze >> silver >> gold >> quality
+    deps >> bronze >> silver >> gold >> quality >> docs

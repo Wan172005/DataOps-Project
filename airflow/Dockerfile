@@ -10,7 +10,7 @@ RUN python -m venv /opt/dbt-venv \
     && /opt/dbt-venv/bin/pip install --no-cache-dir -r /tmp/dbt-requirements.txt \
     && ln -s /opt/dbt-venv/bin/dbt /usr/local/bin/dbt
 # Private writable workspace for dbt packages, artifacts and its log.
-RUN install -d -o airflow -g root /opt/airflow/dbt
+RUN install -d -o airflow -g root /opt/airflow/dbt /opt/airflow/dbt/target
 COPY --from=dbt_project --chown=airflow:root dbt_project.yml profiles.yml packages.yml package-lock.yml /opt/airflow/dbt/
 USER airflow
 ENV DBT_PROFILES_DIR=/opt/airflow/dbt
