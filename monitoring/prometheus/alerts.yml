@@ -1,0 +1,42 @@
+groups:
+  - name: dataops_pipeline_alerts
+    rules:
+      - alert: DataOpsSqlServerDown
+        expr: dataops_sqlserver_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: sqlserver
+        annotations:
+          summary: "SQL Server (AdventureWorks2014) is unreachable"
+          description: "The pipeline exporter cannot query AdventureWorks2014 for more than 1 minute."
+
+      - alert: DataOpsAirflowPostgresDown
+        expr: dataops_airflow_postgres_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: airflow
+        annotations:
+          summary: "Airflow PostgreSQL metadata database is unreachable"
+          description: "The pipeline exporter cannot query the Airflow metadata database."
+
+      - alert: DataOpsDbtTestFailure
+        expr: dataops_dbt_tests_status_total{status=~"fail|error"} > 0
+        for: 30s
+        labels:
+          severity: critical
+          component: dbt
+        annotations:
+          summary: "dbt data quality tests failed ({{ $value }} failures)"
+          description: "The latest dbt test run reported {{ $value }} failed or errored tests."
+
+      - alert: DataOpsAirflowDagSuccessRateLow
+        expr: dataops_airflow_dag_success_rate{dag_id="dbt_transform"} < 80 and sum(dataops_airflow_dag_runs_total{dag_id="dbt_transform"}) > 0
+        for: 2m
+        labels:
+          severity: warning
+          component: airflow
+        annotations:
+          summary: "Airflow dbt_transform success rate below 80% ({{ $value | printf \"%.1f\" }}%)"
+          description: "Recent Airflow runs for dbt_transform have a low success rate."
