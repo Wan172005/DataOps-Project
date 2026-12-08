@@ -24,6 +24,8 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: bash scripts/ci/check-pr.sh
+      - name: Mutation-test the order subtotal assertion
+        run: python3 scripts/ci/test_subtotal_mutations.py
 
   lint:
     name: Python and SQL lint
