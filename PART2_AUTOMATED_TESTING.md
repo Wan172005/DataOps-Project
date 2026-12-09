@@ -2563,3 +2563,19 @@ macros:
       - {name: column_name, type: string, description: Character column.}
       - {name: allow_null, type: boolean, description: Allow NULL strings.}
 ```
+
+## Bonus · Advanced Testing
+
+Từ thư mục gốc của repo, chạy `python scripts/ci/test_subtotal_mutations.py`.
+Lệnh chỉ cần Python 3 và cũng chạy trong CI khi mở pull request.
+
+Bộ test chạy truy vấn `dbt/tests/assert_order_subtotal_reconciles.sql` trên sáu đơn
+hàng mẫu trong SQLite. Đơn có nhiều dòng cộng đúng và hai đơn lệch đúng một xu
+phải được chấp nhận. Truy vấn phải trả về đúng mã của ba đơn vi phạm gồm đơn thiếu
+chi tiết, đơn có subtotal cao hơn hai xu và đơn có subtotal thấp hơn hai xu.
+
+Sau khi xác nhận truy vấn gốc trả về đúng kết quả, bộ test lần lượt tạo sáu biến
+thể SQL trong bộ nhớ. Các biến thể thay đổi phép nối, điều kiện phát hiện thiếu
+chi tiết, hàm tính tổng, cách xử lý dấu hoặc ngưỡng sai số. Mỗi biến thể phải chạy
+được và cho kết quả khác kỳ vọng. Nếu một biến thể vẫn trả về đúng danh sách, test
+báo `mutant survived`. Kiểm thử tích hợp dbt trên SQL Server chạy ở job riêng.
