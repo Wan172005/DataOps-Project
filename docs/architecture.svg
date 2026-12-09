@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="430" viewBox="0 0 1020 430" role="img" aria-labelledby="title desc">
+<title id="title">AdventureWorks analytics pipeline</title>
+<desc id="desc">Data flows from AdventureWorks through Bronze, Silver and Gold in SQL Server. Airflow runs dbt, which builds the models and writes artifacts for the lineage viewer.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#287d78"/></marker></defs>
+<rect width="1020" height="430" fill="#f5f8fa"/>
+<g font-family="Arial, sans-serif" fill="#193651"><text x="35" y="51" font-size="30" font-weight="bold">AdventureWorks analytics pipeline</text><text x="35" y="90" font-size="16">Data flow in SQL Server</text>
+<g fill="none" stroke="#287d78" stroke-width="3" marker-end="url(#arrow)"><path d="M235 150h42"/><path d="M480 150h42"/><path d="M725 150h42"/><path d="M380 305V194"/><path d="M480 345h42"/><path d="M725 345h42"/></g>
+<text x="392" y="250" font-size="15">Builds models</text>
+<rect x="35" y="110" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="47" y="143" font-size="20" font-weight="bold">AdventureWorks2014</text><text x="47" y="169" font-size="15">SQL Server</text>
+<rect x="280" y="110" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="292" y="143" font-size="20" font-weight="bold">Bronze</text><text x="292" y="169" font-size="15">Source views</text>
+<rect x="525" y="110" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="537" y="143" font-size="20" font-weight="bold">Silver</text><text x="537" y="169" font-size="15">Joined order lines</text>
+<rect x="770" y="110" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="782" y="143" font-size="20" font-weight="bold">Gold</text><text x="782" y="169" font-size="15">Reporting marts</text>
+<rect x="280" y="305" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="292" y="338" font-size="20" font-weight="bold">Airflow scheduler</text><text x="292" y="364" font-size="15">Runs dbt CLI</text>
+<rect x="525" y="305" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="537" y="338" font-size="20" font-weight="bold">dbt artifacts</text><text x="537" y="364" font-size="15">Manifest and results</text>
+<rect x="770" y="305" width="200" height="80" rx="8" fill="#fff" stroke="#91b3bc"/><text x="782" y="338" font-size="20" font-weight="bold">Lineage viewer</text><text x="782" y="364" font-size="15">Model dependencies</text>
+</g></svg>
