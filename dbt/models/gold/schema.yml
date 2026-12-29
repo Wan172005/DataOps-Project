@@ -214,3 +214,50 @@ models:
     description: Net revenue minus units multiplied by CURRENT standard cost; estimate, not realized profit.
   - name: estimated_profit_margin_pct
     description: 100 * estimated profit / net revenue; null for zero revenue.
+- name: gld_sales_by_channel
+  description: Shipped-sales mart aggregated by sales channel (Online vs Offline), one row per channel.
+  columns:
+  - name: order_channel
+    description: Sales channel (Online or Offline).
+    data_tests:
+    - not_null
+    - unique
+    - accepted_values:
+        values:
+        - Online
+        - Offline
+  - name: total_orders
+    description: Distinct shipped orders for this channel.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: unique_customers
+    description: Distinct customers with shipped orders in this channel.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_items_sold
+    description: Total shipped units for this channel.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: total_revenue
+    description: Net shipped merchandise revenue for this channel, excluding tax and freight.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
+  - name: avg_order_value
+    description: Net shipped revenue divided by distinct shipped orders for this channel.
+    data_tests:
+    - numeric_range:
+        min_value: 0
+        min_inclusive: true
+        allow_null: false
